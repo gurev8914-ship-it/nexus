@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS 0.3</title>
+
+<style>
+:root{
+ --accent:#a855f7;
+ --glow:25px;
+ --speed:.25s;
+ --bg:#0b0910;
+ --panel:#15101e;
+ --border:#30213e;
+ --text:#f6efff;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font:15px system-ui,Arial;
+}
+
+aside{
+ position:fixed;
+ top:0;
+ bottom:0;
+ left:0;
+ width:235px;
+ padding:24px 16px;
+ background:#110d18;
+ border-right:1px solid var(--border);
+ overflow:auto;
+}
+
+main{
+ margin-left:235px;
+ padding:32px;
+ max-width:1400px;
+}
+
+h1{
+ color:var(--accent);
+ letter-spacing:4px;
+}
+
+h2{margin:0 0 12px}
+
+p,small{
+ color:#aa9ab9;
+}
+
+button,input,textarea,select{
+ font:inherit;
+ color:inherit;
+ background:#100c18;
+ border:1px solid #382747;
+ border-radius:10px;
+ padding:12px;
+ outline:none;
+}
+
+button{
+ cursor:pointer;
+ transition:var(--speed);
+}
+
+button:hover{
+ border-color:var(--accent);
+ color:var(--accent);
+ transform:translateY(-3px);
+ box-shadow:0 0 18px #a855f744;
+}
+
+button:active{
+ transform:scale(.97);
+}
+
+input,textarea{
+ width:100%;
+}
+
+input:focus,textarea:focus{
+ border-color:var(--accent);
+}
+
+textarea{
+ min-height:180px;
+ resize:vertical;
+}
+
+.logo{
+ font-size:26px;
+ font-weight:800;
+ letter-spacing:4px;
+ color:var(--accent);
+ margin-bottom:30px;
+}
+
+.nav{
+ display:block;
+ width:100%;
+ text-align:left;
+ margin:5px 0;
+ background:transparent;
+ border-color:transparent;
+}
+
+.nav.active{
+ background:#a855f719;
+ color:var(--accent);
+ border-color:#a855f744;
+}
+
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+
+.top input{
+ max-width:360px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:16px;
+ margin-top:24px;
+}
+
+.card,.panel{
+ background:linear-gradient(145deg,#191222,#110d19);
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:22px;
+ transition:var(--speed);
+}
+
+.card:hover{
+ border-color:var(--accent);
+ transform:translateY(-5px);
+ box-shadow:0 0 var(--glow) #a855f735;
+}
+
+.symbol{
+ font-size:34px;
+ color:var(--accent);
+ margin:18px 0;
+}
+
+.card button:not(.favorite){
+ width:100%;
+}
+
+.num{
+ font:12px monospace;
+ color:var(--accent);
+ letter-spacing:2px;
+}
+
+.panel{
+ margin-top:24px;
+ max-width:850px;
+ animation:appear var(--speed);
+}
+
+@keyframes appear{
+ from{
+  opacity:0;
+  transform:translateY(12px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+.row{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+ margin:12px 0;
+}
+
+.row>*{
+ flex:1;
+ min-width:90px;
+}
+
+.primary{
+ background:var(--accent);
+ color:white;
+ border-color:transparent;
+}
+
+.output{
+ padding:18px;
+ background:#0c0912;
+ border-radius:12px;
+ margin:15px 0;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+}
+
+.big{
+ font-size:48px;
+ color:var(--accent);
+ font-variant-numeric:tabular-nums;
+}
+
+.favorite{
+ float:right;
+ width:auto;
+}
+
+.swatches{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:15px 0;
+}
+
+.swatch{
+ flex:1;
+ min-width:80px;
+ height:110px;
+ border-radius:12px;
+ cursor:pointer;
+ display:flex;
+ align-items:end;
+ padding:8px;
+ color:white;
+ text-shadow:0 1px 3px black;
+ transition:.2s;
+}
+
+.swatch:hover{
+ transform:translateY(-5px);
+}
+
+.clock{
+ padding:15px;
+ border-bottom:1px solid #332343;
+}
+
+.calc{
+ max-width:360px;
+}
+
+.keys{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin:12px 0;
+}
+
+.keys button{
+ min-width:0;
+}
+
+label{
+ display:block;
+ margin:12px 0;
+}
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ right:25px;
+ background:#29143d;
+ padding:15px;
+ border-radius:12px;
+ display:none;
+ z-index:10;
+}
+
+body.compact .card{
+ padding:13px;
+}
+
+@media(max-width:750px){
+ aside{
+  position:static;
+  width:100%;
+  max-height:250px;
+ }
+ main{
+  margin:0;
+  padding:20px;
+ }
+ .top{
+  flex-wrap:wrap;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<aside>
+ <div class="logo">◉ NEXUS</div>
+ <small>WORKSPACE / 0.3</small>
+ <nav id="nav"></nav>
+</aside>
+
+<main>
+ <header class="top">
+  <div>
+   <small>YOUR DIGITAL WORKSPACE</small>
+   <h1>NEXUS 0.3</h1>
+  </div>
+  <input id="search" placeholder="Поиск инструментов...">
+ </header>
+
+ <div id="view"></div>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+
+const tools=[
+ ['QR Generator','▦','Создание QR-кодов','qr'],
+ ['Text Analyzer','Aa','Анализ текста','text'],
+ ['Password Lab','◇','Генератор паролей','password'],
+ ['Color Palette','◈','Генератор палитр','palette'],
+ ['HEX / RGB','◉','Конвертер цветов','hex'],
+ ['Focus Timer','◷','Таймер концентрации','focus'],
+ ['Weather','☁','Погода по городам','weather'],
+ ['Smart Calculator','⊞','Калькулятор с историей','calc'],
+ ['World Clock','◴','Мировое время','clock'],
+ ['Quick Notes','▤','Заметки с автосохранением','notes'],
+ ['Image Converter','▧','PNG, JPG, WEBP','image'],
+ ['Personalization','⚙','Настройка интерфейса','settings']
+];
+
+const $=id=>document.getElementById(id);
+
+function read(key,def){
+ try{
+  return JSON.parse(localStorage.getItem('nexus03_'+key))??def;
+ }catch{
+  return def;
+ }
+}
+
+function save(key,value){
+ try{
+  localStorage.setItem(
+   'nexus03_'+key,
+   JSON.stringify(value)
+  );
+ }catch{}
+}
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+let favorites=read('favorites',[]);
+let settings=read('settings',{});
+let history=read('history',[]);
+let page='home';
+let clockTick;
+let focusTick;
+let focusEnd=0;
+let focusLeft=1500;
+let weatherToken=0;
+let imageData=null;
+let imageName='image';
+let ans=0;
+
+function notify(text){
+ $('toast').textContent=text;
+ $('toast').style.display='block';
+ setTimeout(()=>{
+  $('toast').style.display='none';
+ },2200);
+}
+
+async function copy(text){
+ try{
+  await navigator.clipboard.writeText(text);
+  notify('Скопировано');
+ }catch{
+  notify('Не удалось скопировать');
+ }
+}
+
+function number(i){
+ return String(i+1).padStart(2,'0');
+}
+
+function nav(){
+ let ids=['home','favorites',...tools.map(t=>t[3])];
+
+ $('nav').innerHTML=ids.map((id,i)=>`
+ <button class="nav ${page===id?'active':''}"
+ onclick="openPage('${id}')">
+ ${i===0?'⌂ Главная':
+   i===1?'☆ Избранное':
+   number(i-2)+' · '+tools[i-2][0]}
+ </button>
+ `).join('');
+}
+
+function cards(filter=''){
+ let list=tools.map((t,i)=>[t,i])
+ .filter(([t])=>
+  page!=='favorites'||favorites.includes(t[3])
+ )
+ .filter(([t,i])=>
+  (number(i)+' '+t.join(' '))
+  .toLowerCase()
+  .includes(filter.toLowerCase())
+ );
+
+ return `
+ <div class="grid">
+ ${list.map(([t,i])=>`
+ <article class="card">
+  <button class="favorite"
+   onclick="fav('${t[3]}')">
+   ${favorites.includes(t[3])?'★':'☆'}
+  </button>
+
+  <div class="num">${number(i)} / TOOL</div>
+  <div class="symbol">${t[1]}</div>
+  <h2>${t[0]}</h2>
+  <p>${t[2]}</p>
+
+  <button onclick="openPage('${t[3]}')">
+   Открыть →
+  </button>
+ </article>
+ `).join('')}
+ </div>
+ ${list.length?'':'<p>Ничего не найдено.</p>'}
+ `;
+}
+
+function fav(id){
+ favorites=favorites.includes(id)
+ ?favorites.filter(x=>x!==id)
+ :[...favorites,id];
+
+ save('favorites',favorites);
+ nav();
+
+ if(page==='home'||page==='favorites'){
+  $('view').innerHTML=cards($('search').value);
+ }else{
+  notify('Избранное обновлено');
+ }
+}
+
+function openPage(id){
+ clearInterval(clockTick);
+ page=id;
+ $('search').value='';
+ nav();
+
+ if(id==='home'||id==='favorites'){
+  $('view').innerHTML=`
+  <h2>${id==='home'?'Все инструменты':'Избранное'}</h2>
+  <p>${id==='home'
+   ?'12 инструментов для твоих задач.'
+   :'Твои любимые инструменты.'}</p>
+  `+cards();
+  return;
+ }
+
+ let t=tools.find(x=>x[3]===id);
+
+ $('view').innerHTML=`
+ <button onclick="openPage('home')">← Назад</button>
+
+ <section class="panel">
+  <div class="num">
+   ${number(tools.indexOf(t))} / ${t[0]}
+  </div>
+
+  <h1>${t[0]}</h1>
+  <p>${t[2]}</p>
+  ${views[id]}
+ </section>
+ `;
+
+ if(id==='text')analyze();
+ if(id==='password')genPassword();
+ if(id==='palette')palette();
+ if(id==='hex')hex();
+ if(id==='focus')renderFocus();
+ if(id==='clock')renderClocks();
+ if(id==='calc')renderHistory();
+ if(id==='settings')loadSettings();
+
+ if(id==='notes'){
+  $('note').value=read('note','');
+ }
+}
+
+$('search').oninput=e=>{
+ if(page!=='home'&&page!=='favorites'){
+  page='home';
+  nav();
+ }
+
+ $('view').innerHTML=
+ '<h2>Результаты поиска</h2>'+
+ cards(e.target.value);
+};
+
+const views={
+
+qr:`
+<input id="qrText" placeholder="Ссылка или текст">
+
+<button class="primary" onclick="makeQR()">
+ Создать QR
+</button>
+
+<div class="output" id="qrOut">
+ Введите текст.
+</div>
+`,
+
+text:`
+<textarea id="txt"
+ placeholder="Введите текст..."
+ oninput="analyze()"></textarea>
+
+<div class="output" id="stats"></div>
+
+<button onclick="copy($('txt').value)">
+ Копировать текст
+</button>
+`,
+
+password:`
+<div class="big" id="pass"
+ style="font-size:28px;overflow-wrap:anywhere">
+</div>
+
+<label>
+ Длина: <b id="plen">16</b>
+ <input type="range"
+ min="8" max="64" value="16"
+ id="plenInput"
+ oninput="$('plen').textContent=this.value;genPassword()">
+</label>
+
+<div class="row">
+ <label><input style="width:auto" type="checkbox"
+ id="upper" checked onchange="genPassword()"> ABC</label>
+
+ <label><input style="width:auto" type="checkbox"
+ id="lower" checked onchange="genPassword()"> abc</label>
+
+ <label><input style="width:auto" type="checkbox"
+ id="digits" checked onchange="genPassword()"> 123</label>
+
+ <label><input style="width:auto" type="checkbox"
+ id="symbols" checked onchange="genPassword()"> #$%</label>
+</div>
+
+<div class="row">
+ <button class="primary" onclick="genPassword()">
+  Создать
+ </button>
+
+ <button onclick="copy($('pass').textContent)">
+  Копировать
+ </button>
+</div>
+`,
+
+palette:`
+<div id="palette" class="swatches"></div>
+
+<button class="primary" onclick="palette()">
+ Новая палитра
+</button>
+`,
+
+hex:`
+<input id="hexInput"
+ value="#A855F7"
+ oninput="hex()"
+ placeholder="#A855F7">
+
+<div class="output" id="hexOut"></div>
+
+<div id="preview"
+ style="height:100px;border-radius:12px">
+</div>
+
+<button onclick="copy($('hexOut').textContent)">
+ Копировать RGB
+</button>
+`,
+
+focus:`
+<div class="big" id="timer"></div>
+
+<div class="row">
+ <button onclick="setFocus(25)">25 минут</button>
+ <button onclick="setFocus(5)">5 минут</button>
+ <button onclick="setFocus(50)">50 минут</button>
+</div>
+
+<div class="row">
+ <button class="primary" onclick="startFocus()">
+  Старт
+ </button>
+
+ <button onclick="pauseFocus()">Пауза</button>
+ <button onclick="setFocus(25)">Сброс</button>
+</div>
+`,
+
+weather:`
+<div class="row">
+ <input id="city"
+ placeholder="Например: Рига"
+ onkeydown="if(event.key==='Enter')weather()">
+
+ <button class="primary" onclick="weather()">
+  Найти
+ </button>
+</div>
+
+<div id="weatherOut" class="output">
+ Введите название города.
+</div>
+
+<small>Источник: Open-Meteo. Требуется интернет.</small>
+`,
+
+calc:`
+<div class="calc">
+
+<input id="expression"
+ placeholder="0"
+ onkeydown="if(event.key==='Enter')calculate()">
+
+<div class="keys">
+${[
+ '7','8','9','/',
+ '4','5','6','*',
+ '1','2','3','-',
+ '0','.','(',')',
+ '%','^','C','⌫',
+ '+','√','Ans','='
+].map(k=>`
+<button onclick="calcKey('${k}')">${k}</button>
+`).join('')}
+</div>
+
+<div id="calcOut" class="output">0</div>
+
+<button class="primary" onclick="calculate()">
+ Вычислить
+</button>
+
+<h3>История</h3>
+
+<div id="history"></div>
+
+<button onclick="history=[];save('history',history);renderHistory()">
+ Очистить историю
+</button>
+
+</div>
+`,
+
+clock:`
+<div id="clocks"></div>
+
+<div class="row">
+<select id="zone">
+ <option value="Europe/Riga">Рига</option>
+ <option value="Europe/Moscow">Москва</option>
+ <option value="Europe/London">Лондон</option>
+ <option value="America/New_York">Нью-Йорк</option>
+ <option value="Asia/Tokyo">Токио</option>
+ <option value="Europe/Paris">Париж</option>
+ <option value="Asia/Dubai">Дубай</option>
+ <option value="Australia/Sydney">Сидней</option>
+</select>
+
+<button onclick="addClock()">Добавить</button>
+</div>
+`,
+
+notes:`
+<textarea id="note"
+ style="min-height:350px"
+ placeholder="Начни писать..."
+ oninput="save('note',this.value);$('noteStatus').textContent='Сохранено локально'">
+</textarea>
+
+<div class="row">
+ <small id="noteStatus">
+  Автосохранение включено
+ </small>
+
+ <button onclick="download(
+ new Blob([$('note').value],{type:'text/plain;charset=utf-8'}),
+ 'nexus-notes.txt')">
+ Скачать TXT
+ </button>
+</div>
+`,
+
+image:`
+<input type="file"
+ id="file"
+ accept="image/png,image/jpeg,image/webp"
+ onchange="loadImage(this.files[0])">
+
+<div class="row">
+<select id="format">
+ <option value="image/png">PNG</option>
+ <option value="image/jpeg">JPG</option>
+ <option value="image/webp">WEBP</option>
+</select>
+
+<input id="width" type="number" placeholder="Ширина">
+<input id="height" type="number" placeholder="Высота">
+</div>
+
+<label>
+ Качество: <span id="qualityLabel">90%</span>
+
+ <input id="quality"
+ type="range" min="10" max="100" value="90"
+ oninput="$('qualityLabel').textContent=this.value+'%'">
+</label>
+
+<label>
+ <input id="keep" type="checkbox" checked style="width:auto">
+ Сохранять пропорции
+</label>
+
+<div id="imagePreview"></div>
+
+<button class="primary" onclick="convertImage()">
+ Конвертировать и скачать
+</button>
+
+<div id="imageStatus" class="output">
+ Выберите изображение.
+</div>
+`,
+
+settings:`
+<label>
+ Основной цвет
+ <input id="accent" type="color"
+ oninput="applySettings(true)">
+</label>
+
+<label>
+ Сила свечения
+ <input id="glow" type="range" min="0" max="60"
+ oninput="applySettings(true)">
+</label>
+
+<label>
+ Скорость переходов
+ <input id="speed" type="range" min="10" max="100"
+ oninput="applySettings(true)">
+</label>
+
+<label>
+ <input id="compact" type="checkbox" style="width:auto"
+ onchange="applySettings(true)">
+ Компактные карточки
+</label>
+
+<button onclick="settings={};save('settings',settings);loadSettings();applySettings()">
+ Сбросить настройки
+</button>
+`
+
+};
+
+// QR GENERATOR
+
+async function makeQR(){
+ let text=$('qrText').value.trim();
+
+ if(!text){
+  notify('Введите текст');
+  return;
+ }
+
+ $('qrOut').innerHTML='Загрузка...';
+
+ try{
+  if(!window.QRCode){
+   await new Promise((ok,no)=>{
+    let s=document.createElement('script');
+
+    s.src='https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js';
+    s.onload=ok;
+    s.onerror=no;
+
+    document.head.append(s);
+   });
+  }
+
+  if(!QRCode.toDataURL)throw Error();
+
+  let url=await QRCode.toDataURL(text,{
+   width:320,
+   margin:2
+  });
+
+  $('qrOut').innerHTML=`
+  <img width="220" src="${url}">
+  <p>
+   <button onclick="downloadData('${url}','nexus-qr.png')">
+    Скачать PNG
+   </button>
+  </p>
+  `;
+
+ }catch{
+  $('qrOut').textContent=
+  'Не удалось загрузить QR-библиотеку. Проверь интернет.';
+ }
+}
+
+// TEXT ANALYZER
+
+function analyze(){
+ let t=$('txt').value;
+ let words=t.trim()?t.trim().split(/\s+/):[];
+
+ $('stats').textContent=
+ `Символы: ${t.length}
+Без пробелов: ${t.replace(/\s/g,'').length}
+Слова: ${words.length}
+Строки: ${t?t.split('\n').length:0}
+Примерное чтение: ${Math.ceil(words.length/200)} мин`;
+}
+
+// PASSWORD GENERATOR
+
+function genPassword(){
+ let groups=[];
+
+ if($('upper').checked)
+  groups.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+
+ if($('lower').checked)
+  groups.push('abcdefghijklmnopqrstuvwxyz');
+
+ if($('digits').checked)
+  groups.push('0123456789');
+
+ if($('symbols').checked)
+  groups.push('!@#$%^&*_-+=');
+
+ let pool=groups.join('');
+ let n=+$('plenInput').value;
+
+ if(!pool){
+  $('pass').textContent='Выберите символы';
+  return;
+ }
+
+ let arr=new Uint32Array(n);
+ crypto.getRandomValues(arr);
+
+ $('pass').textContent=
+ Array.from(arr,x=>pool[x%pool.length]).join('');
+}
+
+// COLOR PALETTE
+
+function palette(){
+ let arr=new Uint32Array(5);
+ crypto.getRandomValues(arr);
+
+ $('palette').innerHTML=Array.from(arr,x=>{
+  let c='#'+(x%16777216)
+  .toString(16)
+  .padStart(6,'0')
+  .toUpperCase();
+
+  return `
+  <div class="swatch"
+   style="background:${c}"
+   onclick="copy('${c}')">
+   ${c}
+  </div>
+  `;
+ }).join('');
+}
+
+// HEX TO RGB
+
+function hex(){
+ let s=$('hexInput').value.replace('#','');
+
+ if(/^[0-9a-f]{3}$/i.test(s)){
+  s=s.split('').map(x=>x+x).join('');
+ }
+
+ if(!/^[0-9a-f]{6}$/i.test(s)){
+  $('hexOut').textContent='Введите корректный HEX';
+  return;
+ }
+
+ let rgb=[0,2,4].map(
+  i=>parseInt(s.slice(i,i+2),16)
+ );
+
+ $('hexOut').textContent=`rgb(${rgb.join(', ')})`;
+ $('preview').style.background='#'+s;
+}
+
+// FOCUS TIMER
+
+function renderFocus(){
+ let s=focusEnd
+ ?Math.max(0,Math.ceil((focusEnd-Date.now())/1000))
+ :focusLeft;
+
+ $('timer').textContent=
+ `${String(Math.floor(s/60)).padStart(2,'0')}:`+
+ `${String(s%60).padStart(2,'0')}`;
+
+ if(focusEnd&&s===0){
+  focusEnd=0;
+  focusLeft=0;
+  clearInterval(focusTick);
+  notify('Таймер завершён');
+ }
+}
+
+function startFocus(){
+ if(!focusEnd&&focusLeft){
+  focusEnd=Date.now()+focusLeft*1000;
+
+  focusTick=setInterval(()=>{
+   if($('timer'))renderFocus();
+  },200);
+
+  renderFocus();
+ }
+}
+
+function pauseFocus(){
+ if(focusEnd){
+  focusLeft=Math.max(
+   0,
+   Math.ceil((focusEnd-Date.now())/1000)
+  );
+ }
+
+ focusEnd=0;
+ clearInterval(focusTick);
+
+ if($('timer'))renderFocus();
+}
+
+function setFocus(m){
+ focusEnd=0;
+ clearInterval(focusTick);
+ focusLeft=m*60;
+ renderFocus();
+}
+
+// WEATHER
+
+async function weather(){
+ let city=$('city').value.trim();
+ if(!city)return;
+
+ let token=++weatherToken;
+
+ $('weatherOut').textContent='Поиск...';
+
+ try{
+  let geo=await fetch(
+   'https://geocoding-api.open-meteo.com/v1/search?name='+
+   encodeURIComponent(city)+
+   '&count=1&language=ru'
+  ).then(r=>r.json());
+
+  if(!geo.results?.length){
+   throw Error('Город не найден');
+  }
+
+  let x=geo.results[0];
+
+  let data=await fetch(
+   `https://api.open-meteo.com/v1/forecast?latitude=${x.latitude}&longitude=${x.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`
+  ).then(r=>r.json());
+
+  if(token!==weatherToken)return;
+
+  let v=data.current;
+
+  let codes={
+   0:'Ясно',
+   1:'Преимущественно ясно',
+   2:'Переменная облачность',
+   3:'Пасмурно',
+   45:'Туман',
+   48:'Туман',
+   51:'Морось',
+   61:'Дождь',
+   63:'Дождь',
+   65:'Сильный дождь',
+   71:'Снег',
+   73:'Снег',
+   75:'Сильный снег',
+   80:'Ливень',
+   95:'Гроза'
+  };
+
+  $('weatherOut').textContent=
+  `${x.name}, ${x.country}
+${Math.round(v.temperature_2m)}°C
+${codes[v.weather_code]||'Облачность / осадки'}
+Влажность: ${v.relative_humidity_2m}%
+Ветер: ${v.wind_speed_10m} км/ч`;
+
+ }catch{
+  if(token===weatherToken){
+   $('weatherOut').textContent=
+   'Не удалось получить погоду. Проверь интернет или название города.';
+  }
+ }
+}
+
+// CALCULATOR
+
+function calcKey(k){
+ let e=$('expression');
+
+ if(k==='='){
+  calculate();
+  return;
+ }
+
+ if(k==='C'){
+  e.value='';
+  $('calcOut').textContent='0';
+  return;
+ }
+
+ if(k==='⌫'){
+  e.value=e.value.slice(0,-1);
+  return;
+ }
+
+ e.value+=
+ k==='Ans'?ans:
+ k==='√'?'sqrt(':
+ k;
+}
+
+function evaluateMath(s){
+
+ let clean=s.replace(/\s/g,'');
+
+ let tokens=clean.match(
+ /(?:\d+\.?\d*|\.\d+)|sqrt|[()+*/%^.-]/g
+ )||[];
+
+ if(tokens.join('')!==clean)throw Error();
+
+ let i=0;
+
+ function atom(){
+  let t=tokens[i++];
+
+  if(t==='-')return -atom();
+  if(t==='+')return atom();
+
+  if(t==='sqrt'){
+   if(tokens[i++]!=='(')throw Error();
+
+   let n=expr();
+
+   if(tokens[i++]!==')')throw Error();
+
+   return Math.sqrt(n);
+  }
+
+  if(t==='('){
+   let n=expr();
+
+   if(tokens[i++]!==')')throw Error();
+
+   return n;
+  }
+
+  if(!t||!/^(\d|\.)/.test(t)){
+   throw Error();
+  }
+
+  return Number(t);
+ }
+
+ function power(){
+  let n=atom();
+
+  if(tokens[i]==='^'){
+   i++;
+   n=n**power();
+  }
+
+  return n;
+ }
+
+ function term(){
+  let n=power();
+
+  while(['*','/','%'].includes(tokens[i])){
+   let op=tokens[i++];
+   let v=power();
+
+   n=op==='*'?n*v:
+     op==='/'?n/v:
+     n%v;
+  }
+
+  return n;
+ }
+
+ function expr(){
+  let n=term();
+
+  while(['+','-'].includes(tokens[i])){
+   let op=tokens[i++];
+   let v=term();
+
+   n=op==='+'?n+v:n-v;
+  }
+
+  return n;
+ }
+
+ let n=expr();
+
+ if(i!==tokens.length||!Number.isFinite(n)){
+  throw Error();
+ }
+
+ return Number(n.toPrecision(14));
+}
+
+function calculate(){
+ try{
+  let s=$('expression').value;
+
+  ans=evaluateMath(s);
+
+  $('calcOut').textContent=ans;
+
+  history.unshift(s+' = '+ans);
+  history=history.slice(0,20);
+
+  save('history',history);
+  renderHistory();
+
+ }catch{
+  $('calcOut').textContent='Ошибка выражения';
+ }
+}
+
+function renderHistory(){
+ $('history').innerHTML=
+ history.map(x=>`
+ <div class="clock">${esc(x)}</div>
+ `).join('')||
+ '<small>Пока пусто</small>';
+}
+
+// WORLD CLOCK
+
+let zones=read('zones',[
+ 'Europe/Riga',
+ 'Europe/Moscow',
+ 'Europe/London',
+ 'America/New_York',
+ 'Asia/Tokyo'
+]);
+
+const zoneNames={
+ 'Europe/Riga':'Рига',
+ 'Europe/Moscow':'Москва',
+ 'Europe/London':'Лондон',
+ 'America/New_York':'Нью-Йорк',
+ 'Asia/Tokyo':'Токио',
+ 'Europe/Paris':'Париж',
+ 'Asia/Dubai':'Дубай',
+ 'Australia/Sydney':'Сидней'
+};
+
+function renderClocks(){
+
+ clearInterval(clockTick);
+
+ function update(){
+  if(!$('clocks'))return;
+
+  $('clocks').innerHTML=zones.map(z=>`
+  <div class="clock">
+
+   <small>${zoneNames[z]}</small>
+
+   <div style="font-size:28px">
+    ${new Date().toLocaleTimeString('ru-RU',{
+     timeZone:z
+    })}
+   </div>
+
+   <small>
+    ${new Date().toLocaleDateString('ru-RU',{
+     timeZone:z
+    })}
+   </small>
+
+   <button onclick="removeClock('${z}')">
+    ×
+   </button>
+
+  </div>
+  `).join('');
+ }
+
+ update();
+ clockTick=setInterval(update,1000);
+}
+
+function addClock(){
+ let z=$('zone').value;
+
+ if(!zones.includes(z)){
+  zones.push(z);
+  save('zones',zones);
+  renderClocks();
+ }
+}
+
+function removeClock(z){
+ zones=zones.filter(x=>x!==z);
+ save('zones',zones);
+ renderClocks();
+}
+
+// DOWNLOAD
+
+function download(blob,name){
+ let url=URL.createObjectURL(blob);
+
+ downloadData(url,name);
+
+ setTimeout(()=>{
+  URL.revokeObjectURL(url);
+ },2000);
+}
+
+function downloadData(url,name){
+ let a=document.createElement('a');
+ a.href=url;
+ a.download=name;
+ a.click();
+}
+
+// IMAGE CONVERTER
+
+function loadImage(file){
+ if(!file)return;
+
+ if(![
+  'image/png',
+  'image/jpeg',
+  'image/webp'
+ ].includes(file.type)){
+  notify('Выберите PNG, JPG или WEBP');
+  return;
+ }
+
+ let url=URL.createObjectURL(file);
+ let img=new Image();
+
+ img.onload=()=>{
+  imageData=img;
+
+  imageName=file.name.replace(/\.[^.]+$/,'');
+
+  $('width').value=img.width;
+  $('height').value=img.height;
+
+  $('imagePreview').innerHTML='';
+
+  img.style.maxWidth='100%';
+  img.style.maxHeight='250px';
+  img.style.margin='15px 0';
+
+  $('imagePreview').append(img);
+
+  $('imageStatus').textContent=
+  `${img.naturalWidth} × ${img.naturalHeight}`;
+
+  URL.revokeObjectURL(url);
+ };
+
+ img.onerror=()=>{
+  URL.revokeObjectURL(url);
+  notify('Не удалось открыть изображение');
+ };
+
+ img.src=url;
+}
+
+function convertImage(){
+ if(!imageData){
+  notify('Выберите изображение');
+  return;
+ }
+
+ let w=+$('width').value;
+ let h=+$('height').value;
+
+ if($('keep').checked){
+  h=Math.max(
+   1,
+   Math.round(
+    w*imageData.naturalHeight/
+    imageData.naturalWidth
+   )
+  );
+ }
+
+ if(!Number.isInteger(w)||
+    !Number.isInteger(h)||
+    w<1||h<1||w*h>30000000){
+
+  notify('Укажите размеры до 30 млн пикселей');
+  return;
+ }
+
+ $('height').value=h;
+
+ let canvas=document.createElement('canvas');
+
+ canvas.width=w;
+ canvas.height=h;
+
+ let ctx=canvas.getContext('2d');
+ let fmt=$('format').value;
+
+ if(fmt==='image/jpeg'){
+  ctx.fillStyle='white';
+  ctx.fillRect(0,0,w,h);
+ }
+
+ ctx.drawImage(imageData,0,0,w,h);
+
+ canvas.toBlob(blob=>{
+  if(!blob){
+   notify('Ошибка конвертации');
+   return;
+  }
+
+  let ext=fmt.split('/')[1];
+
+  download(blob,imageName+'.'+ext);
+
+  $('imageStatus').textContent=
+  `Готово: ${w} × ${h}, ${(blob.size/1024).toFixed(1)} КБ`;
+
+ },fmt,+$('quality').value/100);
+}
+
+// PERSONALIZATION
+
+function applySettings(persist=false){
+
+ let s={
+  accent:$('accent').value,
+  glow:$('glow').value,
+  speed:$('speed').value,
+  compact:$('compact').checked
+ };
+
+ document.documentElement.style.setProperty(
+  '--accent',s.accent
+ );
+
+ document.documentElement.style.setProperty(
+  '--glow',s.glow+'px'
+ );
+
+ document.documentElement.style.setProperty(
+  '--speed',s.speed/100+'s'
+ );
+
+ document.body.classList.toggle(
+  'compact',s.compact
+ );
+
+ settings=s;
+
+ if(persist)save('settings',s);
+}
+
+function loadSettings(){
+ $('accent').value=settings.accent||'#a855f7';
+ $('glow').value=settings.glow??25;
+ $('speed').value=settings.speed??25;
+ $('compact').checked=settings.compact||false;
+}
+
+document.documentElement.style.setProperty(
+ '--accent',
+ settings.accent||'#a855f7'
+);
+
+document.documentElement.style.setProperty(
+ '--glow',
+ (settings.glow??25)+'px'
+);
+
+document.documentElement.style.setProperty(
+ '--speed',
+ (settings.speed??25)/100+'s'
+);
+
+document.body.classList.toggle(
+ 'compact',
+ settings.compact||false
+);
+
+// START WEBSITE
+
+openPage('home');
+
+</script>
+</body>
+</html>
