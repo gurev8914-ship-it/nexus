@@ -1,483 +1,428 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
- <script
-    data-goatcounter="https://nexus-pulse.goatcounter.com/count"
-    async
-    src="https://gc.zgo.at/count.js">
-</script>
+    <script data-goatcounter="https://nexus-pulse2.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NEXUS 0.4</title>
+<title>NEXUS 0.5</title>
+
+<script
+data-goatcounter="https://nexus-pulse2.goatcounter.com/count"
+async
+src="https://gc.zgo.at/count.js">
+</script>
 
 <style>
-
 :root{
-    --accent:#a855f7;
-    --bg:#0b0810;
-    --panel:#17101f;
-    --border:#30213f;
-    --text:#f6efff;
-    --muted:#a596b4;
-    --glow:25px;
-    --speed:.3s;
+--accent:#a855f7;
+--bg:#0b0810;
+--panel:#17101f;
+--border:#30213f;
+--text:#f6efff;
+--muted:#a596b4;
+--glow:25px;
+--speed:.3s;
 }
 
 *{
-    box-sizing:border-box;
+box-sizing:border-box;
 }
 
 body{
-    margin:0;
-    font-family:system-ui,Arial;
-    background:
-        radial-gradient(
-            circle at 85% 0%,
-            #381653 0%,
-            transparent 40%
-        ),
-        var(--bg);
-    color:var(--text);
-    min-height:100vh;
+margin:0;
+font-family:system-ui,Arial;
+background:
+radial-gradient(
+circle at 85% 0%,
+#381653 0%,
+transparent 40%
+),
+var(--bg);
+color:var(--text);
+min-height:100vh;
 }
 
 button,input,textarea,select{
-    font:inherit;
-    color:var(--text);
-    background:#100b17;
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:12px;
-    outline:none;
+font:inherit;
+color:var(--text);
+background:#100b17;
+border:1px solid var(--border);
+border-radius:12px;
+padding:12px;
+outline:none;
 }
 
 input,textarea,select{
-    width:100%;
+width:100%;
 }
 
 textarea{
-    resize:vertical;
-    min-height:180px;
+resize:vertical;
+min-height:180px;
 }
 
 button{
-    cursor:pointer;
-    transition:var(--speed);
+cursor:pointer;
+transition:var(--speed);
 }
 
 button:hover{
-    border-color:var(--accent);
-    color:var(--accent);
-    transform:translateY(-3px);
-    box-shadow:0 0 var(--glow) #a855f744;
+border-color:var(--accent);
+color:var(--accent);
+transform:translateY(-3px);
+box-shadow:0 0 var(--glow) #a855f744;
 }
 
 button:active{
-    transform:scale(.97);
+transform:scale(.97);
 }
 
 input:focus,textarea:focus{
-    border-color:var(--accent);
+border-color:var(--accent);
 }
 
 aside{
-    position:fixed;
-    left:0;
-    top:0;
-    bottom:0;
-    width:250px;
-    padding:25px 15px;
-    background:#100b16;
-    border-right:1px solid var(--border);
-    overflow:auto;
+position:fixed;
+left:0;
+top:0;
+bottom:0;
+width:250px;
+padding:25px 15px;
+background:#100b16;
+border-right:1px solid var(--border);
+overflow:auto;
 }
 
 .logo{
-    color:var(--accent);
-    font-size:27px;
-    font-weight:900;
-    letter-spacing:4px;
-    margin-bottom:5px;
+color:var(--accent);
+font-size:27px;
+font-weight:900;
+letter-spacing:4px;
+margin-bottom:5px;
 }
 
 .version{
-    color:var(--muted);
-    font-size:12px;
-    letter-spacing:2px;
-    margin-bottom:30px;
+color:var(--muted);
+font-size:12px;
+letter-spacing:2px;
+margin-bottom:30px;
 }
 
 .nav{
-    display:block;
-    width:100%;
-    text-align:left;
-    margin:5px 0;
-    background:transparent;
-    border-color:transparent;
+display:block;
+width:100%;
+text-align:left;
+margin:5px 0;
+background:transparent;
+border-color:transparent;
 }
 
 .nav.active{
-    background:#a855f71c;
-    color:var(--accent);
-    border-color:#a855f755;
+background:#a855f71c;
+color:var(--accent);
+border-color:#a855f755;
 }
 
 main{
-    margin-left:250px;
-    padding:35px;
-    max-width:1450px;
+margin-left:250px;
+padding:35px;
+max-width:1450px;
 }
 
 header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
-    margin-bottom:35px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+margin-bottom:35px;
 }
 
 header h1{
-    font-size:44px;
-    margin:0;
-    letter-spacing:5px;
+font-size:44px;
+margin:0;
+letter-spacing:5px;
 }
 
 header p{
-    margin:8px 0;
-    color:var(--muted);
+margin:8px 0;
+color:var(--muted);
 }
 
 #search{
-    max-width:340px;
+max-width:340px;
 }
 
 h2,h3{
-    margin-top:0;
+margin-top:0;
 }
 
 p,small{
-    color:var(--muted);
+color:var(--muted);
 }
 
 .grid{
-    display:grid;
-    grid-template-columns:
-        repeat(auto-fit,minmax(230px,1fr));
-    gap:17px;
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(230px,1fr));
+gap:17px;
 }
 
 .card,.panel,.stat{
-    background:
-        linear-gradient(
-            145deg,
-            #1b1225,
-            #110c18
-        );
-    border:1px solid var(--border);
-    border-radius:22px;
-    padding:23px;
-    transition:var(--speed);
+background:
+linear-gradient(
+145deg,
+#1b1225,
+#110c18
+);
+border:1px solid var(--border);
+border-radius:22px;
+padding:23px;
+transition:var(--speed);
 }
 
 .card:hover{
-    transform:translateY(-6px);
-    border-color:var(--accent);
-    box-shadow:
-        0 0 var(--glow) #a855f735;
+transform:translateY(-6px);
+border-color:var(--accent);
+box-shadow:
+0 0 var(--glow) #a855f735;
 }
 
 .card h2{
-    font-size:19px;
+font-size:19px;
 }
 
 .card p{
-    min-height:40px;
+min-height:40px;
 }
 
 .card .open{
-    width:100%;
+width:100%;
 }
 
 .number{
-    color:var(--accent);
-    font-family:monospace;
-    font-size:12px;
-    letter-spacing:2px;
+color:var(--accent);
+font-family:monospace;
+font-size:12px;
+letter-spacing:2px;
 }
 
 .symbol{
-    font-size:40px;
-    color:var(--accent);
-    margin:20px 0;
+font-size:40px;
+color:var(--accent);
+margin:20px 0;
 }
 
 .favorite{
-    float:right;
-    padding:8px 12px;
+float:right;
+padding:8px 12px;
 }
 
 .primary{
-    background:var(--accent);
-    border-color:transparent;
-    color:white;
+background:var(--accent);
+border-color:transparent;
+color:white;
 }
 
 .primary:hover{
-    color:white;
-    filter:brightness(1.15);
+color:white;
+filter:brightness(1.15);
 }
 
 .panel{
-    max-width:900px;
-    margin-top:20px;
-    animation:appear var(--speed);
+max-width:900px;
+margin-top:20px;
+animation:appear var(--speed);
 }
 
 @keyframes appear{
-    from{
-        opacity:0;
-        transform:translateY(12px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+from{
+opacity:0;
+transform:translateY(12px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 
 .row{
-    display:flex;
-    gap:10px;
-    align-items:center;
-    flex-wrap:wrap;
-    margin:12px 0;
+display:flex;
+gap:10px;
+align-items:center;
+flex-wrap:wrap;
+margin:12px 0;
 }
 
 .row>*{
-    flex:1;
-    min-width:85px;
+flex:1;
+min-width:85px;
 }
 
 .output{
-    background:#0b0811;
-    border:1px solid #281a35;
-    border-radius:14px;
-    padding:18px;
-    margin:15px 0;
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
+background:#0b0811;
+border:1px solid #281a35;
+border-radius:14px;
+padding:18px;
+margin:15px 0;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
 }
 
 .big{
-    font-size:48px;
-    color:var(--accent);
-    font-variant-numeric:tabular-nums;
+font-size:48px;
+color:var(--accent);
+font-variant-numeric:tabular-nums;
 }
 
 .keys{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:8px;
-    margin:12px 0;
-    max-width:400px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+margin:12px 0;
+max-width:400px;
 }
 
 .swatches{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin:20px 0;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:20px 0;
 }
 
 .swatch{
-    flex:1;
-    min-width:75px;
-    height:110px;
-    border-radius:12px;
-    display:flex;
-    align-items:end;
-    justify-content:center;
-    color:white;
-    text-shadow:0 2px 4px black;
-    cursor:pointer;
-    transition:.2s;
+flex:1;
+min-width:75px;
+height:110px;
+border-radius:12px;
+display:flex;
+align-items:end;
+justify-content:center;
+color:white;
+text-shadow:0 2px 4px black;
+cursor:pointer;
+transition:.2s;
 }
 
 .swatch:hover{
-    transform:translateY(-5px);
+transform:translateY(-5px);
 }
 
 .clock{
-    padding:15px;
-    border-bottom:1px solid var(--border);
+padding:15px;
+border-bottom:1px solid var(--border);
 }
 
 .stats-grid{
-    display:grid;
-    grid-template-columns:
-        repeat(auto-fit,minmax(180px,1fr));
-    gap:15px;
-    margin:20px 0;
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin:20px 0;
 }
 
 .stat{
-    padding:20px;
+padding:20px;
 }
 
 .stat span{
-    color:var(--muted);
-    font-size:14px;
+color:var(--muted);
+font-size:14px;
 }
 
 .stat strong{
-    display:block;
-    font-size:32px;
-    color:var(--accent);
-    margin-top:10px;
+display:block;
+font-size:32px;
+color:var(--accent);
+margin-top:10px;
 }
 
 .status{
-    display:inline-flex;
-    gap:8px;
-    align-items:center;
-    padding:8px 13px;
-    background:#a855f719;
-    border:1px solid #a855f755;
-    border-radius:20px;
-    color:var(--accent);
-    font-size:13px;
+display:inline-flex;
+gap:8px;
+align-items:center;
+padding:8px 13px;
+background:#a855f719;
+border:1px solid #a855f755;
+border-radius:20px;
+color:var(--accent);
+font-size:13px;
 }
 
 .dot{
-    width:8px;
-    height:8px;
-    border-radius:50%;
-    background:var(--accent);
-    box-shadow:0 0 10px var(--accent);
-}
-
-.analytics-graphic{
-    height:170px;
-    display:flex;
-    align-items:end;
-    gap:10px;
-    padding:20px;
-    background:#0b0811;
-    border-radius:15px;
-    margin:20px 0;
-}
-
-.analytics-graphic i{
-    flex:1;
-    border-radius:8px 8px 3px 3px;
-    background:linear-gradient(
-        transparent,
-        var(--accent)
-    );
-    opacity:.2;
-    height:35%;
-}
-
-.analytics-graphic i:nth-child(2){
-    height:65%;
-}
-
-.analytics-graphic i:nth-child(3){
-    height:45%;
-}
-
-.analytics-graphic i:nth-child(4){
-    height:80%;
-}
-
-.analytics-graphic i:nth-child(5){
-    height:55%;
-}
-
-.analytics-graphic i:nth-child(6){
-    height:90%;
-}
-
-.analytics-graphic i:nth-child(7){
-    height:70%;
+width:8px;
+height:8px;
+border-radius:50%;
+background:var(--accent);
+box-shadow:0 0 10px var(--accent);
 }
 
 label{
-    display:block;
-    margin:12px 0;
+display:block;
+margin:12px 0;
 }
 
 a{
-    color:var(--accent);
+color:var(--accent);
 }
 
 .toast{
-    display:none;
-    position:fixed;
-    right:25px;
-    bottom:25px;
-    padding:15px 20px;
-    background:#29143d;
-    border:1px solid var(--accent);
-    border-radius:12px;
-    z-index:20;
+display:none;
+position:fixed;
+right:25px;
+bottom:25px;
+padding:15px 20px;
+background:#29143d;
+border:1px solid var(--accent);
+border-radius:12px;
+z-index:20;
 }
 
 body.compact .card{
-    padding:14px;
+padding:14px;
 }
 
 @media(max-width:800px){
-    aside{
-        position:static;
-        width:100%;
-        max-height:270px;
-    }
-
-    main{
-        margin-left:0;
-        padding:20px;
-    }
-
-    header{
-        flex-wrap:wrap;
-    }
-
-    header h1{
-        font-size:32px;
-    }
+aside{
+position:static;
+width:100%;
+max-height:270px;
 }
-
+main{
+margin-left:0;
+padding:20px;
+}
+header{
+flex-wrap:wrap;
+}
+header h1{
+font-size:32px;
+}
+}
 </style>
 </head>
 
 <body>
 
 <aside>
-
-    <div class="logo">◉ NEXUS</div>
-    <div class="version">
-        WORKSPACE / 0.4
-    </div>
-
-    <nav id="nav"></nav>
-
+<div class="logo">◉ NEXUS</div>
+<div class="version">WORKSPACE / 0.5</div>
+<nav id="nav"></nav>
 </aside>
 
 <main>
 
 <header>
+<div>
+<h1>NEXUS 0.5</h1>
+<p>Твоё цифровое пространство</p>
+</div>
 
-    <div>
-        <h1>NEXUS 0.4</h1>
-        <p>Твоё цифровое пространство</p>
-    </div>
-
-    <input
-        id="search"
-        placeholder="Поиск инструментов..."
-    >
-
+<input
+id="search"
+placeholder="Поиск инструментов..."
+>
 </header>
 
 <div id="view"></div>
@@ -489,26 +434,13 @@ body.compact .card{
 <script>
 
 /* =========================
-   НАСТРОЙКА СТАТИСТИКИ
+   КОНФИГУРАЦИЯ
    ========================= */
-
-const GOATCOUNTER_SITE = "";
-
-/*
-Сюда потом вставим адрес, например:
 
 const GOATCOUNTER_SITE =
-"https://твой-адрес.goatcounter.com";
+"https://nexus-pulse.goatcounter.com";
 
-Пока оставлено пустым.
-*/
-
-
-/* =========================
-   СПИСОК ИНСТРУМЕНТОВ
-   ========================= */
-
-const tools = [
+const tools=[
 
 ["QR Generator","▦",
 "Создание QR-кодов","qr"],
@@ -548,68 +480,43 @@ const tools = [
 
 ];
 
-
-const $ = id =>
-    document.getElementById(id);
-
+const $=id=>document.getElementById(id);
 
 function read(key,def){
-
-    try{
-
-        return JSON.parse(
-            localStorage.getItem(
-                "nexus04_"+key
-            )
-        ) ?? def;
-
-    }catch{
-
-        return def;
-
-    }
-
+try{
+return JSON.parse(
+localStorage.getItem("nexus04_"+key)
+)??def;
+}catch{
+return def;
 }
-
+}
 
 function save(key,value){
-
-    try{
-
-        localStorage.setItem(
-            "nexus04_"+key,
-            JSON.stringify(value)
-        );
-
-    }catch{}
-
+try{
+localStorage.setItem(
+"nexus04_"+key,
+JSON.stringify(value)
+);
+}catch{}
 }
-
 
 function escapeText(value){
-
-    return String(value).replace(
-        /[&<>"']/g,
-        char=>({
-
-            "&":"&amp;",
-            "<":"&lt;",
-            ">":"&gt;",
-            '"':"&quot;",
-            "'":"&#39;"
-
-        }[char])
-    );
-
+return String(value).replace(
+/[&<>"']/g,
+char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char])
+);
 }
-
 
 function number(i){
-
-    return String(i+1).padStart(2,"0");
-
+return String(i+1).padStart(2,"0");
 }
-
 
 let favorites=read("favorites",[]);
 let settings=read("settings",{});
@@ -628,48 +535,32 @@ let imageName="image";
 let lastAnswer=0;
 
 let zones=read("zones",[
-
-    "Europe/Riga",
-    "Europe/Moscow",
-    "Europe/London",
-    "America/New_York",
-    "Asia/Tokyo"
-
+"Europe/Riga",
+"Europe/Moscow",
+"Europe/London",
+"America/New_York",
+"Asia/Tokyo"
 ]);
 
-
 function notify(message){
+$("toast").textContent=message;
+$("toast").style.display="block";
 
-    $("toast").textContent=message;
-    $("toast").style.display="block";
-
-    setTimeout(()=>{
-
-        $("toast").style.display="none";
-
-    },2200);
-
+setTimeout(()=>{
+$("toast").style.display="none";
+},2200);
 }
-
 
 async function copyText(value){
-
-    try{
-
-        await navigator.clipboard.writeText(
-            String(value)
-        );
-
-        notify("Скопировано");
-
-    }catch{
-
-        notify("Не удалось скопировать");
-
-    }
-
+try{
+await navigator.clipboard.writeText(
+String(value)
+);
+notify("Скопировано");
+}catch{
+notify("Не удалось скопировать");
 }
-
+}
 
 /* =========================
    НАВИГАЦИЯ
@@ -677,336 +568,257 @@ async function copyText(value){
 
 function renderNav(){
 
-    let items=[
+let items=[
 
-        ["home","⌂ Главная"],
+["home","⌂ Главная"],
 
-        ["favorites","☆ Избранное"],
+["favorites","☆ Избранное"],
 
-        ["analytics","◈ Статистика"],
+["analytics","◈ Статистика"],
 
-        ...tools.map((tool,i)=>[
+...tools.map((tool,i)=>[
+tool[3],
+number(i)+" · "+tool[0]
+])
 
-            tool[3],
+];
 
-            number(i)+" · "+tool[0]
+$("nav").innerHTML=items.map(
+([id,name])=>`
 
-        ])
+<button
+class="nav ${page===id?"active":""}"
+onclick="openPage('${id}')"
+>
 
-    ];
+${name}
 
-    $("nav").innerHTML=items.map(
-        ([id,name])=>`
+</button>
 
-        <button
-
-            class="nav ${
-                page===id?"active":""
-            }"
-
-            onclick="openPage('${id}')"
-
-        >
-
-            ${name}
-
-        </button>
-
-    `).join("");
+`
+).join("");
 
 }
-
 
 function renderCards(filter=""){
 
-    let list=tools.map(
-        (tool,i)=>[tool,i]
-    );
+let list=tools.map(
+(tool,i)=>[tool,i]
+);
 
-    if(page==="favorites"){
-
-        list=list.filter(
-            ([tool])=>
-                favorites.includes(tool[3])
-        );
-
-    }
-
-    list=list.filter(
-        ([tool,i])=>
-
-            (
-                number(i)+" "+
-                tool.join(" ")
-            ).toLowerCase().includes(
-                filter.toLowerCase()
-            )
-
-    );
-
-
-    if(!list.length){
-
-        return `<p>Ничего не найдено.</p>`;
-
-    }
-
-
-    return `
-
-        <div class="grid">
-
-        ${list.map(([tool,i])=>`
-
-            <article class="card">
-
-                <button
-
-                    class="favorite"
-
-                    onclick="toggleFavorite(
-                        '${tool[3]}'
-                    )"
-
-                >
-
-                    ${
-                        favorites.includes(tool[3])
-                        ?"★":"☆"
-                    }
-
-                </button>
-
-                <div class="number">
-
-                    ${number(i)} / TOOL
-
-                </div>
-
-                <div class="symbol">
-
-                    ${tool[1]}
-
-                </div>
-
-                <h2>${tool[0]}</h2>
-
-                <p>${tool[2]}</p>
-
-                <button
-
-                    class="open"
-
-                    onclick="openPage(
-                        '${tool[3]}'
-                    )"
-
-                >
-
-                    Открыть →
-
-                </button>
-
-            </article>
-
-        `).join("")}
-
-        </div>
-
-    `;
-
+if(page==="favorites"){
+list=list.filter(
+([tool])=>favorites.includes(tool[3])
+);
 }
 
+list=list.filter(
+([tool,i])=>
+(
+number(i)+" "+
+tool.join(" ")
+).toLowerCase().includes(
+filter.toLowerCase()
+)
+);
+
+if(!list.length){
+return `<p>Ничего не найдено.</p>`;
+}
+
+return `
+
+<div class="grid">
+
+${list.map(([tool,i])=>`
+
+<article class="card">
+
+<button
+class="favorite"
+onclick="toggleFavorite('${tool[3]}')"
+>
+${favorites.includes(tool[3])?"★":"☆"}
+</button>
+
+<div class="number">
+${number(i)} / TOOL
+</div>
+
+<div class="symbol">
+${tool[1]}
+</div>
+
+<h2>${tool[0]}</h2>
+
+<p>${tool[2]}</p>
+
+<button
+class="open"
+onclick="openPage('${tool[3]}')"
+>
+Открыть →
+</button>
+
+</article>
+
+`).join("")}
+
+</div>
+
+`;
+
+}
 
 function toggleFavorite(id){
 
-    if(favorites.includes(id)){
+if(favorites.includes(id)){
 
-        favorites=favorites.filter(
-            item=>item!==id
-        );
+favorites=favorites.filter(
+item=>item!==id
+);
 
-    }else{
+}else{
 
-        favorites.push(id);
-
-    }
-
-    save("favorites",favorites);
-
-    renderNav();
-
-    if(
-
-        page==="home"||
-
-        page==="favorites"
-
-    ){
-
-        $("view").innerHTML=
-            renderCards($("search").value);
-
-    }else{
-
-        notify("Избранное обновлено");
-
-    }
+favorites.push(id);
 
 }
 
+save("favorites",favorites);
+
+renderNav();
+
+if(page==="home"||page==="favorites"){
+
+$("view").innerHTML=
+renderCards($("search").value);
+
+}else{
+
+notify("Избранное обновлено");
+
+}
+
+}
 
 function openPage(id){
 
-    clearInterval(clockInterval);
+clearInterval(clockInterval);
 
-    page=id;
+page=id;
 
-    $("search").value="";
+$("search").value="";
 
-    renderNav();
+renderNav();
 
+if(id==="home"||id==="favorites"){
 
-    if(
+$("view").innerHTML=`
 
-        id==="home"||
+<h2>
+${id==="home"
+?"Все инструменты"
+:"Избранное"}
+</h2>
 
-        id==="favorites"
+<p>
+${id==="home"
+?"12 инструментов для твоих задач."
+:"Твои любимые инструменты."}
+</p>
 
-    ){
+${renderCards()}
 
-        $("view").innerHTML=`
+`;
 
-            <h2>
-
-                ${
-                    id==="home"
-                    ?"Все инструменты"
-                    :"Избранное"
-                }
-
-            </h2>
-
-            <p>
-
-                ${
-                    id==="home"
-                    ?"12 инструментов для твоих задач."
-                    :"Твои любимые инструменты."
-                }
-
-            </p>
-
-            ${renderCards()}
-
-        `;
-
-        return;
-
-    }
-
-
-    if(id==="analytics"){
-
-        $("view").innerHTML=
-            analyticsView();
-
-        return;
-
-    }
-
-
-    let tool=tools.find(
-        item=>item[3]===id
-    );
-
-
-    if(!tool){
-
-        openPage("home");
-
-        return;
-
-    }
-
-
-    $("view").innerHTML=`
-
-        <button
-
-            onclick="openPage('home')"
-
-        >
-
-            ← Назад
-
-        </button>
-
-        <section class="panel">
-
-            <div class="number">
-
-                ${
-                    number(
-                        tools.indexOf(tool)
-                    )
-                } / TOOL
-
-            </div>
-
-            <h1>${tool[0]}</h1>
-
-            <p>${tool[2]}</p>
-
-            ${views[id]}
-
-        </section>
-
-    `;
-
-
-    if(id==="text")analyzeText();
-
-    if(id==="password")generatePassword();
-
-    if(id==="palette")generatePalette();
-
-    if(id==="hex")convertHex();
-
-    if(id==="focus")renderTimer();
-
-    if(id==="clock")renderClocks();
-
-    if(id==="calc")renderHistory();
-
-    if(id==="settings")loadSettings();
-
-    if(id==="notes"){
-
-        $("note").value=
-            read("note","");
-
-    }
+return;
 
 }
 
+if(id==="analytics"){
+
+$("view").innerHTML=
+analyticsView();
+
+loadAnalytics();
+
+return;
+
+}
+
+let tool=tools.find(
+item=>item[3]===id
+);
+
+if(!tool){
+
+openPage("home");
+
+return;
+
+}
+
+$("view").innerHTML=`
+
+<button onclick="openPage('home')">
+← Назад
+</button>
+
+<section class="panel">
+
+<div class="number">
+${number(tools.indexOf(tool))} / TOOL
+</div>
+
+<h1>${tool[0]}</h1>
+
+<p>${tool[2]}</p>
+
+${views[id]}
+
+</section>
+
+`;
+
+if(id==="text")analyzeText();
+
+if(id==="password")generatePassword();
+
+if(id==="palette")generatePalette();
+
+if(id==="hex")convertHex();
+
+if(id==="focus")renderTimer();
+
+if(id==="clock")renderClocks();
+
+if(id==="calc")renderHistory();
+
+if(id==="settings")loadSettings();
+
+if(id==="notes"){
+
+$("note").value=read("note","");
+
+}
+
+}
 
 $("search").oninput=event=>{
 
-    page="home";
+page="home";
 
-    renderNav();
+renderNav();
 
-    $("view").innerHTML=`
+$("view").innerHTML=`
 
-        <h2>Результаты поиска</h2>
+<h2>Результаты поиска</h2>
 
-        ${renderCards(event.target.value)}
+${renderCards(event.target.value)}
 
-    `;
+`;
 
 };
-
 
 /* =========================
    13. СТАТИСТИКА
@@ -1014,284 +826,148 @@ $("search").oninput=event=>{
 
 function analyticsView(){
 
-    let connected=
+return `
 
-        GOATCOUNTER_SITE.trim()!==""
+<button onclick="openPage('home')">
+← Назад
+</button>
 
+<section class="panel">
 
-    return `
+<div class="number">
+13 / ANALYTICS
+</div>
 
-        <button
+<h1>Статистика NEXUS</h1>
 
-            onclick="openPage('home')"
+<p>Посещаемость твоего сайта</p>
 
-        >
+<div class="status">
 
-            ← Назад
+<span class="dot"></span>
 
-        </button>
+<span id="analyticsStatus">
+Загрузка данных...
+</span>
 
+</div>
 
-        <section class="panel">
+<div class="stats-grid">
 
-            <div class="number">
+<div class="stat">
+<span>Всего посещений</span>
+<strong id="totalCount">—</strong>
+</div>
 
-                13 / ANALYTICS
+<div class="stat">
+<span>Сегодня</span>
+<strong>—</strong>
+</div>
 
-            </div>
+<div class="stat">
+<span>За неделю</span>
+<strong>—</strong>
+</div>
 
+<div class="stat">
+<span>За месяц</span>
+<strong>—</strong>
+</div>
 
-            <h1>Статистика NEXUS</h1>
+</div>
 
-            <p>
+<div class="output" id="analyticsMessage">
+Получение публичного счётчика...
+</div>
 
-                Посещаемость твоего сайта
+<div class="row">
 
-            </p>
+<button
+class="primary"
+onclick="loadAnalytics()"
+>
+↻ Обновить
+</button>
 
+<button onclick="openAnalytics()">
+Открыть статистику
+</button>
 
-            <div class="status">
+</div>
 
-                <span class="dot"></span>
+<p>
+Источник данных — GoatCounter.
+</p>
 
-                ${
-                    connected
+<small>
+Общий счётчик показывает посещения,
+а не обязательно уникальных людей.
+Данные за отдельные периоды через
+публичный общий счётчик не загружаются.
+</small>
 
-                    ?"Счётчик настроен"
+</section>
 
-                    :"Ожидает подключения"
-
-                }
-
-            </div>
-
-
-            <div class="stats-grid">
-
-                <div class="stat">
-
-                    <span>
-
-                        Всего посетителей
-
-                    </span>
-
-                    <strong>—</strong>
-
-                </div>
-
-
-                <div class="stat">
-
-                    <span>Сегодня</span>
-
-                    <strong>—</strong>
-
-                </div>
-
-
-                <div class="stat">
-
-                    <span>За неделю</span>
-
-                    <strong>—</strong>
-
-                </div>
-
-
-                <div class="stat">
-
-                    <span>За месяц</span>
-
-                    <strong>—</strong>
-
-                </div>
-
-            </div>
-
-
-            <h3>Посещаемость</h3>
-
-            <p>
-
-                Данные отображаются
-
-                в панели аналитики.
-
-            </p>
-
-
-            <div
-
-                class="analytics-graphic"
-
-                aria-hidden="true"
-
-            >
-
-                <i></i>
-
-                <i></i>
-
-                <i></i>
-
-                <i></i>
-
-                <i></i>
-
-                <i></i>
-
-                <i></i>
-
-            </div>
-
-
-            <small>
-
-                Это декоративный график,
-
-                а не реальные данные.
-
-            </small>
-
-
-            <div class="output">
-
-                ${
-                    connected
-
-                    ?"Адрес счётчика указан."
-
-                    :"Счётчик пока не подключён."
-
-                }
-
-            </div>
-
-
-            <div class="row">
-
-                <button
-
-                    class="primary"
-
-                    onclick="openAnalytics()"
-
-                >
-
-                    Открыть статистику
-
-                </button>
-
-
-                <button
-
-                    onclick="openCounterSetup()"
-
-                >
-
-                    Подключить счётчик
-
-                </button>
-
-            </div>
-
-
-            <p>
-
-                Подробная аналитика
-
-                открывается в GoatCounter.
-
-                Карточки выше пока не
-
-                загружают данные автоматически.
-
-            </p>
-
-
-            <small>
-
-                Повторные посещения
-
-                и уникальные посетители —
-
-                разные показатели.
-
-            </small>
-
-        </section>
-
-    `;
+`;
 
 }
 
+async function loadAnalytics(){
+
+if(!$("totalCount"))return;
+
+$("analyticsStatus").textContent=
+"Загрузка...";
+
+try{
+
+let response=await fetch(
+GOATCOUNTER_SITE+
+"/counter/TOTAL.json"
+);
+
+if(!response.ok){
+throw Error();
+}
+
+let data=await response.json();
+
+if(data.count===undefined){
+throw Error();
+}
+
+$("totalCount").textContent=
+data.count;
+
+$("analyticsStatus").textContent=
+"Данные получены";
+
+$("analyticsMessage").textContent=
+"Общий публичный счётчик загружен.";
+
+}catch{
+
+$("totalCount").textContent="—";
+
+$("analyticsStatus").textContent=
+"Данные недоступны";
+
+$("analyticsMessage").textContent=
+"Проверь, разрешён ли публичный счётчик в настройках GoatCounter.";
+
+}
+
+}
 
 function openAnalytics(){
 
-    if(!GOATCOUNTER_SITE){
-
-        notify(
-
-            "Сначала подключи GoatCounter"
-
-        );
-
-        return;
-
-    }
-
-
-    try{
-
-        let url=new URL(
-
-            GOATCOUNTER_SITE
-
-        );
-
-
-        if(url.protocol!=="https:"){
-
-            throw Error();
-
-        }
-
-
-        window.open(
-
-            url.href,
-
-            "_blank",
-
-            "noopener,noreferrer"
-
-        );
-
-
-    }catch{
-
-        notify("Неверный адрес счётчика");
-
-    }
+window.open(
+GOATCOUNTER_SITE,
+"_blank",
+"noopener,noreferrer"
+);
 
 }
-
-
-function openCounterSetup(){
-
-    window.open(
-
-        "https://www.goatcounter.com/",
-
-        "_blank",
-
-        "noopener,noreferrer"
-
-    );
-
-}
-
 
 /* =========================
    01. QR GENERATOR
@@ -1299,124 +975,84 @@ function openCounterSetup(){
 
 async function generateQR(){
 
-    let value=$("qrText").value.trim();
+let value=$("qrText").value.trim();
 
-    if(!value){
+if(!value){
 
-        notify("Введите текст");
+notify("Введите текст");
 
-        return;
-
-    }
-
-
-    $("qrResult").textContent="Загрузка...";
-
-
-    try{
-
-        if(!window.QRCode){
-
-            await new Promise(
-
-                (resolve,reject)=>{
-
-                    let script=
-
-                        document.createElement(
-
-                            "script"
-
-                        );
-
-
-                    script.src=
-
-                        "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
-
-
-                    script.onload=resolve;
-
-                    script.onerror=reject;
-
-
-                    document.head.append(script);
-
-                }
-
-            );
-
-        }
-
-
-        if(!QRCode.toDataURL){
-
-            throw Error();
-
-        }
-
-
-        let image=await QRCode.toDataURL(
-
-            value,
-
-            {
-
-                width:320,
-
-                margin:2
-
-            }
-
-        );
-
-
-        $("qrResult").innerHTML=`
-
-            <img
-
-                src="${image}"
-
-                width="220"
-
-                style="max-width:100%"
-
-            >
-
-
-            <p>
-
-                <button
-
-                    onclick="downloadURL(
-
-                        '${image}',
-
-                        'nexus-qr.png'
-
-                    )"
-
-                >
-
-                    Скачать PNG
-
-                </button>
-
-            </p>
-
-        `;
-
-
-    }catch{
-
-        $("qrResult").textContent=
-
-            "Не удалось загрузить QR-библиотеку.";
-
-    }
+return;
 
 }
 
+$("qrResult").textContent="Загрузка...";
+
+try{
+
+if(!window.QRCode){
+
+await new Promise((resolve,reject)=>{
+
+let script=document.createElement("script");
+
+script.src=
+"https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
+
+script.onload=resolve;
+
+script.onerror=reject;
+
+document.head.append(script);
+
+});
+
+}
+
+if(!QRCode.toDataURL){
+
+throw Error();
+
+}
+
+let image=await QRCode.toDataURL(
+
+value,
+
+{
+width:320,
+margin:2
+}
+
+);
+
+$("qrResult").innerHTML=`
+
+<img
+src="${image}"
+width="220"
+style="max-width:100%"
+>
+
+<p>
+
+<button
+onclick="downloadURL('${image}','nexus-qr.png')"
+>
+Скачать PNG
+</button>
+
+</p>
+
+`;
+
+}catch{
+
+$("qrResult").textContent=
+"Не удалось загрузить QR-библиотеку.";
+
+}
+
+}
 
 /* =========================
    02. TEXT ANALYZER
@@ -1424,16 +1060,13 @@ async function generateQR(){
 
 function analyzeText(){
 
-    let text=$("textInput").value;
+let text=$("textInput").value;
 
-    let words=text.trim()
+let words=text.trim()
+?text.trim().split(/\s+/)
+:[];
 
-        ?text.trim().split(/\s+/)
-
-        :[];
-
-
-    $("textResult").textContent=
+$("textResult").textContent=
 
 `Символы: ${text.length}
 
@@ -1447,95 +1080,64 @@ function analyzeText(){
 
 }
 
-
 /* =========================
    03. PASSWORD LAB
    ========================= */
 
 function generatePassword(){
 
-    let groups=[];
+let groups=[];
 
-    if($("upper").checked){
+if($("upper").checked){
+groups.push(
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+);
+}
 
-        groups.push(
+if($("lower").checked){
+groups.push(
+"abcdefghijklmnopqrstuvwxyz"
+);
+}
 
-            "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+if($("digits").checked){
+groups.push("0123456789");
+}
 
-        );
+if($("symbols").checked){
+groups.push("!@#$%^&*_-+=");
+}
 
-    }
+let pool=groups.join("");
 
+let length=+$("passwordLength").value;
 
-    if($("lower").checked){
+$("lengthLabel").textContent=length;
 
-        groups.push(
+if(!pool){
 
-            "abcdefghijklmnopqrstuvwxyz"
+$("passwordResult").textContent=
+"Выберите символы";
 
-        );
-
-    }
-
-
-    if($("digits").checked){
-
-        groups.push(
-
-            "0123456789"
-
-        );
-
-    }
-
-
-    if($("symbols").checked){
-
-        groups.push(
-
-            "!@#$%^&*_-+="
-
-        );
-
-    }
-
-
-    let pool=groups.join("");
-
-    let length=+$("passwordLength").value;
-
-
-    $("lengthLabel").textContent=length;
-
-
-    if(!pool){
-
-        $("passwordResult").textContent=
-
-            "Выберите символы";
-
-        return;
-
-    }
-
-
-    let values=new Uint32Array(length);
-
-    crypto.getRandomValues(values);
-
-
-    $("passwordResult").textContent=
-
-        Array.from(
-
-            values,
-
-            value=>pool[value%pool.length]
-
-        ).join("");
+return;
 
 }
 
+let values=new Uint32Array(length);
+
+crypto.getRandomValues(values);
+
+$("passwordResult").textContent=
+
+Array.from(
+
+values,
+
+value=>pool[value%pool.length]
+
+).join("");
+
+}
 
 /* =========================
    04. COLOR PALETTE
@@ -1543,48 +1145,41 @@ function generatePassword(){
 
 function generatePalette(){
 
-    let values=new Uint32Array(5);
+let values=new Uint32Array(5);
 
-    crypto.getRandomValues(values);
+crypto.getRandomValues(values);
 
+$("paletteResult").innerHTML=
 
-    $("paletteResult").innerHTML=
+Array.from(values,value=>{
 
-        Array.from(values,value=>{
+let color="#"+
 
-            let color="#"+
+(value%16777216)
 
-                (value%16777216)
+.toString(16)
 
-                .toString(16)
+.padStart(6,"0")
 
-                .padStart(6,"0")
+.toUpperCase();
 
-                .toUpperCase();
+return `
 
+<div
+class="swatch"
+style="background:${color}"
+onclick="copyText('${color}')"
+>
 
-            return `
+${color}
 
-                <div
+</div>
 
-                    class="swatch"
+`;
 
-                    style="background:${color}"
-
-                    onclick="copyText('${color}')"
-
-                >
-
-                    ${color}
-
-                </div>
-
-            `;
-
-        }).join("");
+}).join("");
 
 }
-
 
 /* =========================
    05. HEX / RGB
@@ -1592,57 +1187,40 @@ function generatePalette(){
 
 function convertHex(){
 
-    let value=$("hexInput").value
+let value=$("hexInput").value
+.replace("#","");
 
-        .replace("#","");
+if(/^[0-9a-f]{3}$/i.test(value)){
 
-
-    if(/^[0-9a-f]{3}$/i.test(value)){
-
-        value=value.split("")
-
-            .map(x=>x+x)
-
-            .join("");
-
-    }
-
-
-    if(!/^[0-9a-f]{6}$/i.test(value)){
-
-        $("hexResult").textContent=
-
-            "Введите корректный HEX";
-
-        return;
-
-    }
-
-
-    let rgb=[0,2,4].map(
-
-        i=>parseInt(
-
-            value.slice(i,i+2),
-
-            16
-
-        )
-
-    );
-
-
-    $("hexResult").textContent=
-
-        "rgb("+rgb.join(", ")+")";
-
-
-    $("colorPreview").style.background=
-
-        "#"+value;
+value=value.split("")
+.map(x=>x+x)
+.join("");
 
 }
 
+if(!/^[0-9a-f]{6}$/i.test(value)){
+
+$("hexResult").textContent=
+"Введите корректный HEX";
+
+return;
+
+}
+
+let rgb=[0,2,4].map(
+
+i=>parseInt(value.slice(i,i+2),16)
+
+);
+
+$("hexResult").textContent=
+
+"rgb("+rgb.join(", ")+")";
+
+$("colorPreview").style.background=
+"#"+value;
+
+}
 
 /* =========================
    06. FOCUS TIMER
@@ -1650,122 +1228,97 @@ function convertHex(){
 
 function renderTimer(){
 
-    if(!$("timerDisplay"))return;
+if(!$("timerDisplay"))return;
 
+let seconds=timerEnd
 
-    let seconds=timerEnd
+?Math.max(
 
-        ?Math.max(
+0,
 
-            0,
+Math.ceil((timerEnd-Date.now())/1000)
 
-            Math.ceil(
+)
 
-                (timerEnd-Date.now())/1000
+:timerLeft;
 
-            )
+let minutes=Math.floor(seconds/60);
 
-        )
+$("timerDisplay").textContent=
 
-        :timerLeft;
+String(minutes).padStart(2,"0")
 
++":"
 
-    let minutes=
++String(seconds%60).padStart(2,"0");
 
-        Math.floor(seconds/60);
+if(timerEnd&&seconds===0){
 
+timerEnd=0;
 
-    $("timerDisplay").textContent=
+timerLeft=0;
 
-        String(minutes).padStart(2,"0")
+clearInterval(timerInterval);
 
-        +":"+
-
-        String(seconds%60).padStart(2,"0");
-
-
-    if(timerEnd&&seconds===0){
-
-        timerEnd=0;
-
-        timerLeft=0;
-
-        clearInterval(timerInterval);
-
-        notify("Таймер завершён");
-
-    }
+notify("Таймер завершён");
 
 }
 
+}
 
 function startTimer(){
 
-    if(timerEnd||!timerLeft)return;
+if(timerEnd||!timerLeft)return;
 
+timerEnd=Date.now()+timerLeft*1000;
 
-    timerEnd=
+clearInterval(timerInterval);
 
-        Date.now()+timerLeft*1000;
+timerInterval=setInterval(
 
+renderTimer,
 
-    clearInterval(timerInterval);
+200
 
+);
 
-    timerInterval=setInterval(
-
-        renderTimer,
-
-        200
-
-    );
-
-
-    renderTimer();
+renderTimer();
 
 }
-
 
 function pauseTimer(){
 
-    if(timerEnd){
+if(timerEnd){
 
-        timerLeft=Math.max(
+timerLeft=Math.max(
 
-            0,
+0,
 
-            Math.ceil(
+Math.ceil((timerEnd-Date.now())/1000)
 
-                (timerEnd-Date.now())/1000
-
-            )
-
-        );
-
-    }
-
-
-    timerEnd=0;
-
-    clearInterval(timerInterval);
-
-    renderTimer();
+);
 
 }
 
+timerEnd=0;
+
+clearInterval(timerInterval);
+
+renderTimer();
+
+}
 
 function setTimer(minutes){
 
-    timerEnd=0;
+timerEnd=0;
 
-    clearInterval(timerInterval);
+clearInterval(timerInterval);
 
-    timerLeft=minutes*60;
+timerLeft=minutes*60;
 
-    renderTimer();
+renderTimer();
 
 }
-
 
 /* =========================
    07. WEATHER
@@ -1773,58 +1326,50 @@ function setTimer(minutes){
 
 async function getWeather(){
 
-    let city=$("city").value.trim();
+let city=$("city").value.trim();
 
-    if(!city)return;
+if(!city)return;
 
+$("weatherResult").textContent=
+"Поиск...";
 
-    $("weatherResult").textContent=
+try{
 
-        "Поиск...";
+let geo=await fetch(
 
+"https://geocoding-api.open-meteo.com/v1/search?name="
 
-    try{
++encodeURIComponent(city)
 
-        let geo=await fetch(
++"&count=1&language=ru"
 
-            "https://geocoding-api.open-meteo.com/v1/search?name="+
+).then(response=>response.json());
 
-            encodeURIComponent(city)+
+if(!geo.results?.length){
 
-            "&count=1&language=ru"
+throw Error("Город не найден");
 
-        ).then(response=>response.json());
+}
 
+let location=geo.results[0];
 
-        if(!geo.results?.length){
+let data=await fetch(
 
-            throw Error("Город не найден");
+"https://api.open-meteo.com/v1/forecast"
 
-        }
++"?latitude="+location.latitude
 
++"&longitude="+location.longitude
 
-        let location=geo.results[0];
++"&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m"
 
++"&timezone=auto"
 
-        let data=await fetch(
+).then(response=>response.json());
 
-            "https://api.open-meteo.com/v1/forecast"+
+let current=data.current;
 
-            "?latitude="+location.latitude+
-
-            "&longitude="+location.longitude+
-
-            "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m"+
-
-            "&timezone=auto"
-
-        ).then(response=>response.json());
-
-
-        let current=data.current;
-
-
-        $("weatherResult").textContent=
+$("weatherResult").textContent=
 
 `${location.name}, ${location.country}
 
@@ -1834,333 +1379,260 @@ async function getWeather(){
 
 Ветер: ${current.wind_speed_10m} км/ч`;
 
+}catch{
 
-    }catch{
+$("weatherResult").textContent=
 
-        $("weatherResult").textContent=
-
-            "Не удалось получить погоду. Проверь интернет или название города.";
-
-    }
+"Не удалось получить погоду. Проверь интернет или название города.";
 
 }
 
+}
 
 /* =========================
-   08. CALCULATOR
+   08. SMART CALCULATOR
    ========================= */
 
 function calculatorKey(key){
 
-    let input=$("expression");
+let input=$("expression");
 
+if(key==="="){
 
-    if(key==="="){
+calculate();
 
-        calculate();
-
-        return;
-
-    }
-
-
-    if(key==="C"){
-
-        input.value="";
-
-        $("calcResult").textContent="0";
-
-        return;
-
-    }
-
-
-    if(key==="⌫"){
-
-        input.value=
-
-            input.value.slice(0,-1);
-
-        return;
-
-    }
-
-
-    input.value+=
-
-        key==="Ans"
-
-        ?lastAnswer
-
-        :key==="√"
-
-        ?"sqrt("
-
-        :key;
+return;
 
 }
 
+if(key==="C"){
+
+input.value="";
+
+$("calcResult").textContent="0";
+
+return;
+
+}
+
+if(key==="⌫"){
+
+input.value=input.value.slice(0,-1);
+
+return;
+
+}
+
+input.value+=
+
+key==="Ans"
+
+?lastAnswer
+
+:key==="√"
+
+?"sqrt("
+
+:key;
+
+}
 
 function evaluateMath(expression){
 
-    let clean=expression.replace(/\s/g,"");
+let clean=expression.replace(/\s/g,"");
 
+let tokens=clean.match(
 
-    let tokens=clean.match(
+/(?:\d+\.?\d*|\.\d+)|sqrt|[()+*/%^.-]/g
 
-        /(?:\d+\.?\d*|\.\d+)|sqrt|[()+*/%^.-]/g
+)||[];
 
-    )||[];
+if(tokens.join("")!==clean){
 
-
-    if(tokens.join("")!==clean){
-
-        throw Error();
-
-    }
-
-
-    let i=0;
-
-
-    function atom(){
-
-        let token=tokens[i++];
-
-
-        if(token==="-")return -atom();
-
-        if(token==="+")return atom();
-
-
-        if(token==="sqrt"){
-
-            if(tokens[i++]!=="("){
-
-                throw Error();
-
-            }
-
-
-            let value=expr();
-
-
-            if(tokens[i++]!==")"){
-
-                throw Error();
-
-            }
-
-
-            return Math.sqrt(value);
-
-        }
-
-
-        if(token==="("){
-
-            let value=expr();
-
-
-            if(tokens[i++]!==")"){
-
-                throw Error();
-
-            }
-
-
-            return value;
-
-        }
-
-
-        if(
-
-            !token||
-
-            !/^(\d|\.)/.test(token)
-
-        ){
-
-            throw Error();
-
-        }
-
-
-        return Number(token);
-
-    }
-
-
-    function power(){
-
-        let value=atom();
-
-
-        if(tokens[i]==="^"){
-
-            i++;
-
-            value=value**power();
-
-        }
-
-
-        return value;
-
-    }
-
-
-    function term(){
-
-        let value=power();
-
-
-        while(
-
-            ["*","/","%"].includes(
-
-                tokens[i]
-
-            )
-
-        ){
-
-            let operator=tokens[i++];
-
-            let next=power();
-
-
-            if(operator==="*")value*=next;
-
-            if(operator==="/")value/=next;
-
-            if(operator==="%")value%=next;
-
-        }
-
-
-        return value;
-
-    }
-
-
-    function expr(){
-
-        let value=term();
-
-
-        while(
-
-            ["+","-"].includes(tokens[i])
-
-        ){
-
-            let operator=tokens[i++];
-
-            let next=term();
-
-
-            if(operator==="+")value+=next;
-
-            if(operator==="-")value-=next;
-
-        }
-
-
-        return value;
-
-    }
-
-
-    let result=expr();
-
-
-    if(
-
-        i!==tokens.length||
-
-        !Number.isFinite(result)
-
-    ){
-
-        throw Error();
-
-    }
-
-
-    return Number(
-
-        result.toPrecision(14)
-
-    );
+throw Error();
 
 }
 
+let i=0;
+
+function atom(){
+
+let token=tokens[i++];
+
+if(token==="-")return -atom();
+
+if(token==="+")return atom();
+
+if(token==="sqrt"){
+
+if(tokens[i++]!=="("){
+
+throw Error();
+
+}
+
+let value=expr();
+
+if(tokens[i++]!==")"){
+
+throw Error();
+
+}
+
+return Math.sqrt(value);
+
+}
+
+if(token==="("){
+
+let value=expr();
+
+if(tokens[i++]!==")"){
+
+throw Error();
+
+}
+
+return value;
+
+}
+
+if(!token||!/^(\d|\.)/.test(token)){
+
+throw Error();
+
+}
+
+return Number(token);
+
+}
+
+function power(){
+
+let value=atom();
+
+if(tokens[i]==="^"){
+
+i++;
+
+value=value**power();
+
+}
+
+return value;
+
+}
+
+function term(){
+
+let value=power();
+
+while(["*","/","%"].includes(tokens[i])){
+
+let operator=tokens[i++];
+
+let next=power();
+
+if(operator==="*")value*=next;
+
+if(operator==="/")value/=next;
+
+if(operator==="%")value%=next;
+
+}
+
+return value;
+
+}
+
+function expr(){
+
+let value=term();
+
+while(["+","-"].includes(tokens[i])){
+
+let operator=tokens[i++];
+
+let next=term();
+
+if(operator==="+")value+=next;
+
+if(operator==="-")value-=next;
+
+}
+
+return value;
+
+}
+
+let result=expr();
+
+if(
+
+i!==tokens.length||
+
+!Number.isFinite(result)
+
+){
+
+throw Error();
+
+}
+
+return Number(result.toPrecision(14));
+
+}
 
 function calculate(){
 
-    try{
+try{
 
-        let expression=
+let expression=$("expression").value;
 
-            $("expression").value;
+lastAnswer=evaluateMath(expression);
 
+$("calcResult").textContent=lastAnswer;
 
-        lastAnswer=
+history.unshift(
 
-            evaluateMath(expression);
+expression+" = "+lastAnswer
 
+);
 
-        $("calcResult").textContent=
+history=history.slice(0,20);
 
-            lastAnswer;
+save("history",history);
 
+renderHistory();
 
-        history.unshift(
+}catch{
 
-            expression+" = "+lastAnswer
-
-        );
-
-
-        history=history.slice(0,20);
-
-
-        save("history",history);
-
-        renderHistory();
-
-
-    }catch{
-
-        $("calcResult").textContent=
-
-            "Ошибка выражения";
-
-    }
+$("calcResult").textContent=
+"Ошибка выражения";
 
 }
 
+}
 
 function renderHistory(){
 
-    $("history").innerHTML=
+$("history").innerHTML=
 
-        history.map(item=>`
+history.map(
 
-            <div class="clock">
+item=>`
 
-                ${escapeText(item)}
+<div class="clock">
 
-            </div>
+${escapeText(item)}
 
-        `).join("")
+</div>
 
-        ||"<small>Пока пусто</small>";
+`
+
+).join("")||"<small>Пока пусто</small>";
 
 }
-
 
 /* =========================
    09. WORLD CLOCK
@@ -2168,134 +1640,105 @@ function renderHistory(){
 
 const zoneNames={
 
-    "Europe/Riga":"Рига",
+"Europe/Riga":"Рига",
 
-    "Europe/Moscow":"Москва",
+"Europe/Moscow":"Москва",
 
-    "Europe/London":"Лондон",
+"Europe/London":"Лондон",
 
-    "America/New_York":"Нью-Йорк",
+"America/New_York":"Нью-Йорк",
 
-    "Asia/Tokyo":"Токио",
+"Asia/Tokyo":"Токио",
 
-    "Europe/Paris":"Париж",
+"Europe/Paris":"Париж",
 
-    "Asia/Dubai":"Дубай",
+"Asia/Dubai":"Дубай",
 
-    "Australia/Sydney":"Сидней"
+"Australia/Sydney":"Сидней"
 
 };
 
-
 function renderClocks(){
 
-    clearInterval(clockInterval);
+clearInterval(clockInterval);
 
+function update(){
 
-    function update(){
+if(!$("clocks"))return;
 
-        if(!$("clocks"))return;
+$("clocks").innerHTML=
 
+zones.map(zone=>`
 
-        $("clocks").innerHTML=
+<div class="clock">
 
-            zones.map(zone=>`
+<small>${zoneNames[zone]}</small>
 
-                <div class="clock">
+<div style="font-size:28px">
 
-                    <small>
+${new Date().toLocaleTimeString(
 
-                        ${zoneNames[zone]}
+"ru-RU",
 
-                    </small>
+{timeZone:zone}
 
-                    <div style="font-size:28px">
+)}
 
-                        ${new Date().toLocaleTimeString(
+</div>
 
-                            "ru-RU",
+<small>
 
-                            {timeZone:zone}
+${new Date().toLocaleDateString(
 
-                        )}
+"ru-RU",
 
-                    </div>
+{timeZone:zone}
 
-                    <small>
+)}
 
-                        ${new Date().toLocaleDateString(
+</small>
 
-                            "ru-RU",
+<button onclick="removeClock('${zone}')">
+×
+</button>
 
-                            {timeZone:zone}
+</div>
 
-                        )}
-
-                    </small>
-
-
-                    <button
-
-                        onclick="removeClock('${zone}')"
-
-                    >
-
-                        ×
-
-                    </button>
-
-                </div>
-
-            `).join("");
-
-    }
-
-
-    update();
-
-    clockInterval=setInterval(
-
-        update,
-
-        1000
-
-    );
+`).join("");
 
 }
 
+update();
+
+clockInterval=setInterval(update,1000);
+
+}
 
 function addClock(){
 
-    let zone=$("zone").value;
+let zone=$("zone").value;
 
+if(!zones.includes(zone)){
 
-    if(!zones.includes(zone)){
+zones.push(zone);
 
-        zones.push(zone);
+save("zones",zones);
 
-        save("zones",zones);
-
-        renderClocks();
-
-    }
+renderClocks();
 
 }
 
+}
 
 function removeClock(zone){
 
-    zones=zones.filter(
+zones=zones.filter(item=>item!==zone);
 
-        item=>item!==zone
+save("zones",zones);
 
-    );
-
-    save("zones",zones);
-
-    renderClocks();
+renderClocks();
 
 }
-
 
 /* =========================
    10. QUICK NOTES
@@ -2303,71 +1746,58 @@ function removeClock(zone){
 
 function saveNote(){
 
-    save("note",$("note").value);
+save("note",$("note").value);
 
-
-    $("noteStatus").textContent=
-
-        "Сохранено локально";
+$("noteStatus").textContent=
+"Сохранено локально";
 
 }
-
-
-/* =========================
-   СКАЧИВАНИЕ
-   ========================= */
 
 function downloadURL(url,name){
 
-    let link=document.createElement("a");
+let link=document.createElement("a");
 
+link.href=url;
 
-    link.href=url;
+link.download=name;
 
-    link.download=name;
-
-    link.click();
+link.click();
 
 }
-
 
 function downloadBlob(blob,name){
 
-    let url=URL.createObjectURL(blob);
+let url=URL.createObjectURL(blob);
 
+downloadURL(url,name);
 
-    downloadURL(url,name);
+setTimeout(
 
+()=>URL.revokeObjectURL(url),
 
-    setTimeout(
+2000
 
-        ()=>URL.revokeObjectURL(url),
-
-        2000
-
-    );
+);
 
 }
-
 
 function downloadNote(){
 
-    downloadBlob(
+downloadBlob(
 
-        new Blob(
+new Blob(
 
-            [$("note").value],
+[$("note").value],
 
-            {type:"text/plain;charset=utf-8"}
+{type:"text/plain;charset=utf-8"}
 
-        ),
+),
 
-        "nexus-notes.txt"
+"nexus-notes.txt"
 
-    );
+);
 
 }
-
 
 /* =========================
    11. IMAGE CONVERTER
@@ -2375,1336 +1805,987 @@ function downloadNote(){
 
 function loadImage(file){
 
-    if(!file)return;
+if(!file)return;
 
+if(![
 
-    if(![
+"image/png",
 
-        "image/png",
+"image/jpeg",
 
-        "image/jpeg",
+"image/webp"
 
-        "image/webp"
+].includes(file.type)){
 
-    ].includes(file.type)){
+notify("Выберите PNG, JPG или WEBP");
 
-        notify("Выберите PNG, JPG или WEBP");
-
-        return;
-
-    }
-
-
-    let url=URL.createObjectURL(file);
-
-    let image=new Image();
-
-
-    image.onload=()=>{
-
-        imageData=image;
-
-
-        imageName=file.name.replace(
-
-            /\.[^.]+$/,
-
-            ""
-
-        );
-
-
-        $("imageWidth").value=
-
-            image.naturalWidth;
-
-
-        $("imageHeight").value=
-
-            image.naturalHeight;
-
-
-        image.style.maxWidth="100%";
-
-        image.style.maxHeight="250px";
-
-        image.style.margin="15px 0";
-
-
-        $("imagePreview").innerHTML="";
-
-        $("imagePreview").append(image);
-
-
-        $("imageResult").textContent=
-
-            image.naturalWidth+
-
-            " × "+
-
-            image.naturalHeight;
-
-
-        URL.revokeObjectURL(url);
-
-    };
-
-
-    image.onerror=()=>{
-
-        URL.revokeObjectURL(url);
-
-        notify("Не удалось открыть изображение");
-
-    };
-
-
-    image.src=url;
+return;
 
 }
 
+let url=URL.createObjectURL(file);
+
+let image=new Image();
+
+image.onload=()=>{
+
+imageData=image;
+
+imageName=file.name.replace(
+
+/\.[^.]+$/,
+
+""
+
+);
+
+$("imageWidth").value=
+
+image.naturalWidth;
+
+$("imageHeight").value=
+
+image.naturalHeight;
+
+image.style.maxWidth="100%";
+
+image.style.maxHeight="250px";
+
+image.style.margin="15px 0";
+
+$("imagePreview").innerHTML="";
+
+$("imagePreview").append(image);
+
+$("imageResult").textContent=
+
+image.naturalWidth+
+
+" × "+
+
+image.naturalHeight;
+
+URL.revokeObjectURL(url);
+
+};
+
+image.onerror=()=>{
+
+URL.revokeObjectURL(url);
+
+notify("Не удалось открыть изображение");
+
+};
+
+image.src=url;
+
+}
 
 function convertImage(){
 
-    if(!imageData){
+if(!imageData){
 
-        notify("Выберите изображение");
+notify("Выберите изображение");
 
-        return;
-
-    }
-
-
-    let width=+$("imageWidth").value;
-
-    let height=+$("imageHeight").value;
-
-
-    if($("keepRatio").checked){
-
-        height=Math.round(
-
-            width*
-
-            imageData.naturalHeight/
-
-            imageData.naturalWidth
-
-        );
-
-    }
-
-
-    if(
-
-        !Number.isInteger(width)||
-
-        !Number.isInteger(height)||
-
-        width<1||
-
-        height<1||
-
-        width*height>30000000
-
-    ){
-
-        notify("Укажите размеры до 30 млн пикселей");
-
-        return;
-
-    }
-
-
-    $("imageHeight").value=height;
-
-
-    let canvas=document.createElement("canvas");
-
-
-    canvas.width=width;
-
-    canvas.height=height;
-
-
-    let context=canvas.getContext("2d");
-
-    let format=$("imageFormat").value;
-
-
-    if(format==="image/jpeg"){
-
-        context.fillStyle="white";
-
-        context.fillRect(
-
-            0,0,width,height
-
-        );
-
-    }
-
-
-    context.drawImage(
-
-        imageData,
-
-        0,0,width,height
-
-    );
-
-
-    canvas.toBlob(
-
-        blob=>{
-
-            if(!blob){
-
-                notify("Ошибка конвертации");
-
-                return;
-
-            }
-
-
-            let extension=format.split("/")[1];
-
-
-            downloadBlob(
-
-                blob,
-
-                imageName+"."+extension
-
-            );
-
-
-            $("imageResult").textContent=
-
-                "Готово: "+width+" × "+height+
-
-                ", "+
-
-                (blob.size/1024).toFixed(1)+
-
-                " КБ";
-
-        },
-
-        format,
-
-        +$("quality").value/100
-
-    );
+return;
 
 }
 
+let width=+$("imageWidth").value;
+
+let height=+$("imageHeight").value;
+
+if($("keepRatio").checked){
+
+height=Math.round(
+
+width*
+
+imageData.naturalHeight/
+
+imageData.naturalWidth
+
+);
+
+}
+
+if(
+
+!Number.isInteger(width)||
+
+!Number.isInteger(height)||
+
+width<1||
+
+height<1||
+
+width>8000||
+
+height>8000
+
+){
+
+notify("Неверные размеры");
+
+return;
+
+}
+
+let format=$("imageFormat").value;
+
+let canvas=document.createElement("canvas");
+
+canvas.width=width;
+
+canvas.height=height;
+
+let context=canvas.getContext("2d");
+
+if(format==="image/jpeg"){
+
+context.fillStyle="white";
+
+context.fillRect(0,0,width,height);
+
+}
+
+context.drawImage(
+
+imageData,
+
+0,
+
+0,
+
+width,
+
+height
+
+);
+
+canvas.toBlob(blob=>{
+
+if(!blob){
+
+notify("Ошибка конвертации");
+
+return;
+
+}
+
+let extension=format.split("/")[1];
+
+if(extension==="jpeg")extension="jpg";
+
+downloadBlob(
+
+blob,
+
+imageName+"."+extension
+
+);
+
+$("imageResult").textContent=
+
+"Готово: "+width+" × "+height;
+
+},format,.92);
+
+}
 
 /* =========================
    12. PERSONALIZATION
    ========================= */
 
-function applySettings(persist=false){
-
-    let value={
-
-        accent:$("accent").value,
-
-        glow:$("glow").value,
-
-        speed:$("speed").value,
-
-        compact:$("compact").checked
-
-    };
-
-
-    document.documentElement.style.setProperty(
-
-        "--accent",
-
-        value.accent
-
-    );
-
-
-    document.documentElement.style.setProperty(
-
-        "--glow",
-
-        value.glow+"px"
-
-    );
-
-
-    document.documentElement.style.setProperty(
-
-        "--speed",
-
-        value.speed/100+"s"
-
-    );
-
-
-    document.body.classList.toggle(
-
-        "compact",
-
-        value.compact
-
-    );
-
-
-    settings=value;
-
-
-    if(persist){
-
-        save("settings",settings);
-
-    }
-
-}
-
-
 function loadSettings(){
 
-    $("accent").value=
+$("accent").value=
 
-        settings.accent||"#a855f7";
+settings.accent||"#a855f7";
 
+$("glow").value=
 
-    $("glow").value=
+settings.glow??25;
 
-        settings.glow??25;
+$("speed").value=
 
+settings.speed??30;
 
-    $("speed").value=
+$("compact").checked=
 
-        settings.speed??30;
-
-
-    $("compact").checked=
-
-        settings.compact||false;
+settings.compact||false;
 
 }
 
+function updateSettings(){
+
+settings={
+
+accent:$("accent").value,
+
+glow:+$("glow").value,
+
+speed:+$("speed").value,
+
+compact:$("compact").checked
+
+};
+
+save("settings",settings);
+
+applySettings();
+
+}
+
+function applySettings(){
+
+document.documentElement.style.setProperty(
+
+"--accent",
+
+settings.accent||"#a855f7"
+
+);
+
+document.documentElement.style.setProperty(
+
+"--glow",
+
+(settings.glow??25)+"px"
+
+);
+
+document.documentElement.style.setProperty(
+
+"--speed",
+
+(settings.speed??30)/100+"s"
+
+);
+
+document.body.classList.toggle(
+
+"compact",
+
+settings.compact||false
+
+);
+
+}
 
 function resetSettings(){
 
-    settings={};
+settings={};
 
-    save("settings",settings);
+save("settings",settings);
 
-    loadSettings();
+applySettings();
 
-    applySettings();
+loadSettings();
+
+notify("Стандартная тема восстановлена");
 
 }
 
-
 /* =========================
-   ИНТЕРФЕЙС ИНСТРУМЕНТОВ
+   ИНТЕРФЕЙСЫ ИНСТРУМЕНТОВ
    ========================= */
 
 const views={
 
-
 qr:`
 
-    <input
+<input
+id="qrText"
+placeholder="Ссылка или текст"
+>
 
-        id="qrText"
+<button
+class="primary"
+onclick="generateQR()"
+>
 
-        placeholder="Ссылка или текст"
+Создать QR-код
 
-    >
+</button>
 
+<div class="output" id="qrResult">
 
-    <p>
+Здесь появится QR-код
 
-        <button
-
-            class="primary"
-
-            onclick="generateQR()"
-
-        >
-
-            Создать QR
-
-        </button>
-
-    </p>
-
-
-    <div
-
-        id="qrResult"
-
-        class="output"
-
-    >
-
-        Введите текст
-
-    </div>
+</div>
 
 `,
-
 
 text:`
 
-    <textarea
+<textarea
 
-        id="textInput"
+id="textInput"
 
-        placeholder="Введите текст..."
+placeholder="Вставь текст..."
 
-        oninput="analyzeText()"
+oninput="analyzeText()"
 
-    ></textarea>
+></textarea>
 
+<div class="output" id="textResult"></div>
 
-    <div
+<button onclick="copyText($('textInput').value)">
 
-        id="textResult"
+Копировать текст
 
-        class="output"
-
-    ></div>
-
-
-    <button
-
-        onclick="copyText(
-
-            $('textInput').value
-
-        )"
-
-    >
-
-        Копировать текст
-
-    </button>
+</button>
 
 `,
-
 
 password:`
 
-    <div
+<label>
 
-        id="passwordResult"
+Длина пароля:
 
-        class="output"
+<span id="lengthLabel">20</span>
 
-        style="font-size:24px"
+</label>
 
-    ></div>
+<input
 
+type="range"
 
-    <label>
+id="passwordLength"
 
-        Длина:
+min="8"
 
-        <b id="lengthLabel">16</b>
+max="64"
 
-        <input
+value="20"
 
-            id="passwordLength"
+oninput="generatePassword()"
 
-            type="range"
+>
 
-            min="8"
+<label>
 
-            max="64"
+<input
+type="checkbox"
+id="upper"
+checked
+onchange="generatePassword()"
+style="width:auto"
+>
 
-            value="16"
+Заглавные буквы
 
-            oninput="generatePassword()"
+</label>
 
-        >
+<label>
 
-    </label>
+<input
+type="checkbox"
+id="lower"
+checked
+onchange="generatePassword()"
+style="width:auto"
+>
 
+Строчные буквы
 
-    <div class="row">
+</label>
 
-        <label>
+<label>
 
-            <input
+<input
+type="checkbox"
+id="digits"
+checked
+onchange="generatePassword()"
+style="width:auto"
+>
 
-                id="upper"
+Цифры
 
-                type="checkbox"
+</label>
 
-                checked
+<label>
 
-                onchange="generatePassword()"
+<input
+type="checkbox"
+id="symbols"
+checked
+onchange="generatePassword()"
+style="width:auto"
+>
 
-            >
+Специальные символы
 
-            ABC
+</label>
 
-        </label>
+<div
+class="output"
+id="passwordResult"
+></div>
 
+<div class="row">
 
-        <label>
+<button
+class="primary"
+onclick="generatePassword()"
+>
 
-            <input
+Сгенерировать
 
-                id="lower"
+</button>
 
-                type="checkbox"
+<button
 
-                checked
+onclick="copyText($('passwordResult').textContent)"
 
-                onchange="generatePassword()"
+>
 
-            >
+Копировать
 
-            abc
+</button>
 
-        </label>
-
-
-        <label>
-
-            <input
-
-                id="digits"
-
-                type="checkbox"
-
-                checked
-
-                onchange="generatePassword()"
-
-            >
-
-            123
-
-        </label>
-
-
-        <label>
-
-            <input
-
-                id="symbols"
-
-                type="checkbox"
-
-                checked
-
-                onchange="generatePassword()"
-
-            >
-
-            #$%
-
-        </label>
-
-    </div>
-
-
-    <div class="row">
-
-        <button
-
-            class="primary"
-
-            onclick="generatePassword()"
-
-        >
-
-            Создать
-
-        </button>
-
-
-        <button
-
-            onclick="copyText(
-
-                $('passwordResult').textContent
-
-            )"
-
-        >
-
-            Копировать
-
-        </button>
-
-    </div>
+</div>
 
 `,
-
 
 palette:`
 
-    <div
+<div
+class="swatches"
+id="paletteResult"
+></div>
 
-        id="paletteResult"
+<button
+class="primary"
+onclick="generatePalette()"
+>
 
-        class="swatches"
+Новая палитра
 
-    ></div>
+</button>
 
+<p>
 
-    <button
+Нажми на цвет, чтобы скопировать HEX.
 
-        class="primary"
-
-        onclick="generatePalette()"
-
-    >
-
-        Новая палитра
-
-    </button>
+</p>
 
 `,
-
 
 hex:`
 
-    <input
+<input
 
-        id="hexInput"
+id="hexInput"
 
-        value="#A855F7"
+value="#a855f7"
 
-        oninput="convertHex()"
+oninput="convertHex()"
 
-    >
+placeholder="#FFFFFF"
 
+>
 
-    <div
+<div
 
-        id="hexResult"
+id="colorPreview"
 
-        class="output"
+style="height:140px;border-radius:15px;margin-top:15px"
 
-    ></div>
+></div>
 
+<div
+class="output"
+id="hexResult"
+></div>
 
-    <div
+<button
 
-        id="colorPreview"
+onclick="copyText($('hexResult').textContent)"
 
-        style="height:100px;border-radius:12px"
+>
 
-    ></div>
+Копировать RGB
 
-
-    <p>
-
-        <button
-
-            onclick="copyText(
-
-                $('hexResult').textContent
-
-            )"
-
-        >
-
-            Копировать RGB
-
-        </button>
-
-    </p>
+</button>
 
 `,
-
 
 focus:`
 
-    <div
+<div class="big" id="timerDisplay">
 
-        id="timerDisplay"
+25:00
 
-        class="big"
+</div>
 
-    ></div>
+<div class="row">
 
+<button onclick="setTimer(5)">
 
-    <div class="row">
+5 мин
 
-        <button onclick="setTimer(5)">
+</button>
 
-            5 минут
+<button onclick="setTimer(15)">
 
-        </button>
+15 мин
 
+</button>
 
-        <button onclick="setTimer(25)">
+<button onclick="setTimer(25)">
 
-            25 минут
+25 мин
 
-        </button>
+</button>
 
+<button onclick="setTimer(50)">
 
-        <button onclick="setTimer(50)">
+50 мин
 
-            50 минут
+</button>
 
-        </button>
+</div>
 
-    </div>
+<div class="row">
 
+<button
+class="primary"
+onclick="startTimer()"
+>
 
-    <div class="row">
+Старт
 
-        <button
+</button>
 
-            class="primary"
+<button onclick="pauseTimer()">
 
-            onclick="startTimer()"
+Пауза
 
-        >
+</button>
 
-            Старт
+<button onclick="setTimer(25)">
 
-        </button>
+Сброс
 
+</button>
 
-        <button onclick="pauseTimer()">
-
-            Пауза
-
-        </button>
-
-
-        <button onclick="setTimer(25)">
-
-            Сброс
-
-        </button>
-
-    </div>
+</div>
 
 `,
-
 
 weather:`
 
-    <div class="row">
+<input
 
-        <input
+id="city"
 
-            id="city"
+placeholder="Рига, Москва, London..."
 
-            placeholder="Например: Рига"
+onkeydown="if(event.key==='Enter')getWeather()"
 
-            onkeydown="
+>
 
-                if(event.key==='Enter')
+<button
+class="primary"
+onclick="getWeather()"
+>
 
-                getWeather()
+Узнать погоду
 
-            "
+</button>
 
-        >
+<div
+class="output"
+id="weatherResult"
+>
 
+Введи название города.
 
-        <button
-
-            class="primary"
-
-            onclick="getWeather()"
-
-        >
-
-            Найти
-
-        </button>
-
-    </div>
-
-
-    <div
-
-        id="weatherResult"
-
-        class="output"
-
-    >
-
-        Введите название города.
-
-    </div>
-
-
-    <small>
-
-        Источник: Open-Meteo.
-
-        Требуется интернет.
-
-    </small>
+</div>
 
 `,
-
 
 calc:`
 
-    <input
+<input
 
-        id="expression"
+id="expression"
 
-        placeholder="0"
+placeholder="Например: 2+5*3"
 
-        onkeydown="
+onkeydown="if(event.key==='Enter')calculate()"
 
-            if(event.key==='Enter')
+>
 
-            calculate()
+<div class="big" id="calcResult">
 
-        "
+0
 
-    >
+</div>
 
+<div class="keys">
 
-    <div class="keys">
+${[
 
-        ${[
+"C","⌫","(",")",
 
-            "7","8","9","/",
+"7","8","9","/",
 
-            "4","5","6","*",
+"4","5","6","*",
 
-            "1","2","3","-",
+"1","2","3","-",
 
-            "0",".","(",")",
+"0",".","^","+",
 
-            "%","^","C","⌫",
+"√","%","Ans","="
 
-            "+","√","Ans","="
+].map(key=>`
 
-        ].map(key=>`
+<button
 
-            <button
+class="${key==='='?'primary':''}"
 
-                onclick="calculatorKey('${key}')"
+onclick="calculatorKey('${key}')"
 
-            >
+>
 
-                ${key}
+${key}
 
-            </button>
+</button>
 
-        `).join("")}
+`).join("")}
 
-    </div>
+</div>
 
+<h3>История</h3>
 
-    <div
+<div id="history"></div>
 
-        id="calcResult"
+<button onclick="clearHistory()">
 
-        class="output"
+Очистить историю
 
-    >
-
-        0
-
-    </div>
-
-
-    <button
-
-        class="primary"
-
-        onclick="calculate()"
-
-    >
-
-        Вычислить
-
-    </button>
-
-
-    <h3>История</h3>
-
-
-    <div id="history"></div>
-
-
-    <button
-
-        onclick="
-
-            history=[];
-
-            save('history',history);
-
-            renderHistory()
-
-        "
-
-    >
-
-        Очистить историю
-
-    </button>
+</button>
 
 `,
-
 
 clock:`
 
-    <div id="clocks"></div>
+<select id="zone">
 
+${Object.entries(zoneNames).map(
 
-    <div class="row">
+([zone,name])=>`
 
-        <select id="zone">
+<option value="${zone}">
 
-            <option value="Europe/Riga">
+${name}
 
-                Рига
+</option>
 
-            </option>
+`
 
-            <option value="Europe/Moscow">
+).join("")}
 
-                Москва
+</select>
 
-            </option>
+<button
+class="primary"
+onclick="addClock()"
+>
 
-            <option value="Europe/London">
+Добавить город
 
-                Лондон
+</button>
 
-            </option>
-
-            <option value="America/New_York">
-
-                Нью-Йорк
-
-            </option>
-
-            <option value="Asia/Tokyo">
-
-                Токио
-
-            </option>
-
-            <option value="Europe/Paris">
-
-                Париж
-
-            </option>
-
-            <option value="Asia/Dubai">
-
-                Дубай
-
-            </option>
-
-            <option value="Australia/Sydney">
-
-                Сидней
-
-            </option>
-
-        </select>
-
-
-        <button onclick="addClock()">
-
-            Добавить
-
-        </button>
-
-    </div>
+<div id="clocks"></div>
 
 `,
-
 
 notes:`
 
-    <textarea
+<textarea
 
-        id="note"
+id="note"
 
-        style="min-height:350px"
+placeholder="Запиши свои мысли..."
 
-        placeholder="Начни писать..."
+oninput="saveNote()"
 
-        oninput="saveNote()"
+></textarea>
 
-    ></textarea>
+<p id="noteStatus">
 
+Автосохранение включено
 
-    <div class="row">
+</p>
 
-        <small id="noteStatus">
+<div class="row">
 
-            Автосохранение включено
+<button
+class="primary"
+onclick="saveNote()"
+>
 
-        </small>
+Сохранить
 
+</button>
 
-        <button onclick="downloadNote()">
+<button onclick="downloadNote()">
 
-            Скачать TXT
+Скачать TXT
 
-        </button>
+</button>
 
-    </div>
+<button onclick="clearNote()">
+
+Очистить
+
+</button>
+
+</div>
 
 `,
-
 
 image:`
 
-    <input
+<input
 
-        type="file"
+type="file"
 
-        accept="image/png,image/jpeg,image/webp"
+accept="image/png,image/jpeg,image/webp"
 
-        onchange="loadImage(this.files[0])"
+onchange="loadImage(this.files[0])"
 
-    >
+>
 
+<div id="imagePreview"></div>
 
-    <div class="row">
+<div class="row">
 
-        <select id="imageFormat">
+<input
 
-            <option value="image/png">
+type="number"
 
-                PNG
+id="imageWidth"
 
-            </option>
+placeholder="Ширина"
 
-            <option value="image/jpeg">
+min="1"
 
-                JPG
+>
 
-            </option>
+<input
 
-            <option value="image/webp">
+type="number"
 
-                WEBP
+id="imageHeight"
 
-            </option>
+placeholder="Высота"
 
-        </select>
+min="1"
 
+>
 
-        <input
+</div>
 
-            id="imageWidth"
+<label>
 
-            type="number"
+<input
 
-            placeholder="Ширина"
+type="checkbox"
 
-        >
+id="keepRatio"
 
+checked
 
-        <input
+style="width:auto"
 
-            id="imageHeight"
+>
 
-            type="number"
+Сохранить пропорции
 
-            placeholder="Высота"
+</label>
 
-        >
+<select id="imageFormat">
 
-    </div>
+<option value="image/png">
 
+PNG
 
-    <label>
+</option>
 
-        Качество:
+<option value="image/jpeg">
 
-        <span id="qualityLabel">90%</span>
+JPG
 
+</option>
 
-        <input
+<option value="image/webp">
 
-            id="quality"
+WEBP
 
-            type="range"
+</option>
 
-            min="10"
+</select>
 
-            max="100"
+<button
 
-            value="90"
+class="primary"
 
-            oninput="
+onclick="convertImage()"
 
-                $('qualityLabel').textContent=
+>
 
-                this.value+'%'
+Конвертировать и скачать
 
-            "
+</button>
 
-        >
+<div
 
-    </label>
+class="output"
 
+id="imageResult"
 
-    <label>
+>
 
-        <input
+Выбери изображение.
 
-            id="keepRatio"
-
-            type="checkbox"
-
-            checked
-
-        >
-
-        Сохранять пропорции
-
-    </label>
-
-
-    <div id="imagePreview"></div>
-
-
-    <button
-
-        class="primary"
-
-        onclick="convertImage()"
-
-    >
-
-        Конвертировать и скачать
-
-    </button>
-
-
-    <div
-
-        id="imageResult"
-
-        class="output"
-
-    >
-
-        Выберите изображение.
-
-    </div>
+</div>
 
 `,
 
-
 settings:`
 
-    <label>
+<label>
 
-        Основной цвет
+Основной цвет
 
-        <input
+</label>
 
-            id="accent"
+<input
 
-            type="color"
+type="color"
 
-            oninput="applySettings(true)"
+id="accent"
 
-        >
+value="#a855f7"
 
-    </label>
+oninput="updateSettings()"
 
+>
 
-    <label>
+<label>
 
-        Сила свечения
+Свечение интерфейса
 
-        <input
+</label>
 
-            id="glow"
+<input
 
-            type="range"
+type="range"
 
-            min="0"
+id="glow"
 
-            max="60"
+min="0"
 
-            oninput="applySettings(true)"
+max="60"
 
-        >
+value="25"
 
-    </label>
+oninput="updateSettings()"
 
+>
 
-    <label>
+<label>
 
-        Скорость анимаций
+Скорость анимации
 
-        <input
+</label>
 
-            id="speed"
+<input
 
-            type="range"
+type="range"
 
-            min="10"
+id="speed"
 
-            max="100"
+min="0"
 
-            oninput="applySettings(true)"
+max="100"
 
-        >
+value="30"
 
-    </label>
+oninput="updateSettings()"
 
+>
 
-    <label>
+<label>
 
-        <input
+<input
 
-            id="compact"
+type="checkbox"
 
-            type="checkbox"
+id="compact"
 
-            onchange="applySettings(true)"
+style="width:auto"
 
-        >
+onchange="updateSettings()"
 
-        Компактные карточки
+>
 
-    </label>
+Компактный режим
 
+</label>
 
-    <button onclick="resetSettings()">
+<button onclick="resetSettings()">
 
-        Сбросить настройки
+Сбросить настройки
 
-    </button>
+</button>
 
 `
 
 };
 
-
 /* =========================
-   ПРИМЕНЕНИЕ НАСТРОЕК
+   ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ
    ========================= */
 
-document.documentElement.style.setProperty(
+function clearHistory(){
 
-    "--accent",
+history=[];
 
-    settings.accent||"#a855f7"
+save("history",history);
 
-);
+renderHistory();
 
+notify("История очищена");
 
-document.documentElement.style.setProperty(
+}
 
-    "--glow",
+function clearNote(){
 
-    (settings.glow??25)+"px"
+$("note").value="";
 
-);
+saveNote();
 
+notify("Заметка очищена");
 
-document.documentElement.style.setProperty(
+}
 
-    "--speed",
+function initialize(){
 
-    (settings.speed??30)/100+"s"
-
-);
-
-
-document.body.classList.toggle(
-
-    "compact",
-
-    settings.compact||false
-
-);
-
-
-/* =========================
-   ЗАПУСК NEXUS
-   ========================= */
+applySettings();
 
 openPage("home");
 
-
-/* =========================
-   НАСТОЯЩИЙ СЧЁТЧИК
-   GOATCOUNTER
-   ========================= */
-
-if(GOATCOUNTER_SITE.trim()!==""){
-
-    try{
-
-        let url=new URL(
-
-            GOATCOUNTER_SITE
-
-        );
-
-
-        if(url.protocol==="https:"){
-
-            let analyticsScript=
-
-                document.createElement(
-
-                    "script"
-
-                );
-
-
-            analyticsScript.async=true;
-
-
-            analyticsScript.setAttribute(
-
-                "data-goatcounter",
-
-                url.origin+"/count"
-
-            );
-
-
-            analyticsScript.src=
-
-                "https://gc.zgo.at/count.js";
-
-
-            document.body.append(
-
-                analyticsScript
-
-            );
-
-        }
-
-
-    }catch{
-
-        console.warn(
-
-            "Проверь адрес GoatCounter"
-
-        );
-
-    }
-
 }
+
+initialize();
 
 </script>
 
