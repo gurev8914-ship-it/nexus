@@ -1,428 +1,527 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <script data-goatcounter="https://nexus-pulse2.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
-<meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+ <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>NEXUS 0.5</title>
 
-<script
-data-goatcounter="https://nexus-pulse2.goatcounter.com/count"
-async
-src="https://gc.zgo.at/count.js">
-</script>
-
 <style>
+
 :root{
---accent:#a855f7;
---bg:#0b0810;
---panel:#17101f;
---border:#30213f;
---text:#f6efff;
---muted:#a596b4;
---glow:25px;
---speed:.3s;
+    --accent:#a855f7;
+    --bg:#0b0810;
+    --panel:#17101f;
+    --border:#30213f;
+    --text:#f6efff;
+    --muted:#a596b4;
+    --glow:25px;
+    --speed:.3s;
 }
 
 *{
-box-sizing:border-box;
+    box-sizing:border-box;
 }
 
 body{
-margin:0;
-font-family:system-ui,Arial;
-background:
-radial-gradient(
-circle at 85% 0%,
-#381653 0%,
-transparent 40%
-),
-var(--bg);
-color:var(--text);
-min-height:100vh;
+    margin:0;
+    font-family:system-ui,Arial;
+    background:
+        radial-gradient(
+            circle at 85% 0%,
+            #381653 0%,
+            transparent 40%
+        ),
+        var(--bg);
+    color:var(--text);
+    min-height:100vh;
 }
 
 button,input,textarea,select{
-font:inherit;
-color:var(--text);
-background:#100b17;
-border:1px solid var(--border);
-border-radius:12px;
-padding:12px;
-outline:none;
+    font:inherit;
+    color:var(--text);
+    background:#100b17;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    outline:none;
 }
 
 input,textarea,select{
-width:100%;
+    width:100%;
 }
 
 textarea{
-resize:vertical;
-min-height:180px;
+    resize:vertical;
+    min-height:180px;
 }
 
 button{
-cursor:pointer;
-transition:var(--speed);
+    cursor:pointer;
+    transition:var(--speed);
 }
 
 button:hover{
-border-color:var(--accent);
-color:var(--accent);
-transform:translateY(-3px);
-box-shadow:0 0 var(--glow) #a855f744;
+    border-color:var(--accent);
+    color:var(--accent);
+    transform:translateY(-3px);
+    box-shadow:0 0 var(--glow) #a855f744;
 }
 
 button:active{
-transform:scale(.97);
+    transform:scale(.97);
 }
 
 input:focus,textarea:focus{
-border-color:var(--accent);
+    border-color:var(--accent);
 }
 
 aside{
-position:fixed;
-left:0;
-top:0;
-bottom:0;
-width:250px;
-padding:25px 15px;
-background:#100b16;
-border-right:1px solid var(--border);
-overflow:auto;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:250px;
+    padding:25px 15px;
+    background:#100b16;
+    border-right:1px solid var(--border);
+    overflow:auto;
 }
 
 .logo{
-color:var(--accent);
-font-size:27px;
-font-weight:900;
-letter-spacing:4px;
-margin-bottom:5px;
+    color:var(--accent);
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:4px;
+    margin-bottom:5px;
 }
 
 .version{
-color:var(--muted);
-font-size:12px;
-letter-spacing:2px;
-margin-bottom:30px;
+    color:var(--muted);
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:30px;
 }
 
 .nav{
-display:block;
-width:100%;
-text-align:left;
-margin:5px 0;
-background:transparent;
-border-color:transparent;
+    display:block;
+    width:100%;
+    text-align:left;
+    margin:5px 0;
+    background:transparent;
+    border-color:transparent;
 }
 
 .nav.active{
-background:#a855f71c;
-color:var(--accent);
-border-color:#a855f755;
+    background:#a855f71c;
+    color:var(--accent);
+    border-color:#a855f755;
 }
 
 main{
-margin-left:250px;
-padding:35px;
-max-width:1450px;
+    margin-left:250px;
+    padding:35px;
+    max-width:1450px;
 }
 
 header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:20px;
-margin-bottom:35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:35px;
 }
 
 header h1{
-font-size:44px;
-margin:0;
-letter-spacing:5px;
+    font-size:44px;
+    margin:0;
+    letter-spacing:5px;
 }
 
 header p{
-margin:8px 0;
-color:var(--muted);
+    margin:8px 0;
+    color:var(--muted);
 }
 
 #search{
-max-width:340px;
+    max-width:340px;
 }
 
 h2,h3{
-margin-top:0;
+    margin-top:0;
 }
 
 p,small{
-color:var(--muted);
+    color:var(--muted);
 }
 
 .grid{
-display:grid;
-grid-template-columns:
-repeat(auto-fit,minmax(230px,1fr));
-gap:17px;
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(230px,1fr));
+    gap:17px;
 }
 
 .card,.panel,.stat{
-background:
-linear-gradient(
-145deg,
-#1b1225,
-#110c18
-);
-border:1px solid var(--border);
-border-radius:22px;
-padding:23px;
-transition:var(--speed);
+    background:
+        linear-gradient(
+            145deg,
+            #1b1225,
+            #110c18
+        );
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:23px;
+    transition:var(--speed);
 }
 
 .card:hover{
-transform:translateY(-6px);
-border-color:var(--accent);
-box-shadow:
-0 0 var(--glow) #a855f735;
+    transform:translateY(-6px);
+    border-color:var(--accent);
+    box-shadow:
+        0 0 var(--glow) #a855f735;
 }
 
 .card h2{
-font-size:19px;
+    font-size:19px;
 }
 
 .card p{
-min-height:40px;
+    min-height:40px;
 }
 
 .card .open{
-width:100%;
+    width:100%;
 }
 
 .number{
-color:var(--accent);
-font-family:monospace;
-font-size:12px;
-letter-spacing:2px;
+    color:var(--accent);
+    font-family:monospace;
+    font-size:12px;
+    letter-spacing:2px;
 }
 
 .symbol{
-font-size:40px;
-color:var(--accent);
-margin:20px 0;
+    font-size:40px;
+    color:var(--accent);
+    margin:20px 0;
 }
 
 .favorite{
-float:right;
-padding:8px 12px;
+    float:right;
+    padding:8px 12px;
 }
 
 .primary{
-background:var(--accent);
-border-color:transparent;
-color:white;
+    background:var(--accent);
+    border-color:transparent;
+    color:white;
 }
 
 .primary:hover{
-color:white;
-filter:brightness(1.15);
+    color:white;
+    filter:brightness(1.15);
 }
 
 .panel{
-max-width:900px;
-margin-top:20px;
-animation:appear var(--speed);
+    max-width:900px;
+    margin-top:20px;
+    animation:appear var(--speed);
 }
 
 @keyframes appear{
-from{
-opacity:0;
-transform:translateY(12px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 .row{
-display:flex;
-gap:10px;
-align-items:center;
-flex-wrap:wrap;
-margin:12px 0;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin:12px 0;
 }
 
 .row>*{
-flex:1;
-min-width:85px;
+    flex:1;
+    min-width:85px;
 }
 
 .output{
-background:#0b0811;
-border:1px solid #281a35;
-border-radius:14px;
-padding:18px;
-margin:15px 0;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
+    background:#0b0811;
+    border:1px solid #281a35;
+    border-radius:14px;
+    padding:18px;
+    margin:15px 0;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
 }
 
 .big{
-font-size:48px;
-color:var(--accent);
-font-variant-numeric:tabular-nums;
+    font-size:48px;
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
 }
 
 .keys{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:8px;
-margin:12px 0;
-max-width:400px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin:12px 0;
+    max-width:400px;
 }
 
 .swatches{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin:20px 0;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:20px 0;
 }
 
 .swatch{
-flex:1;
-min-width:75px;
-height:110px;
-border-radius:12px;
-display:flex;
-align-items:end;
-justify-content:center;
-color:white;
-text-shadow:0 2px 4px black;
-cursor:pointer;
-transition:.2s;
+    flex:1;
+    min-width:75px;
+    height:110px;
+    border-radius:12px;
+    display:flex;
+    align-items:end;
+    justify-content:center;
+    color:white;
+    text-shadow:0 2px 4px black;
+    cursor:pointer;
+    transition:.2s;
 }
 
 .swatch:hover{
-transform:translateY(-5px);
+    transform:translateY(-5px);
 }
 
 .clock{
-padding:15px;
-border-bottom:1px solid var(--border);
+    padding:15px;
+    border-bottom:1px solid var(--border);
 }
 
 .stats-grid{
-display:grid;
-grid-template-columns:
-repeat(auto-fit,minmax(180px,1fr));
-gap:15px;
-margin:20px 0;
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin:20px 0;
 }
 
 .stat{
-padding:20px;
+    padding:20px;
 }
 
 .stat span{
-color:var(--muted);
-font-size:14px;
+    color:var(--muted);
+    font-size:14px;
 }
 
 .stat strong{
-display:block;
-font-size:32px;
-color:var(--accent);
-margin-top:10px;
+    display:block;
+    font-size:32px;
+    color:var(--accent);
+    margin-top:10px;
 }
 
 .status{
-display:inline-flex;
-gap:8px;
-align-items:center;
-padding:8px 13px;
-background:#a855f719;
-border:1px solid #a855f755;
-border-radius:20px;
-color:var(--accent);
-font-size:13px;
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+    padding:8px 13px;
+    background:#a855f719;
+    border:1px solid #a855f755;
+    border-radius:20px;
+    color:var(--accent);
+    font-size:13px;
 }
 
 .dot{
-width:8px;
-height:8px;
-border-radius:50%;
-background:var(--accent);
-box-shadow:0 0 10px var(--accent);
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 10px var(--accent);
+}
+
+.analytics-graphic{
+    height:170px;
+    display:flex;
+    align-items:end;
+    gap:10px;
+    padding:20px;
+    background:#0b0811;
+    border-radius:15px;
+    margin:20px 0;
+}
+
+.analytics-graphic i{
+    flex:1;
+    border-radius:8px 8px 3px 3px;
+    background:linear-gradient(
+        transparent,
+        var(--accent)
+    );
+    opacity:.2;
+    height:35%;
+}
+
+.analytics-graphic i:nth-child(2){
+    height:65%;
+}
+
+.analytics-graphic i:nth-child(3){
+    height:45%;
+}
+
+.analytics-graphic i:nth-child(4){
+    height:80%;
+}
+
+.analytics-graphic i:nth-child(5){
+    height:55%;
+}
+
+.analytics-graphic i:nth-child(6){
+    height:90%;
+}
+
+.analytics-graphic i:nth-child(7){
+    height:70%;
 }
 
 label{
-display:block;
-margin:12px 0;
+    display:block;
+    margin:12px 0;
 }
 
 a{
-color:var(--accent);
+    color:var(--accent);
 }
 
 .toast{
-display:none;
-position:fixed;
-right:25px;
-bottom:25px;
-padding:15px 20px;
-background:#29143d;
-border:1px solid var(--accent);
-border-radius:12px;
-z-index:20;
+    display:none;
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    padding:15px 20px;
+    background:#29143d;
+    border:1px solid var(--accent);
+    border-radius:12px;
+    z-index:20;
 }
 
 body.compact .card{
-padding:14px;
+    padding:14px;
 }
 
 @media(max-width:800px){
-aside{
-position:static;
-width:100%;
-max-height:270px;
+    aside{
+        position:static;
+        width:100%;
+        max-height:270px;
+    }
+
+    main{
+        margin-left:0;
+        padding:20px;
+    }
+
+    header{
+        flex-wrap:wrap;
+    }
+
+    header h1{
+        font-size:32px;
+    }
 }
-main{
-margin-left:0;
-padding:20px;
-}
-header{
-flex-wrap:wrap;
-}
-header h1{
-font-size:32px;
-}
-}
+
+
+/* NEXUS — визуальное обновление; логика сайта не изменена */
+body{font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 85% 0%,#30144a 0%,transparent 42%),radial-gradient(ellipse at 30% 90%,#1b1030 0%,transparent 48%),var(--bg);background-attachment:fixed;line-height:1.55}
+aside{background:linear-gradient(180deg,rgba(19,13,28,.98),rgba(12,9,19,.98));box-shadow:8px 0 35px #0005;z-index:10}
+.logo{text-shadow:0 0 22px #a855f788;transition:filter var(--speed)}
+.logo:hover{filter:brightness(1.3)}
+header h1{font-weight:850;letter-spacing:3px;text-shadow:0 0 32px #a855f744}
+header p{opacity:.9}
+.card,.panel,.stat{background:linear-gradient(145deg,rgba(35,23,49,.92),rgba(17,12,25,.94));border:1px solid var(--border);box-shadow:0 12px 35px #0003,inset 0 1px #ffffff08;backdrop-filter:blur(14px);border-radius:22px}
+.card{position:relative;overflow:hidden}
+.card:hover{box-shadow:0 14px 40px #0007,0 0 var(--glow) #a855f735}
+button{transition:transform var(--speed),box-shadow var(--speed),border-color var(--speed),color var(--speed),background var(--speed)}
+.nav{border-radius:12px;font-weight:550}
+.nav:hover{background:#a855f711}
+.nav.active{box-shadow:inset 3px 0 var(--accent),0 0 18px #a855f719}
+input,textarea,select{background:rgba(12,8,19,.75);transition:border-color var(--speed),box-shadow var(--speed)}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px #a855f722}
+::selection{background:#a855f766;color:white}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#593477;border-radius:10px}
+::-webkit-scrollbar-track{background:transparent}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+<style>
+/* NEXUS — дополнительная анимация интерфейса */
+body{position:relative;isolation:isolate;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 25% 35%,#7c3aed1c,transparent 38%),radial-gradient(ellipse at 75% 65%,#d946ef13,transparent 38%);animation:nxAmbient 18s ease-in-out infinite alternate}
+@keyframes nxAmbient{from{transform:translate(-3%,-2%) rotate(-5deg)}to{transform:translate(5%,3%) rotate(7deg)}}
+.card,.stat{animation:nxIn .55s cubic-bezier(.2,.8,.2,1) both}
+.card:nth-child(3n+2),.stat:nth-child(3n+2){animation-delay:.06s}
+.card:nth-child(3n),.stat:nth-child(3n){animation-delay:.12s}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at 50% 0%,#d8b4fe20,transparent 65%);opacity:0;transition:opacity .35s}
+.card:hover::before{opacity:1}
+.card:hover .symbol{transform:scale(1.13) rotate(-5deg);filter:drop-shadow(0 0 10px var(--accent))}
+.symbol{transition:transform .35s,filter .35s}
+.logo{animation:nxLogo 4s ease-in-out infinite}
+@keyframes nxLogo{50%{text-shadow:0 0 30px #a855f7aa}}
+.primary{background:linear-gradient(120deg,var(--accent),#7c3aed);box-shadow:0 5px 20px #7c3aed40}
+.primary:hover{box-shadow:0 8px 30px #a855f788}
+.nav:hover{transform:translateX(4px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#nxConsole{border-color:#a78bfa70;background:linear-gradient(145deg,#1b1030,#0a0b18);box-shadow:0 16px 55px #0007,0 0 25px #7c3aed20}
+#nxConsole pre{border:1px solid #a78bfa30;border-radius:12px;padding:14px;background:#070a12}
+#nxLab .nx-panel{background:linear-gradient(145deg,#151b30,#0b1020);box-shadow:0 12px 30px #0003}
+#nxLab button:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body::before,.card,.stat,.logo{animation:none!important}.card,.symbol,.nav{transition:none!important}}
+
 </style>
 </head>
 
 <body>
 
 <aside>
-<div class="logo">◉ NEXUS</div>
-<div class="version">WORKSPACE / 0.5</div>
-<nav id="nav"></nav>
+
+    <div class="logo">◉ NEXUS</div>
+    <div class="version">
+        WORKSPACE / 0.5
+    </div>
+
+    <nav id="nav"></nav>
+
 </aside>
 
 <main>
 
 <header>
-<div>
-<h1>NEXUS 0.5</h1>
-<p>Твоё цифровое пространство</p>
-</div>
 
-<input
-id="search"
-placeholder="Поиск инструментов..."
->
+    <div>
+        <h1>NEXUS 0.5</h1>
+        <p>Твоё цифровое пространство</p>
+    </div>
+
+    <input
+        id="search"
+        placeholder="Поиск инструментов..."
+    >
+
 </header>
 
 <div id="view"></div>
@@ -434,13 +533,16 @@ placeholder="Поиск инструментов..."
 <script>
 
 /* =========================
-   КОНФИГУРАЦИЯ
+   НАСТРОЙКА СТАТИСТИКИ
    ========================= */
 
-const GOATCOUNTER_SITE =
-"https://nexus-pulse.goatcounter.com";
+const GOATCOUNTER_SITE = "https://nexus-pulse.goatcounter.com";
 
-const tools=[
+/* =========================
+   СПИСОК ИНСТРУМЕНТОВ
+   ========================= */
+
+const tools = [
 
 ["QR Generator","▦",
 "Создание QR-кодов","qr"],
@@ -480,43 +582,68 @@ const tools=[
 
 ];
 
-const $=id=>document.getElementById(id);
+
+const $ = id =>
+    document.getElementById(id);
+
 
 function read(key,def){
-try{
-return JSON.parse(
-localStorage.getItem("nexus04_"+key)
-)??def;
-}catch{
-return def;
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(
+                "nexus04_"+key
+            )
+        ) ?? def;
+
+    }catch{
+
+        return def;
+
+    }
+
 }
-}
+
 
 function save(key,value){
-try{
-localStorage.setItem(
-"nexus04_"+key,
-JSON.stringify(value)
-);
-}catch{}
+
+    try{
+
+        localStorage.setItem(
+            "nexus04_"+key,
+            JSON.stringify(value)
+        );
+
+    }catch{}
+
 }
+
 
 function escapeText(value){
-return String(value).replace(
-/[&<>"']/g,
-char=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[char])
-);
+
+    return String(value).replace(
+        /[&<>"']/g,
+        char=>({
+
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+
+        }[char])
+    );
+
 }
 
+
 function number(i){
-return String(i+1).padStart(2,"0");
+
+    return String(i+1).padStart(2,"0");
+
 }
+
 
 let favorites=read("favorites",[]);
 let settings=read("settings",{});
@@ -535,32 +662,48 @@ let imageName="image";
 let lastAnswer=0;
 
 let zones=read("zones",[
-"Europe/Riga",
-"Europe/Moscow",
-"Europe/London",
-"America/New_York",
-"Asia/Tokyo"
+
+    "Europe/Riga",
+    "Europe/Moscow",
+    "Europe/London",
+    "America/New_York",
+    "Asia/Tokyo"
+
 ]);
 
-function notify(message){
-$("toast").textContent=message;
-$("toast").style.display="block";
 
-setTimeout(()=>{
-$("toast").style.display="none";
-},2200);
+function notify(message){
+
+    $("toast").textContent=message;
+    $("toast").style.display="block";
+
+    setTimeout(()=>{
+
+        $("toast").style.display="none";
+
+    },2200);
+
 }
+
 
 async function copyText(value){
-try{
-await navigator.clipboard.writeText(
-String(value)
-);
-notify("Скопировано");
-}catch{
-notify("Не удалось скопировать");
+
+    try{
+
+        await navigator.clipboard.writeText(
+            String(value)
+        );
+
+        notify("Скопировано");
+
+    }catch{
+
+        notify("Не удалось скопировать");
+
+    }
+
 }
-}
+
 
 /* =========================
    НАВИГАЦИЯ
@@ -568,406 +711,453 @@ notify("Не удалось скопировать");
 
 function renderNav(){
 
-let items=[
+    let items=[
 
-["home","⌂ Главная"],
+        ["home","⌂ Главная"],
 
-["favorites","☆ Избранное"],
+        ["favorites","☆ Избранное"],
 
-["analytics","◈ Статистика"],
+        ["analytics","◈ Статистика"],
 
-...tools.map((tool,i)=>[
-tool[3],
-number(i)+" · "+tool[0]
-])
+        ...tools.map((tool,i)=>[
 
-];
+            tool[3],
 
-$("nav").innerHTML=items.map(
-([id,name])=>`
+            number(i)+" · "+tool[0]
 
-<button
-class="nav ${page===id?"active":""}"
-onclick="openPage('${id}')"
->
+        ])
 
-${name}
+    ];
 
-</button>
+    $("nav").innerHTML=items.map(
+        ([id,name])=>`
 
-`
-).join("");
+        <button
+
+            class="nav ${
+                page===id?"active":""
+            }"
+
+            onclick="openPage('${id}')"
+
+        >
+
+            ${name}
+
+        </button>
+
+    `).join("");
 
 }
+
 
 function renderCards(filter=""){
 
-let list=tools.map(
-(tool,i)=>[tool,i]
-);
+    let list=tools.map(
+        (tool,i)=>[tool,i]
+    );
 
-if(page==="favorites"){
-list=list.filter(
-([tool])=>favorites.includes(tool[3])
-);
+    if(page==="favorites"){
+
+        list=list.filter(
+            ([tool])=>
+                favorites.includes(tool[3])
+        );
+
+    }
+
+    list=list.filter(
+        ([tool,i])=>
+
+            (
+                number(i)+" "+
+                tool.join(" ")
+            ).toLowerCase().includes(
+                filter.toLowerCase()
+            )
+
+    );
+
+
+    if(!list.length){
+
+        return `<p>Ничего не найдено.</p>`;
+
+    }
+
+
+    return `
+
+        <div class="grid">
+
+        ${list.map(([tool,i])=>`
+
+            <article class="card">
+
+                <button
+
+                    class="favorite"
+
+                    onclick="toggleFavorite(
+                        '${tool[3]}'
+                    )"
+
+                >
+
+                    ${
+                        favorites.includes(tool[3])
+                        ?"★":"☆"
+                    }
+
+                </button>
+
+                <div class="number">
+
+                    ${number(i)} / TOOL
+
+                </div>
+
+                <div class="symbol">
+
+                    ${tool[1]}
+
+                </div>
+
+                <h2>${tool[0]}</h2>
+
+                <p>${tool[2]}</p>
+
+                <button
+
+                    class="open"
+
+                    onclick="openPage(
+                        '${tool[3]}'
+                    )"
+
+                >
+
+                    Открыть →
+
+                </button>
+
+            </article>
+
+        `).join("")}
+
+        </div>
+
+    `;
+
 }
 
-list=list.filter(
-([tool,i])=>
-(
-number(i)+" "+
-tool.join(" ")
-).toLowerCase().includes(
-filter.toLowerCase()
-)
-);
-
-if(!list.length){
-return `<p>Ничего не найдено.</p>`;
-}
-
-return `
-
-<div class="grid">
-
-${list.map(([tool,i])=>`
-
-<article class="card">
-
-<button
-class="favorite"
-onclick="toggleFavorite('${tool[3]}')"
->
-${favorites.includes(tool[3])?"★":"☆"}
-</button>
-
-<div class="number">
-${number(i)} / TOOL
-</div>
-
-<div class="symbol">
-${tool[1]}
-</div>
-
-<h2>${tool[0]}</h2>
-
-<p>${tool[2]}</p>
-
-<button
-class="open"
-onclick="openPage('${tool[3]}')"
->
-Открыть →
-</button>
-
-</article>
-
-`).join("")}
-
-</div>
-
-`;
-
-}
 
 function toggleFavorite(id){
 
-if(favorites.includes(id)){
+    if(favorites.includes(id)){
 
-favorites=favorites.filter(
-item=>item!==id
-);
+        favorites=favorites.filter(
+            item=>item!==id
+        );
 
-}else{
+    }else{
 
-favorites.push(id);
+        favorites.push(id);
+
+    }
+
+    save("favorites",favorites);
+
+    renderNav();
+
+    if(
+
+        page==="home"||
+
+        page==="favorites"
+
+    ){
+
+        $("view").innerHTML=
+            renderCards($("search").value);
+
+    }else{
+
+        notify("Избранное обновлено");
+
+    }
 
 }
 
-save("favorites",favorites);
-
-renderNav();
-
-if(page==="home"||page==="favorites"){
-
-$("view").innerHTML=
-renderCards($("search").value);
-
-}else{
-
-notify("Избранное обновлено");
-
-}
-
-}
 
 function openPage(id){
 
-clearInterval(clockInterval);
+    clearInterval(clockInterval);
 
-page=id;
+    page=id;
 
-$("search").value="";
+    $("search").value="";
 
-renderNav();
+    renderNav();
 
-if(id==="home"||id==="favorites"){
 
-$("view").innerHTML=`
+    if(
 
-<h2>
-${id==="home"
-?"Все инструменты"
-:"Избранное"}
-</h2>
+        id==="home"||
 
-<p>
-${id==="home"
-?"12 инструментов для твоих задач."
-:"Твои любимые инструменты."}
-</p>
+        id==="favorites"
 
-${renderCards()}
+    ){
 
-`;
+        $("view").innerHTML=`
 
-return;
+            <h2>
+
+                ${
+                    id==="home"
+                    ?"Все инструменты"
+                    :"Избранное"
+                }
+
+            </h2>
+
+            <p>
+
+                ${
+                    id==="home"
+                    ?"12 инструментов для твоих задач."
+                    :"Твои любимые инструменты."
+                }
+
+            </p>
+
+            ${renderCards()}
+
+        `;
+
+        return;
+
+    }
+
+
+    if(id==="analytics"){
+
+        $("view").innerHTML=
+            analyticsView();
+
+        loadAnalytics();
+
+        return;
+
+    }
+
+
+    let tool=tools.find(
+        item=>item[3]===id
+    );
+
+
+    if(!tool){
+
+        openPage("home");
+
+        return;
+
+    }
+
+
+    $("view").innerHTML=`
+
+        <button
+
+            onclick="openPage('home')"
+
+        >
+
+            ← Назад
+
+        </button>
+
+        <section class="panel">
+
+            <div class="number">
+
+                ${
+                    number(
+                        tools.indexOf(tool)
+                    )
+                } / TOOL
+
+            </div>
+
+            <h1>${tool[0]}</h1>
+
+            <p>${tool[2]}</p>
+
+            ${views[id]}
+
+        </section>
+
+    `;
+
+
+    if(id==="text")analyzeText();
+
+    if(id==="password")generatePassword();
+
+    if(id==="palette")generatePalette();
+
+    if(id==="hex")convertHex();
+
+    if(id==="focus")renderTimer();
+
+    if(id==="clock")renderClocks();
+
+    if(id==="calc")renderHistory();
+
+    if(id==="settings")loadSettings();
+
+    if(id==="notes"){
+
+        $("note").value=
+            read("note","");
+
+    }
 
 }
 
-if(id==="analytics"){
-
-$("view").innerHTML=
-analyticsView();
-
-loadAnalytics();
-
-return;
-
-}
-
-let tool=tools.find(
-item=>item[3]===id
-);
-
-if(!tool){
-
-openPage("home");
-
-return;
-
-}
-
-$("view").innerHTML=`
-
-<button onclick="openPage('home')">
-← Назад
-</button>
-
-<section class="panel">
-
-<div class="number">
-${number(tools.indexOf(tool))} / TOOL
-</div>
-
-<h1>${tool[0]}</h1>
-
-<p>${tool[2]}</p>
-
-${views[id]}
-
-</section>
-
-`;
-
-if(id==="text")analyzeText();
-
-if(id==="password")generatePassword();
-
-if(id==="palette")generatePalette();
-
-if(id==="hex")convertHex();
-
-if(id==="focus")renderTimer();
-
-if(id==="clock")renderClocks();
-
-if(id==="calc")renderHistory();
-
-if(id==="settings")loadSettings();
-
-if(id==="notes"){
-
-$("note").value=read("note","");
-
-}
-
-}
 
 $("search").oninput=event=>{
 
-page="home";
+    page="home";
 
-renderNav();
+    renderNav();
 
-$("view").innerHTML=`
+    $("view").innerHTML=`
 
-<h2>Результаты поиска</h2>
+        <h2>Результаты поиска</h2>
 
-${renderCards(event.target.value)}
+        ${renderCards(event.target.value)}
 
-`;
+    `;
 
 };
+
 
 /* =========================
    13. СТАТИСТИКА
    ========================= */
 
 function analyticsView(){
-
-return `
-
-<button onclick="openPage('home')">
-← Назад
-</button>
-
-<section class="panel">
-
-<div class="number">
-13 / ANALYTICS
-</div>
-
-<h1>Статистика NEXUS</h1>
-
-<p>Посещаемость твоего сайта</p>
-
-<div class="status">
-
-<span class="dot"></span>
-
-<span id="analyticsStatus">
-Загрузка данных...
-</span>
-
-</div>
-
-<div class="stats-grid">
-
-<div class="stat">
-<span>Всего посещений</span>
-<strong id="totalCount">—</strong>
-</div>
-
-<div class="stat">
-<span>Сегодня</span>
-<strong>—</strong>
-</div>
-
-<div class="stat">
-<span>За неделю</span>
-<strong>—</strong>
-</div>
-
-<div class="stat">
-<span>За месяц</span>
-<strong>—</strong>
-</div>
-
-</div>
-
-<div class="output" id="analyticsMessage">
-Получение публичного счётчика...
-</div>
-
-<div class="row">
-
-<button
-class="primary"
-onclick="loadAnalytics()"
->
-↻ Обновить
-</button>
-
-<button onclick="openAnalytics()">
-Открыть статистику
-</button>
-
-</div>
-
-<p>
-Источник данных — GoatCounter.
-</p>
-
-<small>
-Общий счётчик показывает посещения,
-а не обязательно уникальных людей.
-Данные за отдельные периоды через
-публичный общий счётчик не загружаются.
-</small>
-
-</section>
-
-`;
-
+    return `
+        <button onclick="openPage('home')">← Назад</button>
+        <section class="panel">
+            <div class="number">13 / ANALYTICS</div>
+            <h1>Статистика NEXUS</h1>
+            <p>Публичная посещаемость сайта</p>
+            <div class="status" id="stats-status" role="status">Загрузка данных…</div>
+            <div class="stats-grid">
+                <div class="stat"><span>Всего посещений</span><strong id="stats-total">—</strong></div>
+                <div class="stat"><span>Сегодня</span><strong id="stats-today">—</strong></div>
+                <div class="stat"><span>За неделю</span><strong id="stats-week">—</strong></div>
+                <div class="stat"><span>За месяц</span><strong id="stats-month">—</strong></div>
+            </div>
+            <div class="row">
+                <button class="primary" onclick="loadAnalytics()">Обновить</button>
+            </div>
+            <small>Источник: GoatCounter. Показаны посещения, не уникальные люди. Данные могут обновляться с задержкой до 4 часов. Неделя и месяц — периоды GoatCounter.</small>
+        </section>`;
 }
 
 async function loadAnalytics(){
-
-if(!$("totalCount"))return;
-
-$("analyticsStatus").textContent=
-"Загрузка...";
-
-try{
-
-let response=await fetch(
-GOATCOUNTER_SITE+
-"/counter/TOTAL.json"
-);
-
-if(!response.ok){
-throw Error();
-}
-
-let data=await response.json();
-
-if(data.count===undefined){
-throw Error();
-}
-
-$("totalCount").textContent=
-data.count;
-
-$("analyticsStatus").textContent=
-"Данные получены";
-
-$("analyticsMessage").textContent=
-"Общий публичный счётчик загружен.";
-
-}catch{
-
-$("totalCount").textContent="—";
-
-$("analyticsStatus").textContent=
-"Данные недоступны";
-
-$("analyticsMessage").textContent=
-"Проверь, разрешён ли публичный счётчик в настройках GoatCounter.";
-
-}
-
+    const status=document.getElementById('stats-status');
+    if(!status) return;
+    status.textContent='Загрузка данных…';
+    const periods={total:'',today:'?start='+new Date().toISOString().slice(0,10),week:'?start=week',month:'?start=month'};
+    const results=await Promise.allSettled(Object.entries(periods).map(async ([key,query])=>{
+        const response=await fetch(GOATCOUNTER_SITE+'/counter/TOTAL.json'+query);
+        if(!response.ok) throw new Error('HTTP '+response.status);
+        const data=await response.json();
+        if(typeof data.count!=='string') throw new Error('Неверный формат');
+        return [key,data.count];
+    }));
+    if(document.getElementById('stats-status')!==status) return;
+    let loaded=0;
+    for(const result of results){
+        if(result.status==='fulfilled'){
+            const [key,count]=result.value;
+            document.getElementById('stats-'+key).textContent=count;
+            loaded++;
+        }
+    }
+    status.textContent=loaded===4?'Данные загружены':loaded?'Загружена часть данных':'Не удалось загрузить данные. Проверь публичный доступ к счётчику в GoatCounter.';
 }
 
 function openAnalytics(){
 
-window.open(
-GOATCOUNTER_SITE,
-"_blank",
-"noopener,noreferrer"
-);
+    if(!GOATCOUNTER_SITE){
+
+        notify(
+
+            "Сначала подключи GoatCounter"
+
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+        let url=new URL(
+
+            GOATCOUNTER_SITE
+
+        );
+
+
+        if(url.protocol!=="https:"){
+
+            throw Error();
+
+        }
+
+
+        window.open(
+
+            url.href,
+
+            "_blank",
+
+            "noopener,noreferrer"
+
+        );
+
+
+    }catch{
+
+        notify("Неверный адрес счётчика");
+
+    }
 
 }
+
+
+function openCounterSetup(){
+
+    window.open(
+
+        "https://www.goatcounter.com/",
+
+        "_blank",
+
+        "noopener,noreferrer"
+
+    );
+
+}
+
 
 /* =========================
    01. QR GENERATOR
@@ -975,84 +1165,124 @@ GOATCOUNTER_SITE,
 
 async function generateQR(){
 
-let value=$("qrText").value.trim();
+    let value=$("qrText").value.trim();
 
-if(!value){
+    if(!value){
 
-notify("Введите текст");
+        notify("Введите текст");
 
-return;
+        return;
+
+    }
+
+
+    $("qrResult").textContent="Загрузка...";
+
+
+    try{
+
+        if(!window.QRCode){
+
+            await new Promise(
+
+                (resolve,reject)=>{
+
+                    let script=
+
+                        document.createElement(
+
+                            "script"
+
+                        );
+
+
+                    script.src=
+
+                        "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
+
+
+                    script.onload=resolve;
+
+                    script.onerror=reject;
+
+
+                    document.head.append(script);
+
+                }
+
+            );
+
+        }
+
+
+        if(!QRCode.toDataURL){
+
+            throw Error();
+
+        }
+
+
+        let image=await QRCode.toDataURL(
+
+            value,
+
+            {
+
+                width:320,
+
+                margin:2
+
+            }
+
+        );
+
+
+        $("qrResult").innerHTML=`
+
+            <img
+
+                src="${image}"
+
+                width="220"
+
+                style="max-width:100%"
+
+            >
+
+
+            <p>
+
+                <button
+
+                    onclick="downloadURL(
+
+                        '${image}',
+
+                        'nexus-qr.png'
+
+                    )"
+
+                >
+
+                    Скачать PNG
+
+                </button>
+
+            </p>
+
+        `;
+
+
+    }catch{
+
+        $("qrResult").textContent=
+
+            "Не удалось загрузить QR-библиотеку.";
+
+    }
 
 }
 
-$("qrResult").textContent="Загрузка...";
-
-try{
-
-if(!window.QRCode){
-
-await new Promise((resolve,reject)=>{
-
-let script=document.createElement("script");
-
-script.src=
-"https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
-
-script.onload=resolve;
-
-script.onerror=reject;
-
-document.head.append(script);
-
-});
-
-}
-
-if(!QRCode.toDataURL){
-
-throw Error();
-
-}
-
-let image=await QRCode.toDataURL(
-
-value,
-
-{
-width:320,
-margin:2
-}
-
-);
-
-$("qrResult").innerHTML=`
-
-<img
-src="${image}"
-width="220"
-style="max-width:100%"
->
-
-<p>
-
-<button
-onclick="downloadURL('${image}','nexus-qr.png')"
->
-Скачать PNG
-</button>
-
-</p>
-
-`;
-
-}catch{
-
-$("qrResult").textContent=
-"Не удалось загрузить QR-библиотеку.";
-
-}
-
-}
 
 /* =========================
    02. TEXT ANALYZER
@@ -1060,13 +1290,16 @@ $("qrResult").textContent=
 
 function analyzeText(){
 
-let text=$("textInput").value;
+    let text=$("textInput").value;
 
-let words=text.trim()
-?text.trim().split(/\s+/)
-:[];
+    let words=text.trim()
 
-$("textResult").textContent=
+        ?text.trim().split(/\s+/)
+
+        :[];
+
+
+    $("textResult").textContent=
 
 `Символы: ${text.length}
 
@@ -1080,64 +1313,95 @@ $("textResult").textContent=
 
 }
 
+
 /* =========================
    03. PASSWORD LAB
    ========================= */
 
 function generatePassword(){
 
-let groups=[];
+    let groups=[];
 
-if($("upper").checked){
-groups.push(
-"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-);
+    if($("upper").checked){
+
+        groups.push(
+
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+        );
+
+    }
+
+
+    if($("lower").checked){
+
+        groups.push(
+
+            "abcdefghijklmnopqrstuvwxyz"
+
+        );
+
+    }
+
+
+    if($("digits").checked){
+
+        groups.push(
+
+            "0123456789"
+
+        );
+
+    }
+
+
+    if($("symbols").checked){
+
+        groups.push(
+
+            "!@#$%^&*_-+="
+
+        );
+
+    }
+
+
+    let pool=groups.join("");
+
+    let length=+$("passwordLength").value;
+
+
+    $("lengthLabel").textContent=length;
+
+
+    if(!pool){
+
+        $("passwordResult").textContent=
+
+            "Выберите символы";
+
+        return;
+
+    }
+
+
+    let values=new Uint32Array(length);
+
+    crypto.getRandomValues(values);
+
+
+    $("passwordResult").textContent=
+
+        Array.from(
+
+            values,
+
+            value=>pool[value%pool.length]
+
+        ).join("");
+
 }
 
-if($("lower").checked){
-groups.push(
-"abcdefghijklmnopqrstuvwxyz"
-);
-}
-
-if($("digits").checked){
-groups.push("0123456789");
-}
-
-if($("symbols").checked){
-groups.push("!@#$%^&*_-+=");
-}
-
-let pool=groups.join("");
-
-let length=+$("passwordLength").value;
-
-$("lengthLabel").textContent=length;
-
-if(!pool){
-
-$("passwordResult").textContent=
-"Выберите символы";
-
-return;
-
-}
-
-let values=new Uint32Array(length);
-
-crypto.getRandomValues(values);
-
-$("passwordResult").textContent=
-
-Array.from(
-
-values,
-
-value=>pool[value%pool.length]
-
-).join("");
-
-}
 
 /* =========================
    04. COLOR PALETTE
@@ -1145,41 +1409,48 @@ value=>pool[value%pool.length]
 
 function generatePalette(){
 
-let values=new Uint32Array(5);
+    let values=new Uint32Array(5);
 
-crypto.getRandomValues(values);
+    crypto.getRandomValues(values);
 
-$("paletteResult").innerHTML=
 
-Array.from(values,value=>{
+    $("paletteResult").innerHTML=
 
-let color="#"+
+        Array.from(values,value=>{
 
-(value%16777216)
+            let color="#"+
 
-.toString(16)
+                (value%16777216)
 
-.padStart(6,"0")
+                .toString(16)
 
-.toUpperCase();
+                .padStart(6,"0")
 
-return `
+                .toUpperCase();
 
-<div
-class="swatch"
-style="background:${color}"
-onclick="copyText('${color}')"
->
 
-${color}
+            return `
 
-</div>
+                <div
 
-`;
+                    class="swatch"
 
-}).join("");
+                    style="background:${color}"
+
+                    onclick="copyText('${color}')"
+
+                >
+
+                    ${color}
+
+                </div>
+
+            `;
+
+        }).join("");
 
 }
+
 
 /* =========================
    05. HEX / RGB
@@ -1187,40 +1458,57 @@ ${color}
 
 function convertHex(){
 
-let value=$("hexInput").value
-.replace("#","");
+    let value=$("hexInput").value
 
-if(/^[0-9a-f]{3}$/i.test(value)){
+        .replace("#","");
 
-value=value.split("")
-.map(x=>x+x)
-.join("");
+
+    if(/^[0-9a-f]{3}$/i.test(value)){
+
+        value=value.split("")
+
+            .map(x=>x+x)
+
+            .join("");
+
+    }
+
+
+    if(!/^[0-9a-f]{6}$/i.test(value)){
+
+        $("hexResult").textContent=
+
+            "Введите корректный HEX";
+
+        return;
+
+    }
+
+
+    let rgb=[0,2,4].map(
+
+        i=>parseInt(
+
+            value.slice(i,i+2),
+
+            16
+
+        )
+
+    );
+
+
+    $("hexResult").textContent=
+
+        "rgb("+rgb.join(", ")+")";
+
+
+    $("colorPreview").style.background=
+
+        "#"+value;
 
 }
 
-if(!/^[0-9a-f]{6}$/i.test(value)){
-
-$("hexResult").textContent=
-"Введите корректный HEX";
-
-return;
-
-}
-
-let rgb=[0,2,4].map(
-
-i=>parseInt(value.slice(i,i+2),16)
-
-);
-
-$("hexResult").textContent=
-
-"rgb("+rgb.join(", ")+")";
-
-$("colorPreview").style.background=
-"#"+value;
-
-}
 
 /* =========================
    06. FOCUS TIMER
@@ -1228,97 +1516,122 @@ $("colorPreview").style.background=
 
 function renderTimer(){
 
-if(!$("timerDisplay"))return;
+    if(!$("timerDisplay"))return;
 
-let seconds=timerEnd
 
-?Math.max(
+    let seconds=timerEnd
 
-0,
+        ?Math.max(
 
-Math.ceil((timerEnd-Date.now())/1000)
+            0,
 
-)
+            Math.ceil(
 
-:timerLeft;
+                (timerEnd-Date.now())/1000
 
-let minutes=Math.floor(seconds/60);
+            )
 
-$("timerDisplay").textContent=
+        )
 
-String(minutes).padStart(2,"0")
+        :timerLeft;
 
-+":"
 
-+String(seconds%60).padStart(2,"0");
+    let minutes=
 
-if(timerEnd&&seconds===0){
+        Math.floor(seconds/60);
 
-timerEnd=0;
 
-timerLeft=0;
+    $("timerDisplay").textContent=
 
-clearInterval(timerInterval);
+        String(minutes).padStart(2,"0")
 
-notify("Таймер завершён");
+        +":"+
+
+        String(seconds%60).padStart(2,"0");
+
+
+    if(timerEnd&&seconds===0){
+
+        timerEnd=0;
+
+        timerLeft=0;
+
+        clearInterval(timerInterval);
+
+        notify("Таймер завершён");
+
+    }
 
 }
 
-}
 
 function startTimer(){
 
-if(timerEnd||!timerLeft)return;
+    if(timerEnd||!timerLeft)return;
 
-timerEnd=Date.now()+timerLeft*1000;
 
-clearInterval(timerInterval);
+    timerEnd=
 
-timerInterval=setInterval(
+        Date.now()+timerLeft*1000;
 
-renderTimer,
 
-200
+    clearInterval(timerInterval);
 
-);
 
-renderTimer();
+    timerInterval=setInterval(
+
+        renderTimer,
+
+        200
+
+    );
+
+
+    renderTimer();
 
 }
+
 
 function pauseTimer(){
 
-if(timerEnd){
+    if(timerEnd){
 
-timerLeft=Math.max(
+        timerLeft=Math.max(
 
-0,
+            0,
 
-Math.ceil((timerEnd-Date.now())/1000)
+            Math.ceil(
 
-);
+                (timerEnd-Date.now())/1000
+
+            )
+
+        );
+
+    }
+
+
+    timerEnd=0;
+
+    clearInterval(timerInterval);
+
+    renderTimer();
 
 }
 
-timerEnd=0;
-
-clearInterval(timerInterval);
-
-renderTimer();
-
-}
 
 function setTimer(minutes){
 
-timerEnd=0;
+    timerEnd=0;
 
-clearInterval(timerInterval);
+    clearInterval(timerInterval);
 
-timerLeft=minutes*60;
+    timerLeft=minutes*60;
 
-renderTimer();
+    renderTimer();
 
 }
+
 
 /* =========================
    07. WEATHER
@@ -1326,50 +1639,58 @@ renderTimer();
 
 async function getWeather(){
 
-let city=$("city").value.trim();
+    let city=$("city").value.trim();
 
-if(!city)return;
+    if(!city)return;
 
-$("weatherResult").textContent=
-"Поиск...";
 
-try{
+    $("weatherResult").textContent=
 
-let geo=await fetch(
+        "Поиск...";
 
-"https://geocoding-api.open-meteo.com/v1/search?name="
 
-+encodeURIComponent(city)
+    try{
 
-+"&count=1&language=ru"
+        let geo=await fetch(
 
-).then(response=>response.json());
+            "https://geocoding-api.open-meteo.com/v1/search?name="+
 
-if(!geo.results?.length){
+            encodeURIComponent(city)+
 
-throw Error("Город не найден");
+            "&count=1&language=ru"
 
-}
+        ).then(response=>response.json());
 
-let location=geo.results[0];
 
-let data=await fetch(
+        if(!geo.results?.length){
 
-"https://api.open-meteo.com/v1/forecast"
+            throw Error("Город не найден");
 
-+"?latitude="+location.latitude
+        }
 
-+"&longitude="+location.longitude
 
-+"&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m"
+        let location=geo.results[0];
 
-+"&timezone=auto"
 
-).then(response=>response.json());
+        let data=await fetch(
 
-let current=data.current;
+            "https://api.open-meteo.com/v1/forecast"+
 
-$("weatherResult").textContent=
+            "?latitude="+location.latitude+
+
+            "&longitude="+location.longitude+
+
+            "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m"+
+
+            "&timezone=auto"
+
+        ).then(response=>response.json());
+
+
+        let current=data.current;
+
+
+        $("weatherResult").textContent=
 
 `${location.name}, ${location.country}
 
@@ -1379,260 +1700,333 @@ $("weatherResult").textContent=
 
 Ветер: ${current.wind_speed_10m} км/ч`;
 
-}catch{
 
-$("weatherResult").textContent=
+    }catch{
 
-"Не удалось получить погоду. Проверь интернет или название города.";
+        $("weatherResult").textContent=
+
+            "Не удалось получить погоду. Проверь интернет или название города.";
+
+    }
 
 }
 
-}
 
 /* =========================
-   08. SMART CALCULATOR
+   08. CALCULATOR
    ========================= */
 
 function calculatorKey(key){
 
-let input=$("expression");
+    let input=$("expression");
 
-if(key==="="){
 
-calculate();
+    if(key==="="){
 
-return;
+        calculate();
+
+        return;
+
+    }
+
+
+    if(key==="C"){
+
+        input.value="";
+
+        $("calcResult").textContent="0";
+
+        return;
+
+    }
+
+
+    if(key==="⌫"){
+
+        input.value=
+
+            input.value.slice(0,-1);
+
+        return;
+
+    }
+
+
+    input.value+=
+
+        key==="Ans"
+
+        ?lastAnswer
+
+        :key==="√"
+
+        ?"sqrt("
+
+        :key;
 
 }
 
-if(key==="C"){
-
-input.value="";
-
-$("calcResult").textContent="0";
-
-return;
-
-}
-
-if(key==="⌫"){
-
-input.value=input.value.slice(0,-1);
-
-return;
-
-}
-
-input.value+=
-
-key==="Ans"
-
-?lastAnswer
-
-:key==="√"
-
-?"sqrt("
-
-:key;
-
-}
 
 function evaluateMath(expression){
 
-let clean=expression.replace(/\s/g,"");
+    let clean=expression.replace(/\s/g,"");
 
-let tokens=clean.match(
 
-/(?:\d+\.?\d*|\.\d+)|sqrt|[()+*/%^.-]/g
+    let tokens=clean.match(
 
-)||[];
+        /(?:\d+\.?\d*|\.\d+)|sqrt|[()+*/%^.-]/g
 
-if(tokens.join("")!==clean){
+    )||[];
 
-throw Error();
+
+    if(tokens.join("")!==clean){
+
+        throw Error();
+
+    }
+
+
+    let i=0;
+
+
+    function atom(){
+
+        let token=tokens[i++];
+
+
+        if(token==="-")return -atom();
+
+        if(token==="+")return atom();
+
+
+        if(token==="sqrt"){
+
+            if(tokens[i++]!=="("){
+
+                throw Error();
+
+            }
+
+
+            let value=expr();
+
+
+            if(tokens[i++]!==")"){
+
+                throw Error();
+
+            }
+
+
+            return Math.sqrt(value);
+
+        }
+
+
+        if(token==="("){
+
+            let value=expr();
+
+
+            if(tokens[i++]!==")"){
+
+                throw Error();
+
+            }
+
+
+            return value;
+
+        }
+
+
+        if(
+
+            !token||
+
+            !/^(\d|\.)/.test(token)
+
+        ){
+
+            throw Error();
+
+        }
+
+
+        return Number(token);
+
+    }
+
+
+    function power(){
+
+        let value=atom();
+
+
+        if(tokens[i]==="^"){
+
+            i++;
+
+            value=value**power();
+
+        }
+
+
+        return value;
+
+    }
+
+
+    function term(){
+
+        let value=power();
+
+
+        while(
+
+            ["*","/","%"].includes(
+
+                tokens[i]
+
+            )
+
+        ){
+
+            let operator=tokens[i++];
+
+            let next=power();
+
+
+            if(operator==="*")value*=next;
+
+            if(operator==="/")value/=next;
+
+            if(operator==="%")value%=next;
+
+        }
+
+
+        return value;
+
+    }
+
+
+    function expr(){
+
+        let value=term();
+
+
+        while(
+
+            ["+","-"].includes(tokens[i])
+
+        ){
+
+            let operator=tokens[i++];
+
+            let next=term();
+
+
+            if(operator==="+")value+=next;
+
+            if(operator==="-")value-=next;
+
+        }
+
+
+        return value;
+
+    }
+
+
+    let result=expr();
+
+
+    if(
+
+        i!==tokens.length||
+
+        !Number.isFinite(result)
+
+    ){
+
+        throw Error();
+
+    }
+
+
+    return Number(
+
+        result.toPrecision(14)
+
+    );
 
 }
 
-let i=0;
-
-function atom(){
-
-let token=tokens[i++];
-
-if(token==="-")return -atom();
-
-if(token==="+")return atom();
-
-if(token==="sqrt"){
-
-if(tokens[i++]!=="("){
-
-throw Error();
-
-}
-
-let value=expr();
-
-if(tokens[i++]!==")"){
-
-throw Error();
-
-}
-
-return Math.sqrt(value);
-
-}
-
-if(token==="("){
-
-let value=expr();
-
-if(tokens[i++]!==")"){
-
-throw Error();
-
-}
-
-return value;
-
-}
-
-if(!token||!/^(\d|\.)/.test(token)){
-
-throw Error();
-
-}
-
-return Number(token);
-
-}
-
-function power(){
-
-let value=atom();
-
-if(tokens[i]==="^"){
-
-i++;
-
-value=value**power();
-
-}
-
-return value;
-
-}
-
-function term(){
-
-let value=power();
-
-while(["*","/","%"].includes(tokens[i])){
-
-let operator=tokens[i++];
-
-let next=power();
-
-if(operator==="*")value*=next;
-
-if(operator==="/")value/=next;
-
-if(operator==="%")value%=next;
-
-}
-
-return value;
-
-}
-
-function expr(){
-
-let value=term();
-
-while(["+","-"].includes(tokens[i])){
-
-let operator=tokens[i++];
-
-let next=term();
-
-if(operator==="+")value+=next;
-
-if(operator==="-")value-=next;
-
-}
-
-return value;
-
-}
-
-let result=expr();
-
-if(
-
-i!==tokens.length||
-
-!Number.isFinite(result)
-
-){
-
-throw Error();
-
-}
-
-return Number(result.toPrecision(14));
-
-}
 
 function calculate(){
 
-try{
+    try{
 
-let expression=$("expression").value;
+        let expression=
 
-lastAnswer=evaluateMath(expression);
+            $("expression").value;
 
-$("calcResult").textContent=lastAnswer;
 
-history.unshift(
+        lastAnswer=
 
-expression+" = "+lastAnswer
+            evaluateMath(expression);
 
-);
 
-history=history.slice(0,20);
+        $("calcResult").textContent=
 
-save("history",history);
+            lastAnswer;
 
-renderHistory();
 
-}catch{
+        history.unshift(
 
-$("calcResult").textContent=
-"Ошибка выражения";
+            expression+" = "+lastAnswer
+
+        );
+
+
+        history=history.slice(0,20);
+
+
+        save("history",history);
+
+        renderHistory();
+
+
+    }catch{
+
+        $("calcResult").textContent=
+
+            "Ошибка выражения";
+
+    }
 
 }
 
-}
 
 function renderHistory(){
 
-$("history").innerHTML=
+    $("history").innerHTML=
 
-history.map(
+        history.map(item=>`
 
-item=>`
+            <div class="clock">
 
-<div class="clock">
+                ${escapeText(item)}
 
-${escapeText(item)}
+            </div>
 
-</div>
+        `).join("")
 
-`
-
-).join("")||"<small>Пока пусто</small>";
+        ||"<small>Пока пусто</small>";
 
 }
+
 
 /* =========================
    09. WORLD CLOCK
@@ -1640,105 +2034,134 @@ ${escapeText(item)}
 
 const zoneNames={
 
-"Europe/Riga":"Рига",
+    "Europe/Riga":"Рига",
 
-"Europe/Moscow":"Москва",
+    "Europe/Moscow":"Москва",
 
-"Europe/London":"Лондон",
+    "Europe/London":"Лондон",
 
-"America/New_York":"Нью-Йорк",
+    "America/New_York":"Нью-Йорк",
 
-"Asia/Tokyo":"Токио",
+    "Asia/Tokyo":"Токио",
 
-"Europe/Paris":"Париж",
+    "Europe/Paris":"Париж",
 
-"Asia/Dubai":"Дубай",
+    "Asia/Dubai":"Дубай",
 
-"Australia/Sydney":"Сидней"
+    "Australia/Sydney":"Сидней"
 
 };
 
+
 function renderClocks(){
 
-clearInterval(clockInterval);
+    clearInterval(clockInterval);
 
-function update(){
 
-if(!$("clocks"))return;
+    function update(){
 
-$("clocks").innerHTML=
+        if(!$("clocks"))return;
 
-zones.map(zone=>`
 
-<div class="clock">
+        $("clocks").innerHTML=
 
-<small>${zoneNames[zone]}</small>
+            zones.map(zone=>`
 
-<div style="font-size:28px">
+                <div class="clock">
 
-${new Date().toLocaleTimeString(
+                    <small>
 
-"ru-RU",
+                        ${zoneNames[zone]}
 
-{timeZone:zone}
+                    </small>
 
-)}
+                    <div style="font-size:28px">
 
-</div>
+                        ${new Date().toLocaleTimeString(
 
-<small>
+                            "ru-RU",
 
-${new Date().toLocaleDateString(
+                            {timeZone:zone}
 
-"ru-RU",
+                        )}
 
-{timeZone:zone}
+                    </div>
 
-)}
+                    <small>
 
-</small>
+                        ${new Date().toLocaleDateString(
 
-<button onclick="removeClock('${zone}')">
-×
-</button>
+                            "ru-RU",
 
-</div>
+                            {timeZone:zone}
 
-`).join("");
+                        )}
+
+                    </small>
+
+
+                    <button
+
+                        onclick="removeClock('${zone}')"
+
+                    >
+
+                        ×
+
+                    </button>
+
+                </div>
+
+            `).join("");
+
+    }
+
+
+    update();
+
+    clockInterval=setInterval(
+
+        update,
+
+        1000
+
+    );
 
 }
 
-update();
-
-clockInterval=setInterval(update,1000);
-
-}
 
 function addClock(){
 
-let zone=$("zone").value;
+    let zone=$("zone").value;
 
-if(!zones.includes(zone)){
 
-zones.push(zone);
+    if(!zones.includes(zone)){
 
-save("zones",zones);
+        zones.push(zone);
 
-renderClocks();
+        save("zones",zones);
+
+        renderClocks();
+
+    }
 
 }
 
-}
 
 function removeClock(zone){
 
-zones=zones.filter(item=>item!==zone);
+    zones=zones.filter(
 
-save("zones",zones);
+        item=>item!==zone
 
-renderClocks();
+    );
+
+    save("zones",zones);
+
+    renderClocks();
 
 }
+
 
 /* =========================
    10. QUICK NOTES
@@ -1746,58 +2169,71 @@ renderClocks();
 
 function saveNote(){
 
-save("note",$("note").value);
+    save("note",$("note").value);
 
-$("noteStatus").textContent=
-"Сохранено локально";
+
+    $("noteStatus").textContent=
+
+        "Сохранено локально";
 
 }
+
+
+/* =========================
+   СКАЧИВАНИЕ
+   ========================= */
 
 function downloadURL(url,name){
 
-let link=document.createElement("a");
+    let link=document.createElement("a");
 
-link.href=url;
 
-link.download=name;
+    link.href=url;
 
-link.click();
+    link.download=name;
+
+    link.click();
 
 }
+
 
 function downloadBlob(blob,name){
 
-let url=URL.createObjectURL(blob);
+    let url=URL.createObjectURL(blob);
 
-downloadURL(url,name);
 
-setTimeout(
+    downloadURL(url,name);
 
-()=>URL.revokeObjectURL(url),
 
-2000
+    setTimeout(
 
-);
+        ()=>URL.revokeObjectURL(url),
+
+        2000
+
+    );
 
 }
+
 
 function downloadNote(){
 
-downloadBlob(
+    downloadBlob(
 
-new Blob(
+        new Blob(
 
-[$("note").value],
+            [$("note").value],
 
-{type:"text/plain;charset=utf-8"}
+            {type:"text/plain;charset=utf-8"}
 
-),
+        ),
 
-"nexus-notes.txt"
+        "nexus-notes.txt"
 
-);
+    );
 
 }
+
 
 /* =========================
    11. IMAGE CONVERTER
@@ -1805,988 +2241,1567 @@ new Blob(
 
 function loadImage(file){
 
-if(!file)return;
+    if(!file)return;
 
-if(![
 
-"image/png",
+    if(![
 
-"image/jpeg",
+        "image/png",
 
-"image/webp"
+        "image/jpeg",
 
-].includes(file.type)){
+        "image/webp"
 
-notify("Выберите PNG, JPG или WEBP");
+    ].includes(file.type)){
 
-return;
+        notify("Выберите PNG, JPG или WEBP");
+
+        return;
+
+    }
+
+
+    let url=URL.createObjectURL(file);
+
+    let image=new Image();
+
+
+    image.onload=()=>{
+
+        imageData=image;
+
+
+        imageName=file.name.replace(
+
+            /\.[^.]+$/,
+
+            ""
+
+        );
+
+
+        $("imageWidth").value=
+
+            image.naturalWidth;
+
+
+        $("imageHeight").value=
+
+            image.naturalHeight;
+
+
+        image.style.maxWidth="100%";
+
+        image.style.maxHeight="250px";
+
+        image.style.margin="15px 0";
+
+
+        $("imagePreview").innerHTML="";
+
+        $("imagePreview").append(image);
+
+
+        $("imageResult").textContent=
+
+            image.naturalWidth+
+
+            " × "+
+
+            image.naturalHeight;
+
+
+        URL.revokeObjectURL(url);
+
+    };
+
+
+    image.onerror=()=>{
+
+        URL.revokeObjectURL(url);
+
+        notify("Не удалось открыть изображение");
+
+    };
+
+
+    image.src=url;
 
 }
 
-let url=URL.createObjectURL(file);
-
-let image=new Image();
-
-image.onload=()=>{
-
-imageData=image;
-
-imageName=file.name.replace(
-
-/\.[^.]+$/,
-
-""
-
-);
-
-$("imageWidth").value=
-
-image.naturalWidth;
-
-$("imageHeight").value=
-
-image.naturalHeight;
-
-image.style.maxWidth="100%";
-
-image.style.maxHeight="250px";
-
-image.style.margin="15px 0";
-
-$("imagePreview").innerHTML="";
-
-$("imagePreview").append(image);
-
-$("imageResult").textContent=
-
-image.naturalWidth+
-
-" × "+
-
-image.naturalHeight;
-
-URL.revokeObjectURL(url);
-
-};
-
-image.onerror=()=>{
-
-URL.revokeObjectURL(url);
-
-notify("Не удалось открыть изображение");
-
-};
-
-image.src=url;
-
-}
 
 function convertImage(){
 
-if(!imageData){
+    if(!imageData){
 
-notify("Выберите изображение");
+        notify("Выберите изображение");
 
-return;
+        return;
+
+    }
+
+
+    let width=+$("imageWidth").value;
+
+    let height=+$("imageHeight").value;
+
+
+    if($("keepRatio").checked){
+
+        height=Math.round(
+
+            width*
+
+            imageData.naturalHeight/
+
+            imageData.naturalWidth
+
+        );
+
+    }
+
+
+    if(
+
+        !Number.isInteger(width)||
+
+        !Number.isInteger(height)||
+
+        width<1||
+
+        height<1||
+
+        width*height>30000000
+
+    ){
+
+        notify("Укажите размеры до 30 млн пикселей");
+
+        return;
+
+    }
+
+
+    $("imageHeight").value=height;
+
+
+    let canvas=document.createElement("canvas");
+
+
+    canvas.width=width;
+
+    canvas.height=height;
+
+
+    let context=canvas.getContext("2d");
+
+    let format=$("imageFormat").value;
+
+
+    if(format==="image/jpeg"){
+
+        context.fillStyle="white";
+
+        context.fillRect(
+
+            0,0,width,height
+
+        );
+
+    }
+
+
+    context.drawImage(
+
+        imageData,
+
+        0,0,width,height
+
+    );
+
+
+    canvas.toBlob(
+
+        blob=>{
+
+            if(!blob){
+
+                notify("Ошибка конвертации");
+
+                return;
+
+            }
+
+
+            let extension=format.split("/")[1];
+
+
+            downloadBlob(
+
+                blob,
+
+                imageName+"."+extension
+
+            );
+
+
+            $("imageResult").textContent=
+
+                "Готово: "+width+" × "+height+
+
+                ", "+
+
+                (blob.size/1024).toFixed(1)+
+
+                " КБ";
+
+        },
+
+        format,
+
+        +$("quality").value/100
+
+    );
 
 }
 
-let width=+$("imageWidth").value;
-
-let height=+$("imageHeight").value;
-
-if($("keepRatio").checked){
-
-height=Math.round(
-
-width*
-
-imageData.naturalHeight/
-
-imageData.naturalWidth
-
-);
-
-}
-
-if(
-
-!Number.isInteger(width)||
-
-!Number.isInteger(height)||
-
-width<1||
-
-height<1||
-
-width>8000||
-
-height>8000
-
-){
-
-notify("Неверные размеры");
-
-return;
-
-}
-
-let format=$("imageFormat").value;
-
-let canvas=document.createElement("canvas");
-
-canvas.width=width;
-
-canvas.height=height;
-
-let context=canvas.getContext("2d");
-
-if(format==="image/jpeg"){
-
-context.fillStyle="white";
-
-context.fillRect(0,0,width,height);
-
-}
-
-context.drawImage(
-
-imageData,
-
-0,
-
-0,
-
-width,
-
-height
-
-);
-
-canvas.toBlob(blob=>{
-
-if(!blob){
-
-notify("Ошибка конвертации");
-
-return;
-
-}
-
-let extension=format.split("/")[1];
-
-if(extension==="jpeg")extension="jpg";
-
-downloadBlob(
-
-blob,
-
-imageName+"."+extension
-
-);
-
-$("imageResult").textContent=
-
-"Готово: "+width+" × "+height;
-
-},format,.92);
-
-}
 
 /* =========================
    12. PERSONALIZATION
    ========================= */
 
+function applySettings(persist=false){
+
+    let value={
+
+        accent:$("accent").value,
+
+        glow:$("glow").value,
+
+        speed:$("speed").value,
+
+        compact:$("compact").checked
+
+    };
+
+
+    document.documentElement.style.setProperty(
+
+        "--accent",
+
+        value.accent
+
+    );
+
+
+    document.documentElement.style.setProperty(
+
+        "--glow",
+
+        value.glow+"px"
+
+    );
+
+
+    document.documentElement.style.setProperty(
+
+        "--speed",
+
+        value.speed/100+"s"
+
+    );
+
+
+    document.body.classList.toggle(
+
+        "compact",
+
+        value.compact
+
+    );
+
+
+    settings=value;
+
+
+    if(persist){
+
+        save("settings",settings);
+
+    }
+
+}
+
+
 function loadSettings(){
 
-$("accent").value=
+    $("accent").value=
 
-settings.accent||"#a855f7";
+        settings.accent||"#a855f7";
 
-$("glow").value=
 
-settings.glow??25;
+    $("glow").value=
 
-$("speed").value=
+        settings.glow??25;
 
-settings.speed??30;
 
-$("compact").checked=
+    $("speed").value=
 
-settings.compact||false;
+        settings.speed??30;
 
-}
 
-function updateSettings(){
+    $("compact").checked=
 
-settings={
-
-accent:$("accent").value,
-
-glow:+$("glow").value,
-
-speed:+$("speed").value,
-
-compact:$("compact").checked
-
-};
-
-save("settings",settings);
-
-applySettings();
+        settings.compact||false;
 
 }
 
-function applySettings(){
-
-document.documentElement.style.setProperty(
-
-"--accent",
-
-settings.accent||"#a855f7"
-
-);
-
-document.documentElement.style.setProperty(
-
-"--glow",
-
-(settings.glow??25)+"px"
-
-);
-
-document.documentElement.style.setProperty(
-
-"--speed",
-
-(settings.speed??30)/100+"s"
-
-);
-
-document.body.classList.toggle(
-
-"compact",
-
-settings.compact||false
-
-);
-
-}
 
 function resetSettings(){
 
-settings={};
+    settings={};
 
-save("settings",settings);
+    save("settings",settings);
 
-applySettings();
+    loadSettings();
 
-loadSettings();
-
-notify("Стандартная тема восстановлена");
+    applySettings();
 
 }
 
+
 /* =========================
-   ИНТЕРФЕЙСЫ ИНСТРУМЕНТОВ
+   ИНТЕРФЕЙС ИНСТРУМЕНТОВ
    ========================= */
 
 const views={
 
+
 qr:`
 
-<input
-id="qrText"
-placeholder="Ссылка или текст"
->
+    <input
 
-<button
-class="primary"
-onclick="generateQR()"
->
+        id="qrText"
 
-Создать QR-код
+        placeholder="Ссылка или текст"
 
-</button>
+    >
 
-<div class="output" id="qrResult">
 
-Здесь появится QR-код
+    <p>
 
-</div>
+        <button
+
+            class="primary"
+
+            onclick="generateQR()"
+
+        >
+
+            Создать QR
+
+        </button>
+
+    </p>
+
+
+    <div
+
+        id="qrResult"
+
+        class="output"
+
+    >
+
+        Введите текст
+
+    </div>
 
 `,
+
 
 text:`
 
-<textarea
+    <textarea
 
-id="textInput"
+        id="textInput"
 
-placeholder="Вставь текст..."
+        placeholder="Введите текст..."
 
-oninput="analyzeText()"
+        oninput="analyzeText()"
 
-></textarea>
+    ></textarea>
 
-<div class="output" id="textResult"></div>
 
-<button onclick="copyText($('textInput').value)">
+    <div
 
-Копировать текст
+        id="textResult"
 
-</button>
+        class="output"
+
+    ></div>
+
+
+    <button
+
+        onclick="copyText(
+
+            $('textInput').value
+
+        )"
+
+    >
+
+        Копировать текст
+
+    </button>
 
 `,
+
 
 password:`
 
-<label>
+    <div
 
-Длина пароля:
+        id="passwordResult"
 
-<span id="lengthLabel">20</span>
+        class="output"
 
-</label>
+        style="font-size:24px"
 
-<input
+    ></div>
 
-type="range"
 
-id="passwordLength"
+    <label>
 
-min="8"
+        Длина:
 
-max="64"
+        <b id="lengthLabel">16</b>
 
-value="20"
+        <input
 
-oninput="generatePassword()"
+            id="passwordLength"
 
->
+            type="range"
 
-<label>
+            min="8"
 
-<input
-type="checkbox"
-id="upper"
-checked
-onchange="generatePassword()"
-style="width:auto"
->
+            max="64"
 
-Заглавные буквы
+            value="16"
 
-</label>
+            oninput="generatePassword()"
 
-<label>
+        >
 
-<input
-type="checkbox"
-id="lower"
-checked
-onchange="generatePassword()"
-style="width:auto"
->
+    </label>
 
-Строчные буквы
 
-</label>
+    <div class="row">
 
-<label>
+        <label>
 
-<input
-type="checkbox"
-id="digits"
-checked
-onchange="generatePassword()"
-style="width:auto"
->
+            <input
 
-Цифры
+                id="upper"
 
-</label>
+                type="checkbox"
 
-<label>
+                checked
 
-<input
-type="checkbox"
-id="symbols"
-checked
-onchange="generatePassword()"
-style="width:auto"
->
+                onchange="generatePassword()"
 
-Специальные символы
+            >
 
-</label>
+            ABC
 
-<div
-class="output"
-id="passwordResult"
-></div>
+        </label>
 
-<div class="row">
 
-<button
-class="primary"
-onclick="generatePassword()"
->
+        <label>
 
-Сгенерировать
+            <input
 
-</button>
+                id="lower"
 
-<button
+                type="checkbox"
 
-onclick="copyText($('passwordResult').textContent)"
+                checked
 
->
+                onchange="generatePassword()"
 
-Копировать
+            >
 
-</button>
+            abc
 
-</div>
+        </label>
+
+
+        <label>
+
+            <input
+
+                id="digits"
+
+                type="checkbox"
+
+                checked
+
+                onchange="generatePassword()"
+
+            >
+
+            123
+
+        </label>
+
+
+        <label>
+
+            <input
+
+                id="symbols"
+
+                type="checkbox"
+
+                checked
+
+                onchange="generatePassword()"
+
+            >
+
+            #$%
+
+        </label>
+
+    </div>
+
+
+    <div class="row">
+
+        <button
+
+            class="primary"
+
+            onclick="generatePassword()"
+
+        >
+
+            Создать
+
+        </button>
+
+
+        <button
+
+            onclick="copyText(
+
+                $('passwordResult').textContent
+
+            )"
+
+        >
+
+            Копировать
+
+        </button>
+
+    </div>
 
 `,
+
 
 palette:`
 
-<div
-class="swatches"
-id="paletteResult"
-></div>
+    <div
 
-<button
-class="primary"
-onclick="generatePalette()"
->
+        id="paletteResult"
 
-Новая палитра
+        class="swatches"
 
-</button>
+    ></div>
 
-<p>
 
-Нажми на цвет, чтобы скопировать HEX.
+    <button
 
-</p>
+        class="primary"
+
+        onclick="generatePalette()"
+
+    >
+
+        Новая палитра
+
+    </button>
 
 `,
+
 
 hex:`
 
-<input
+    <input
 
-id="hexInput"
+        id="hexInput"
 
-value="#a855f7"
+        value="#A855F7"
 
-oninput="convertHex()"
+        oninput="convertHex()"
 
-placeholder="#FFFFFF"
+    >
 
->
 
-<div
+    <div
 
-id="colorPreview"
+        id="hexResult"
 
-style="height:140px;border-radius:15px;margin-top:15px"
+        class="output"
 
-></div>
+    ></div>
 
-<div
-class="output"
-id="hexResult"
-></div>
 
-<button
+    <div
 
-onclick="copyText($('hexResult').textContent)"
+        id="colorPreview"
 
->
+        style="height:100px;border-radius:12px"
 
-Копировать RGB
+    ></div>
 
-</button>
+
+    <p>
+
+        <button
+
+            onclick="copyText(
+
+                $('hexResult').textContent
+
+            )"
+
+        >
+
+            Копировать RGB
+
+        </button>
+
+    </p>
 
 `,
+
 
 focus:`
 
-<div class="big" id="timerDisplay">
+    <div
 
-25:00
+        id="timerDisplay"
 
-</div>
+        class="big"
 
-<div class="row">
+    ></div>
 
-<button onclick="setTimer(5)">
 
-5 мин
+    <div class="row">
 
-</button>
+        <button onclick="setTimer(5)">
 
-<button onclick="setTimer(15)">
+            5 минут
 
-15 мин
+        </button>
 
-</button>
 
-<button onclick="setTimer(25)">
+        <button onclick="setTimer(25)">
 
-25 мин
+            25 минут
 
-</button>
+        </button>
 
-<button onclick="setTimer(50)">
 
-50 мин
+        <button onclick="setTimer(50)">
 
-</button>
+            50 минут
 
-</div>
+        </button>
 
-<div class="row">
+    </div>
 
-<button
-class="primary"
-onclick="startTimer()"
->
 
-Старт
+    <div class="row">
 
-</button>
+        <button
 
-<button onclick="pauseTimer()">
+            class="primary"
 
-Пауза
+            onclick="startTimer()"
 
-</button>
+        >
 
-<button onclick="setTimer(25)">
+            Старт
 
-Сброс
+        </button>
 
-</button>
 
-</div>
+        <button onclick="pauseTimer()">
+
+            Пауза
+
+        </button>
+
+
+        <button onclick="setTimer(25)">
+
+            Сброс
+
+        </button>
+
+    </div>
 
 `,
+
 
 weather:`
 
-<input
+    <div class="row">
 
-id="city"
+        <input
 
-placeholder="Рига, Москва, London..."
+            id="city"
 
-onkeydown="if(event.key==='Enter')getWeather()"
+            placeholder="Например: Рига"
 
->
+            onkeydown="
 
-<button
-class="primary"
-onclick="getWeather()"
->
+                if(event.key==='Enter')
 
-Узнать погоду
+                getWeather()
 
-</button>
+            "
 
-<div
-class="output"
-id="weatherResult"
->
+        >
 
-Введи название города.
 
-</div>
+        <button
+
+            class="primary"
+
+            onclick="getWeather()"
+
+        >
+
+            Найти
+
+        </button>
+
+    </div>
+
+
+    <div
+
+        id="weatherResult"
+
+        class="output"
+
+    >
+
+        Введите название города.
+
+    </div>
+
+
+    <small>
+
+        Источник: Open-Meteo.
+
+        Требуется интернет.
+
+    </small>
 
 `,
+
 
 calc:`
 
-<input
+    <input
 
-id="expression"
+        id="expression"
 
-placeholder="Например: 2+5*3"
+        placeholder="0"
 
-onkeydown="if(event.key==='Enter')calculate()"
+        onkeydown="
 
->
+            if(event.key==='Enter')
 
-<div class="big" id="calcResult">
+            calculate()
 
-0
+        "
 
-</div>
+    >
 
-<div class="keys">
 
-${[
+    <div class="keys">
 
-"C","⌫","(",")",
+        ${[
 
-"7","8","9","/",
+            "7","8","9","/",
 
-"4","5","6","*",
+            "4","5","6","*",
 
-"1","2","3","-",
+            "1","2","3","-",
 
-"0",".","^","+",
+            "0",".","(",")",
 
-"√","%","Ans","="
+            "%","^","C","⌫",
 
-].map(key=>`
+            "+","√","Ans","="
 
-<button
+        ].map(key=>`
 
-class="${key==='='?'primary':''}"
+            <button
 
-onclick="calculatorKey('${key}')"
+                onclick="calculatorKey('${key}')"
 
->
+            >
 
-${key}
+                ${key}
 
-</button>
+            </button>
 
-`).join("")}
+        `).join("")}
 
-</div>
+    </div>
 
-<h3>История</h3>
 
-<div id="history"></div>
+    <div
 
-<button onclick="clearHistory()">
+        id="calcResult"
 
-Очистить историю
+        class="output"
 
-</button>
+    >
+
+        0
+
+    </div>
+
+
+    <button
+
+        class="primary"
+
+        onclick="calculate()"
+
+    >
+
+        Вычислить
+
+    </button>
+
+
+    <h3>История</h3>
+
+
+    <div id="history"></div>
+
+
+    <button
+
+        onclick="
+
+            history=[];
+
+            save('history',history);
+
+            renderHistory()
+
+        "
+
+    >
+
+        Очистить историю
+
+    </button>
 
 `,
+
 
 clock:`
 
-<select id="zone">
+    <div id="clocks"></div>
 
-${Object.entries(zoneNames).map(
 
-([zone,name])=>`
+    <div class="row">
 
-<option value="${zone}">
+        <select id="zone">
 
-${name}
+            <option value="Europe/Riga">
 
-</option>
+                Рига
 
-`
+            </option>
 
-).join("")}
+            <option value="Europe/Moscow">
 
-</select>
+                Москва
 
-<button
-class="primary"
-onclick="addClock()"
->
+            </option>
 
-Добавить город
+            <option value="Europe/London">
 
-</button>
+                Лондон
 
-<div id="clocks"></div>
+            </option>
+
+            <option value="America/New_York">
+
+                Нью-Йорк
+
+            </option>
+
+            <option value="Asia/Tokyo">
+
+                Токио
+
+            </option>
+
+            <option value="Europe/Paris">
+
+                Париж
+
+            </option>
+
+            <option value="Asia/Dubai">
+
+                Дубай
+
+            </option>
+
+            <option value="Australia/Sydney">
+
+                Сидней
+
+            </option>
+
+        </select>
+
+
+        <button onclick="addClock()">
+
+            Добавить
+
+        </button>
+
+    </div>
 
 `,
+
 
 notes:`
 
-<textarea
+    <textarea
 
-id="note"
+        id="note"
 
-placeholder="Запиши свои мысли..."
+        style="min-height:350px"
 
-oninput="saveNote()"
+        placeholder="Начни писать..."
 
-></textarea>
+        oninput="saveNote()"
 
-<p id="noteStatus">
+    ></textarea>
 
-Автосохранение включено
 
-</p>
+    <div class="row">
 
-<div class="row">
+        <small id="noteStatus">
 
-<button
-class="primary"
-onclick="saveNote()"
->
+            Автосохранение включено
 
-Сохранить
+        </small>
 
-</button>
 
-<button onclick="downloadNote()">
+        <button onclick="downloadNote()">
 
-Скачать TXT
+            Скачать TXT
 
-</button>
+        </button>
 
-<button onclick="clearNote()">
-
-Очистить
-
-</button>
-
-</div>
+    </div>
 
 `,
+
 
 image:`
 
-<input
+    <input
 
-type="file"
+        type="file"
 
-accept="image/png,image/jpeg,image/webp"
+        accept="image/png,image/jpeg,image/webp"
 
-onchange="loadImage(this.files[0])"
+        onchange="loadImage(this.files[0])"
 
->
+    >
 
-<div id="imagePreview"></div>
 
-<div class="row">
+    <div class="row">
 
-<input
+        <select id="imageFormat">
 
-type="number"
+            <option value="image/png">
 
-id="imageWidth"
+                PNG
 
-placeholder="Ширина"
+            </option>
 
-min="1"
+            <option value="image/jpeg">
 
->
+                JPG
 
-<input
+            </option>
 
-type="number"
+            <option value="image/webp">
 
-id="imageHeight"
+                WEBP
 
-placeholder="Высота"
+            </option>
 
-min="1"
+        </select>
 
->
 
-</div>
+        <input
 
-<label>
+            id="imageWidth"
 
-<input
+            type="number"
 
-type="checkbox"
+            placeholder="Ширина"
 
-id="keepRatio"
+        >
 
-checked
 
-style="width:auto"
+        <input
 
->
+            id="imageHeight"
 
-Сохранить пропорции
+            type="number"
 
-</label>
+            placeholder="Высота"
 
-<select id="imageFormat">
+        >
 
-<option value="image/png">
+    </div>
 
-PNG
 
-</option>
+    <label>
 
-<option value="image/jpeg">
+        Качество:
 
-JPG
+        <span id="qualityLabel">90%</span>
 
-</option>
 
-<option value="image/webp">
+        <input
 
-WEBP
+            id="quality"
 
-</option>
+            type="range"
 
-</select>
+            min="10"
 
-<button
+            max="100"
 
-class="primary"
+            value="90"
 
-onclick="convertImage()"
+            oninput="
 
->
+                $('qualityLabel').textContent=
 
-Конвертировать и скачать
+                this.value+'%'
 
-</button>
+            "
 
-<div
+        >
 
-class="output"
+    </label>
 
-id="imageResult"
 
->
+    <label>
 
-Выбери изображение.
+        <input
 
-</div>
+            id="keepRatio"
+
+            type="checkbox"
+
+            checked
+
+        >
+
+        Сохранять пропорции
+
+    </label>
+
+
+    <div id="imagePreview"></div>
+
+
+    <button
+
+        class="primary"
+
+        onclick="convertImage()"
+
+    >
+
+        Конвертировать и скачать
+
+    </button>
+
+
+    <div
+
+        id="imageResult"
+
+        class="output"
+
+    >
+
+        Выберите изображение.
+
+    </div>
 
 `,
 
+
 settings:`
 
-<label>
+    <label>
 
-Основной цвет
+        Основной цвет
 
-</label>
+        <input
 
-<input
+            id="accent"
 
-type="color"
+            type="color"
 
-id="accent"
+            oninput="applySettings(true)"
 
-value="#a855f7"
+        >
 
-oninput="updateSettings()"
+    </label>
 
->
 
-<label>
+    <label>
 
-Свечение интерфейса
+        Сила свечения
 
-</label>
+        <input
 
-<input
+            id="glow"
 
-type="range"
+            type="range"
 
-id="glow"
+            min="0"
 
-min="0"
+            max="60"
 
-max="60"
+            oninput="applySettings(true)"
 
-value="25"
+        >
 
-oninput="updateSettings()"
+    </label>
 
->
 
-<label>
+    <label>
 
-Скорость анимации
+        Скорость анимаций
 
-</label>
+        <input
 
-<input
+            id="speed"
 
-type="range"
+            type="range"
 
-id="speed"
+            min="10"
 
-min="0"
+            max="100"
 
-max="100"
+            oninput="applySettings(true)"
 
-value="30"
+        >
 
-oninput="updateSettings()"
+    </label>
 
->
 
-<label>
+    <label>
 
-<input
+        <input
 
-type="checkbox"
+            id="compact"
 
-id="compact"
+            type="checkbox"
 
-style="width:auto"
+            onchange="applySettings(true)"
 
-onchange="updateSettings()"
+        >
 
->
+        Компактные карточки
 
-Компактный режим
+    </label>
 
-</label>
 
-<button onclick="resetSettings()">
+    <button onclick="resetSettings()">
 
-Сбросить настройки
+        Сбросить настройки
 
-</button>
+    </button>
 
 `
 
 };
 
+
 /* =========================
-   ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ
+   ПРИМЕНЕНИЕ НАСТРОЕК
    ========================= */
 
-function clearHistory(){
+document.documentElement.style.setProperty(
 
-history=[];
+    "--accent",
 
-save("history",history);
+    settings.accent||"#a855f7"
 
-renderHistory();
+);
 
-notify("История очищена");
 
-}
+document.documentElement.style.setProperty(
 
-function clearNote(){
+    "--glow",
 
-$("note").value="";
+    (settings.glow??25)+"px"
 
-saveNote();
+);
 
-notify("Заметка очищена");
 
-}
+document.documentElement.style.setProperty(
 
-function initialize(){
+    "--speed",
 
-applySettings();
+    (settings.speed??30)/100+"s"
+
+);
+
+
+document.body.classList.toggle(
+
+    "compact",
+
+    settings.compact||false
+
+);
+
+
+/* =========================
+   ЗАПУСК NEXUS
+   ========================= */
 
 openPage("home");
 
+
+</script>
+
+<script data-goatcounter="https://nexus-pulse.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<!-- NEXUS CYBER LAB: изолированное дополнение -->
+<style>
+#nxLab{position:fixed;inset:0;z-index:9999;background:#080b13;color:#e8efff;overflow:auto;padding:24px;font:14px system-ui}
+#nxLab[hidden]{display:none}
+#nxLab *{box-sizing:border-box}
+#nxLab button,#nxLab input,#nxLab textarea,#nxLab select{font:inherit;color:inherit;background:#101827;border:1px solid #293a52;border-radius:9px;padding:10px}
+#nxLab button{cursor:pointer}
+#nxLab button:hover{border-color:#9c65ff;color:#c5a5ff}
+#nxLab input,#nxLab textarea{width:100%}
+#nxLab textarea{min-height:110px;resize:vertical}
+#nxLab .nx-head,#nxLab .nx-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#nxLab .nx-head h2{margin:0;font-size:26px}
+#nxLab .nx-muted{color:#93a4bd;font-size:12px}
+#nxLab .nx-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;margin-top:22px}
+#nxLab .nx-menu{display:grid;align-content:start;gap:8px}
+#nxLab .nx-menu button{text-align:left}
+#nxLab .nx-menu button.active{border-color:#a76cff;background:#251943}
+#nxLab .nx-content{min-width:0}
+#nxLab .nx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#nxLab .nx-panel{background:#101622;border:1px solid #263449;border-radius:14px;padding:16px;margin-bottom:14px;min-width:0}
+#nxLab .nx-stat{font-size:30px;font-weight:700;margin:10px 0}
+#nxLab .nx-split{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+#nxLab canvas{width:100%;height:auto;background:#0a101b;border-radius:10px;display:block}
+#nxLab label{display:block;margin:10px 0 5px}
+#nxLab pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d16;padding:12px;border-radius:8px;max-height:300px;overflow:auto}
+#nxLab .nx-good{color:#65dfb0}
+#nxLab .nx-warn{color:#ffc66d}
+#nxLab .nx-bad{color:#ff8497}
+#nxLab .nx-tag{font-size:11px;padding:4px 8px;border:1px solid #34445a;border-radius:20px}
+#nxLab .nx-log{display:grid;grid-template-columns:90px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #253044}
+#nxLab .nx-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#nxLab .nx-actions button{flex:1}
+#nxLab .nx-terminal{font-family:Consolas,monospace;background:#060a11;color:#a8f4c9}
+#nxLab .nx-terminal input{color:#a8f4c9}
+#nxLab .nx-close{background:#291b3b}
+@media(max-width:850px){#nxLab{padding:12px}#nxLab .nx-layout{grid-template-columns:1fr}#nxLab .nx-menu{grid-template-columns:repeat(2,1fr)}#nxLab .nx-grid{grid-template-columns:repeat(2,1fr)}#nxLab .nx-split{grid-template-columns:1fr}}
+</style>
+<section id="nxLab" hidden aria-label="NEXUS Cyber Lab">
+<div class="nx-head">
+ <div><div class="nx-muted">NEXUS / ISOLATED WORKSPACE</div><h2>◈ CYBER LAB</h2></div>
+ <div class="nx-row"><span class="nx-tag">Локальный режим</span><button class="nx-close" id="nxClose">Закрыть ×</button></div>
+</div>
+<div class="nx-layout">
+ <nav class="nx-menu" id="nxMenu">
+  <button data-tab="soc" class="active">01 · SOC CENTER</button>
+  <button data-tab="vault">02 · FILE VAULT</button>
+  <button data-tab="audit">03 · SITE SECURITY</button>
+  <button data-tab="phish">04 · PHISHING CHECK</button>
+  <button data-tab="terminal">05 · TERMINAL</button>
+ </nav>
+ <div class="nx-content">
+  <div id="nxPage"></div>
+ </div>
+</div>
+</section>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const lab=$('nxLab');
+let tab='soc';
+let tick=0;
+let socTimer=null;
+const log=[
+ ['12:04','Учебное событие: необычный вход','warn'],
+ ['12:05','Проверка политики доступа','good'],
+ ['12:07','Учебное событие: превышен порог запросов','bad']
+];
+const samples=[
+ ['Проверка учебной политики доступа','good'],
+ ['Тренировочное событие: необычный вход','warn'],
+ ['Учебное событие: превышен порог','bad'],
+ ['Проверка завершена','good'],
+ ['Учебная сессия обновлена','good']
+];
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openLab(){lab.hidden=false;document.body.style.overflow='hidden';render(tab);}
+function closeLab(){lab.hidden=true;document.body.style.overflow='';if(socTimer){clearInterval(socTimer);socTimer=null;}}
+$('nxClose').addEventListener('click',closeLab);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!lab.hidden)closeLab();
+});
+$('nxMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)render(b.dataset.tab);});
+function render(name){
+ if(socTimer){clearInterval(socTimer);socTimer=null;}
+ tab=name;
+ document.querySelectorAll('#nxMenu button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+ if(name==='soc')soc();
+ if(name==='vault')vault();
+ if(name==='audit')audit();
+ if(name==='phish')phish();
+ if(name==='terminal')terminal();
 }
+function soc(){
+ $('nxPage').innerHTML=`
+ <div class="nx-panel nx-row"><div><strong>Security Operations Center</strong><div class="nx-muted">Только симуляция — не подключена к реальным сетям</div></div><span class="nx-tag nx-good">● DEMO</span></div>
+ <div class="nx-grid">
+  <div class="nx-panel"><div class="nx-muted">События</div><div class="nx-stat" id="nxEvents">${log.length}</div><span class="nx-good">Учебные</span></div>
+  <div class="nx-panel"><div class="nx-muted">Предупреждения</div><div class="nx-stat nx-warn" id="nxWarnings">0</div><span class="nx-muted">Демо-данные</span></div>
+  <div class="nx-panel"><div class="nx-muted">Тревоги</div><div class="nx-stat nx-bad" id="nxAlerts">0</div><span class="nx-muted">Не реальные</span></div>
+  <div class="nx-panel"><div class="nx-muted">Мониторинг</div><div class="nx-stat nx-good">SIM</div><span class="nx-muted">Изолирован</span></div>
+ </div>
+ <div class="nx-split">
+  <div class="nx-panel"><div class="nx-row"><strong>Карта учебных событий</strong><span class="nx-tag">Вымышленные узлы</span></div><canvas id="nxMap" width="720" height="330"></canvas></div>
+  <div class="nx-panel"><strong>Распределение событий</strong><canvas id="nxDonut" width="360" height="270"></canvas><div class="nx-muted">Зелёный — обычные · Жёлтый — предупреждения · Красный — тревоги</div></div>
+ </div>
+ <div class="nx-panel"><div class="nx-row"><strong>Активность событий</strong><span class="nx-muted">Последние 12 условных интервалов</span></div><canvas id="nxChart" width="720" height="180"></canvas></div>
+ <div class="nx-panel"><div class="nx-row"><strong>Журнал</strong><button id="nxPause">Пауза</button></div><div id="nxLog"></div></div>`;
+ drawSoc();
+ socTimer=setInterval(()=>{tick++;if(tick%3===0){const s=samples[tick/3%samples.length|0];log.unshift([new Date().toLocaleTimeString().slice(0,8),s[0],s[1]]);if(log.length>40)log.pop();}drawSoc();},1200);
+ $('nxPause').onclick=()=>{if(socTimer){clearInterval(socTimer);socTimer=null;$('nxPause').textContent='Продолжить';}else{socTimer=setInterval(()=>{tick++;drawSoc();},1200);$('nxPause').textContent='Пауза';}};
+}
+function counts(){return ['good','warn','bad'].map(t=>log.filter(x=>x[2]===t).length);}
+function ctx(id){const c=$(id);return c&&c.getContext('2d');}
+function drawSoc(){
+ if(!$('nxMap'))return;
+ const [g,w,b]=counts();
+ $('nxEvents').textContent=log.length;$('nxWarnings').textContent=w;$('nxAlerts').textContent=b;
+ $('nxLog').innerHTML=log.map(x=>`<div class="nx-log"><span class="nx-muted">${esc(x[0])}</span><span class="nx-${x[2]}">${esc(x[1])}</span></div>`).join('');
+ let c=ctx('nxMap');c.clearRect(0,0,720,330);
+ c.strokeStyle='#24344c';c.lineWidth=1;
+ for(let x=0;x<720;x+=30){c.beginPath();c.moveTo(x,0);c.lineTo(x,330);c.stroke();}
+ for(let y=0;y<330;y+=30){c.beginPath();c.moveTo(0,y);c.lineTo(720,y);c.stroke();}
+ const nodes=[[100,100],[250,60],[420,100],[610,70],[160,250],[340,220],[550,250]];
+ c.strokeStyle='#51417c';c.lineWidth=1.5;
+ nodes.slice(1).forEach((n,i)=>{const a=nodes[i];c.beginPath();c.moveTo(...a);c.lineTo(...n);c.stroke();});
+ nodes.forEach((n,i)=>{c.fillStyle=i%3===0?'#a56bff':'#55d8bb';c.beginPath();c.arc(n[0],n[1],5+3*(1+Math.sin(tick/3+i)),0,Math.PI*2);c.fill();c.fillStyle='#a5b3cb';c.font='12px system-ui';c.fillText('LAB-'+(i+1),n[0]+10,n[1]-10);});
+ c=ctx('nxDonut');c.clearRect(0,0,360,270);const colors=['#55d8bb','#ffc66d','#ff8497'];let angle=-Math.PI/2,total=Math.max(1,g+w+b);[g,w,b].forEach((v,i)=>{c.beginPath();c.strokeStyle=colors[i];c.lineWidth=26;c.arc(180,125,75,angle,angle+Math.PI*2*v/total);c.stroke();angle+=Math.PI*2*v/total;});c.fillStyle='#e8efff';c.textAlign='center';c.font='bold 30px system-ui';c.fillText(String(log.length),180,135);c.font='12px system-ui';c.fillStyle='#93a4bd';c.fillText('учебных событий',180,157);
+ c=ctx('nxChart');c.clearRect(0,0,720,180);c.strokeStyle='#27364a';for(let y=30;y<180;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(720,y);c.stroke();}c.strokeStyle='#a56bff';c.lineWidth=3;c.beginPath();for(let i=0;i<12;i++){let x=i*65+10,y=145-(Math.sin(i*1.7+tick*.2)+1)*45;c.lineTo(x,y);}c.stroke();
+}
+function vault(){
+ $('nxPage').innerHTML=`
+ <div class="nx-panel"><strong>FILE VAULT · AES-GCM</strong><p class="nx-muted">Шифрует только выбранный тобой файл в браузере. Оригинал не удаляется. Сохрани пароль отдельно: без него восстановить файл нельзя.</p>
+ <label>Файл</label><input id="nxFile" type="file">
+ <label>Пароль</label><input id="nxPass" type="password" autocomplete="off" placeholder="Длинный уникальный пароль">
+ <div class="nx-actions"><button id="nxEncrypt">Зашифровать</button><button id="nxDecrypt">Расшифровать .nxf</button></div>
+ <pre id="nxVaultResult">Готов к работе.</pre></div>`;
+ const enc=new TextEncoder(),dec=new TextDecoder();
+ const b64=a=>btoa(Array.from(new Uint8Array(a),x=>String.fromCharCode(x)).join(''));
+ const un64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+ async function key(pass,salt){const material=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+ function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);}
+ async function run(decrypt){
+  const out=$('nxVaultResult'),file=$('nxFile').files[0],pass=$('nxPass').value;
+  if(!file||!pass){out.textContent='Выбери файл и введи пароль.';return;}
+  if(!window.isSecureContext||!crypto.subtle){out.textContent='Нужен безопасный контекст браузера (HTTPS или localhost).';return;}
+  try{
+   out.textContent='Обработка…';
+   if(!decrypt){
+    if(pass.length<12)throw Error('Используй пароль длиной не менее 12 символов.');
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    const data=await file.arrayBuffer(),k=await key(pass,salt);
+    const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,data);
+    const pkg={version:1,algorithm:'AES-GCM',name:file.name,salt:b64(salt),iv:b64(iv),data:b64(cipher)};
+    save(new Blob([JSON.stringify(pkg)],{type:'application/json'}),file.name+'.nxf');
+    out.textContent='Зашифрованная копия создана. Оригинал не изменён.';
+   }else{
+    const pkg=JSON.parse(await file.text());
+    if(pkg.version!==1||pkg.algorithm!=='AES-GCM')throw Error('Неподдерживаемый формат.');
+    const k=await key(pass,un64(pkg.salt));
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(pkg.iv)},k,un64(pkg.data));
+    const safeName=String(pkg.name).split(/[\\/]/).pop()||'restored-file';
+    save(new Blob([plain]),safeName);
+    out.textContent='Расшифрованная копия создана.';
+   }
+  }catch(e){out.textContent=decrypt?'Не удалось расшифровать: неверный пароль или повреждённый файл.':'Ошибка: '+e.message;}
+ }
+ $('nxEncrypt').onclick=()=>run(false);$('nxDecrypt').onclick=()=>run(true);
+}
+function audit(){
+ $('nxPage').innerHTML=`
+ <div class="nx-panel"><strong>SITE SECURITY · ручная проверка</strong><p class="nx-muted">Вставь заголовки ответа своего сайта, которые ты уже получил. Инструмент не подключается к чужим сайтам, не сканирует их и не доказывает отсутствие уязвимостей.</p>
+ <label>URL для проверки формата</label><input id="nxAuditUrl" placeholder="https://example.com">
+ <label>Заголовки HTTP (по одному на строку)</label><textarea id="nxHeaders" placeholder="Content-Security-Policy: ...&#10;X-Content-Type-Options: nosniff"></textarea>
+ <button id="nxAuditRun">Проверить настройки</button><pre id="nxAuditResult">Ожидание данных.</pre></div>`;
+ $('nxAuditRun').onclick=()=>{
+  const result=[];let u;
+  try{u=new URL($('nxAuditUrl').value);}catch{ $('nxAuditResult').textContent='Введи полный URL.';return;}
+  result.push(u.protocol==='https:'?'✓ В URL указан HTTPS. Это не подтверждает корректность сертификата.':'! URL не использует HTTPS.');
+  const headers={};$('nxHeaders').value.split(/\r?\n/).forEach(l=>{const i=l.indexOf(':');if(i>0)headers[l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim();});
+  const checks=[
+   ['content-security-policy','Политика источников контента (CSP)'],
+   ['x-content-type-options','Защита от MIME-sniffing'],
+   ['referrer-policy','Политика передачи Referer'],
+   ['permissions-policy','Политика разрешений браузера'],
+   ['strict-transport-security','HSTS']
+  ];
+  checks.forEach(([h,n])=>result.push(headers[h]?'✓ Заголовок присутствует: '+n+' (значение требует отдельной оценки).':'? Не найден в предоставленных данных: '+n));
+  if(headers['x-content-type-options']&&!/^nosniff$/i.test(headers['x-content-type-options']))result.push('! X-Content-Type-Options должен иметь значение nosniff.');
+  result.push('Итог: это ограниченная проверка настроек, не поиск уязвимостей и не гарантия безопасности.');
+  $('nxAuditResult').textContent=result.join('\n');
+ };
+}
+function phish(){
+ $('nxPage').innerHTML=`
+ <div class="nx-panel"><strong>PHISHING DETECTOR · локальный анализ</strong><p class="nx-muted">Вставь ссылку или текст сообщения. Данные не отправляются. Результат — подсказка, а не окончательный вердикт.</p>
+ <textarea id="nxPhishText" placeholder="Вставь подозрительное сообщение или URL"></textarea>
+ <label>Ожидаемый домен (необязательно)</label><input id="nxExpected" placeholder="example.com">
+ <button id="nxPhishRun">Проверить признаки</button><pre id="nxPhishResult">Ожидание текста.</pre></div>`;
+ $('nxPhishRun').onclick=()=>{
+  const text=$('nxPhishText').value.trim(),expected=$('nxExpected').value.trim().toLowerCase();
+  if(!text){$('nxPhishResult').textContent='Вставь текст или ссылку.';return;}
+  let score=0,notes=[];const add=(n,m)=>{score+=n;notes.push(m);};
+  if(/срочно|немедленно|заблокирован|urgent|act now|verify immediately/i.test(text))add(2,'Давление срочностью.');
+  if(/парол[ья]|код подтверждения|password|one.time code/i.test(text))add(2,'Запрос секретных данных.');
+  if(/выиграл|приз|подарок|free prize/i.test(text))add(1,'Обещание награды.');
+  const urls=text.match(/https?:\/\/[^\s<>"']+/gi)||[];
+  for(const raw of urls){try{const u=new URL(raw),h=u.hostname.toLowerCase();if(u.protocol!=='https:')add(1,'Ссылка без HTTPS.');if(u.username||u.password)add(2,'В ссылке присутствует пользовательская информация.');if(h.startsWith('xn--')||h.includes('.xn--'))add(1,'Домен использует Punycode — проверь написание.');if(expected&&h!==expected&&!h.endsWith('.'+expected))add(2,'Домен не совпадает с ожидаемым.');}catch{add(1,'Не удалось разобрать ссылку.');}}
+  $('nxPhishResult').textContent=(score>=3?'Повышенный риск':score?'Есть настораживающие признаки':'Явных признаков по этим правилам не найдено')+'\n\n'+(notes.length?notes.join('\n'):'Признаков по локальным правилам не найдено.')+'\n\nНе вводи пароль по ссылке из сообщения. Открывай официальный сайт вручную. Даже низкий риск не гарантирует безопасность.';
+ };
+}
+function terminal(){
+ $('nxPage').innerHTML=`
+ <div class="nx-panel nx-terminal"><strong>NEXUS LAB TERMINAL</strong><p>Учебная консоль. Введи help.</p><pre id="nxTermOut">NEXUS LAB 1.0\nЛокальная симуляция.</pre><div class="nx-row"><span>lab@nx:~$</span><input id="nxTermInput" autocomplete="off" placeholder="help"></div></div>`;
+ const input=$('nxTermInput'),out=$('nxTermOut');
+ input.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const cmd=input.value.trim().toLowerCase();input.value='';if(cmd==='clear'){out.textContent='';return;}const commands={help:'help · status · modules · events · about · clear',status:'LAB: ONLINE (simulation)\nNETWORK: DISCONNECTED\nMODE: LOCAL',modules:'SOC CENTER\nFILE VAULT\nSITE SECURITY\nPHISHING CHECK',events:log.slice(0,5).map(x=>x.join(' | ')).join('\n'),about:'NEXUS CYBER LAB — учебная локальная панель.'};out.textContent+='\n> '+cmd+'\n'+(commands[cmd]||'Неизвестная команда. Введи help.');out.scrollTop=out.scrollHeight;});
+}
+})();
+</script>
 
-initialize();
 
+<style>
+#nxConsole{max-width:900px;margin:18px auto;padding:24px;border:1px solid #7953c966;border-radius:20px;background:#100b20;color:#d9c8ff;font-family:Consolas,monospace;box-shadow:0 12px 45px #09031788;animation:nxIn .4s ease both}
+#nxConsole button,#nxConsole input{font:inherit;color:inherit;background:#160e29;border:1px solid #7854be66;border-radius:8px;padding:12px}
+#nxConsole input{flex:1;min-width:100px;outline:none}
+#nxConsole form{display:flex;gap:8px}
+#nxConsole pre{white-space:pre-wrap;overflow:auto;max-height:300px;min-height:120px;color:#b5eddb;line-height:1.6}
+#nxConsole button:hover{background:#6137a0;transform:translateY(-2px)}
+#nxConsole button{cursor:pointer;transition:transform .2s,background .2s}
+#nxLab:not([hidden]){animation:nxIn .4s ease both}
+#nxLab .nx-panel{transition:transform .25s,border-color .25s;animation:nxIn .45s ease both}
+#nxLab .nx-panel:hover{border-color:#9c65ff;transform:translateY(-2px)}
+#nxLab button{transition:transform .2s,background .2s,border-color .2s}
+#nxLab button:hover{transform:translateY(-2px)}
+@keyframes nxIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#nxLab *,#nxConsole *{animation:none!important;transition:none!important}}
+</style>
+<script>
+(()=>{
+const host=document.querySelector('main')||document.body;
+const panel=document.createElement('section');
+panel.id='nxConsole';
+panel.setAttribute('aria-label','NEXUS Terminal');
+panel.innerHTML=`<h2>NEXUS TERMINAL</h2>
+<p>Локальная консоль · введи help</p>
+<pre id="nxPublicOutput" aria-live="polite">NEXUS OS 2.0
+Готов к работе.</pre>
+<form id="nxPublicForm">
+<input id="nxPublicInput" autocomplete="off" aria-label="Команда" placeholder="help">
+<button type="submit">Выполнить</button>
+</form>`;
+host.append(panel);
+const form=panel.querySelector('form');
+const input=panel.querySelector('input');
+const out=panel.querySelector('pre');
+const history=[];
+let cursor=0;
+function print(value){out.textContent+='\n'+value;out.scrollTop=out.scrollHeight;}
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const raw=input.value.trim();
+const cmd=raw.toLowerCase();
+if(!cmd)return;
+history.push(raw);cursor=history.length;input.value='';
+print('nexus@system:~$ '+raw);
+if(cmd==='nexus --cyber'){
+ const lab=document.getElementById('nxLab');
+ const soc=document.querySelector('#nxMenu button[data-tab="soc"]');
+ if(lab&&soc){lab.hidden=false;document.body.style.overflow='hidden';soc.click();print('ACCESS GRANTED');}
+ else print('CYBER LAB недоступен.');
+ return;
+}
+if(cmd==='nexus --lock'){
+ document.getElementById('nxClose')?.click();print('LAB CLOSED');return;
+}
+if(cmd==='clear'){out.textContent='';return;}
+const commands={
+help:'help · clear · status · version · time · date · echo [текст]',
+status:'NEXUS: ONLINE',
+version:'NEXUS TERMINAL 2.0',
+time:new Date().toLocaleTimeString(),
+date:new Date().toLocaleDateString()
+};
+if(cmd.startsWith('echo ')){print(raw.slice(5));return;}
+print(commands[cmd]||'Неизвестная команда.');
+});
+input.addEventListener('keydown',e=>{
+if(e.key==='ArrowUp'){e.preventDefault();cursor=Math.max(0,cursor-1);input.value=history[cursor]||'';}
+if(e.key==='ArrowDown'){e.preventDefault();cursor=Math.min(history.length,cursor+1);input.value=history[cursor]||'';}
+});
+})();
 </script>
 
 </body>
