@@ -1162,122 +1162,171 @@ function openCounterSetup(){
 /* =========================
    01. QR GENERATOR
    ========================= */
+async function generateQR() {
 
-async function generateQR(){
+    const input = document.getElementById("qrText");
 
-    let value=$("qrText").value.trim();
+    const result = document.getElementById("qrResult");
 
-    if(!value){
-
-        notify("Введите текст");
-
+    if (!input || !result) {
+        console.error("QR elements not found");
         return;
-
     }
 
+    const value = input.value.trim();
 
-    $("qrResult").textContent="Загрузка...";
+    if (!value) {
+        result.innerHTML =
+            "<p style='color:#ff7777'>Введите текст или ссылку</p>";
 
+        input.focus();
 
-    try{
+        return;
+    }
 
-        if(!window.QRCode){
+    result.innerHTML = `
+        <div style="
+            text-align:center;
+            padding:20px;
+        ">
+            <p>Создание QR-кода...</p>
+        </div>
+    `;
 
-            await new Promise(
+    try {
 
-                (resolve,reject)=>{
+        const api =
+            "https://api.qrserver.com/v1/create-qr-code/" +
+            "?size=500x500" +
+            "&margin=20" +
+            "&format=png" +
+            "&data=" +
+            encodeURIComponent(value);
 
-                    let script=
+        const image = new Image();
 
-                        document.createElement(
+        image.crossOrigin = "anonymous";
 
-                            "script"
+        image.alt = "NEXUS QR CODE";
 
-                        );
+        image.style.cssText = `
+            display:block;
+            width:240px;
+            max-width:100%;
+            height:auto;
+            margin:20px auto;
+            padding:10px;
+            background:white;
+            border-radius:14px;
+            box-shadow:
+                0 0 25px rgba(168,85,247,.35);
+        `;
 
+        image.onload = function () {
 
-                    script.src=
+            result.innerHTML = "";
 
-                        "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";
+            const wrapper =
+                document.createElement("div");
 
+            wrapper.style.cssText = `
+                text-align:center;
+                animation:fadeIn .4s ease;
+            `;
 
-                    script.onload=resolve;
+            const title =
+                document.createElement("h3");
 
-                    script.onerror=reject;
+            title.textContent =
+                "QR-код успешно создан";
 
+            title.style.color = "#c084fc";
 
-                    document.head.append(script);
+            const download =
+                document.createElement("button");
+
+            download.textContent =
+                "Скачать PNG";
+
+            download.className = "primary";
+
+            download.onclick = async function () {
+
+                try {
+
+                    const canvas =
+                        document.createElement("canvas");
+
+                    canvas.width =
+                        image.naturalWidth;
+
+                    canvas.height =
+                        image.naturalHeight;
+
+                    const ctx =
+                        canvas.getContext("2d");
+
+                    ctx.drawImage(image, 0, 0);
+
+                    const link =
+                        document.createElement("a");
+
+                    link.download =
+                        "NEXUS_QR.png";
+
+                    link.href =
+                        canvas.toDataURL("image/png");
+
+                    link.click();
+
+                } catch (error) {
+
+                    window.open(
+                        api,
+                        "_blank",
+                        "noopener,noreferrer"
+                    );
 
                 }
 
-            );
+            };
 
-        }
+            wrapper.appendChild(title);
 
+            wrapper.appendChild(image);
 
-        if(!QRCode.toDataURL){
+            wrapper.appendChild(download);
 
-            throw Error();
+            result.appendChild(wrapper);
 
-        }
+        };
 
+        image.onerror = function () {
 
-        let image=await QRCode.toDataURL(
+            result.innerHTML = `
+                <div style="
+                    color:#ff7777;
+                    padding:20px;
+                    text-align:center;
+                ">
+                    Не удалось создать QR-код.
+                    Проверь подключение к интернету.
+                </div>
+            `;
 
-            value,
+        };
 
-            {
+        image.src = api;
 
-                width:320,
+    } catch (error) {
 
-                margin:2
-
-            }
-
-        );
-
-
-        $("qrResult").innerHTML=`
-
-            <img
-
-                src="${image}"
-
-                width="220"
-
-                style="max-width:100%"
-
-            >
-
-
-            <p>
-
-                <button
-
-                    onclick="downloadURL(
-
-                        '${image}',
-
-                        'nexus-qr.png'
-
-                    )"
-
-                >
-
-                    Скачать PNG
-
-                </button>
-
+        result.innerHTML = `
+            <p style="color:#ff7777">
+                Ошибка генерации QR-кода
             </p>
-
         `;
 
-
-    }catch{
-
-        $("qrResult").textContent=
-
-            "Не удалось загрузить QR-библиотеку.";
+        console.error(error);
 
     }
 
