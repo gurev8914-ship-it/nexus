@@ -3560,227 +3560,6 @@ openPage("home");
 
 <script data-goatcounter="https://nexus-pulse.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-<!-- NEXUS CYBER LAB: изолированное дополнение -->
-<style>
-#nxLab{position:fixed;inset:0;z-index:9999;background:#080b13;color:#e8efff;overflow:auto;padding:24px;font:14px system-ui}
-#nxLab[hidden]{display:none}
-#nxLab *{box-sizing:border-box}
-#nxLab button,#nxLab input,#nxLab textarea,#nxLab select{font:inherit;color:inherit;background:#101827;border:1px solid #293a52;border-radius:9px;padding:10px}
-#nxLab button{cursor:pointer}
-#nxLab button:hover{border-color:#9c65ff;color:#c5a5ff}
-#nxLab input,#nxLab textarea{width:100%}
-#nxLab textarea{min-height:110px;resize:vertical}
-#nxLab .nx-head,#nxLab .nx-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#nxLab .nx-head h2{margin:0;font-size:26px}
-#nxLab .nx-muted{color:#93a4bd;font-size:12px}
-#nxLab .nx-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;margin-top:22px}
-#nxLab .nx-menu{display:grid;align-content:start;gap:8px}
-#nxLab .nx-menu button{text-align:left}
-#nxLab .nx-menu button.active{border-color:#a76cff;background:#251943}
-#nxLab .nx-content{min-width:0}
-#nxLab .nx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#nxLab .nx-panel{background:#101622;border:1px solid #263449;border-radius:14px;padding:16px;margin-bottom:14px;min-width:0}
-#nxLab .nx-stat{font-size:30px;font-weight:700;margin:10px 0}
-#nxLab .nx-split{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
-#nxLab canvas{width:100%;height:auto;background:#0a101b;border-radius:10px;display:block}
-#nxLab label{display:block;margin:10px 0 5px}
-#nxLab pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d16;padding:12px;border-radius:8px;max-height:300px;overflow:auto}
-#nxLab .nx-good{color:#65dfb0}
-#nxLab .nx-warn{color:#ffc66d}
-#nxLab .nx-bad{color:#ff8497}
-#nxLab .nx-tag{font-size:11px;padding:4px 8px;border:1px solid #34445a;border-radius:20px}
-#nxLab .nx-log{display:grid;grid-template-columns:90px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #253044}
-#nxLab .nx-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-#nxLab .nx-actions button{flex:1}
-#nxLab .nx-terminal{font-family:Consolas,monospace;background:#060a11;color:#a8f4c9}
-#nxLab .nx-terminal input{color:#a8f4c9}
-#nxLab .nx-close{background:#291b3b}
-@media(max-width:850px){#nxLab{padding:12px}#nxLab .nx-layout{grid-template-columns:1fr}#nxLab .nx-menu{grid-template-columns:repeat(2,1fr)}#nxLab .nx-grid{grid-template-columns:repeat(2,1fr)}#nxLab .nx-split{grid-template-columns:1fr}}
-</style>
-<section id="nxLab" hidden aria-label="NEXUS Cyber Lab">
-<div class="nx-head">
- <div><div class="nx-muted">NEXUS / ISOLATED WORKSPACE</div><h2>◈ CYBER LAB</h2></div>
- <div class="nx-row"><span class="nx-tag">Локальный режим</span><button class="nx-close" id="nxClose">Закрыть ×</button></div>
-</div>
-<div class="nx-layout">
- <nav class="nx-menu" id="nxMenu">
-  <button data-tab="soc" class="active">01 · SOC CENTER</button>
-  <button data-tab="vault">02 · FILE VAULT</button>
-  <button data-tab="audit">03 · SITE SECURITY</button>
-  <button data-tab="phish">04 · PHISHING CHECK</button>
-  <button data-tab="terminal">05 · TERMINAL</button>
- </nav>
- <div class="nx-content">
-  <div id="nxPage"></div>
- </div>
-</div>
-</section>
-<script>
-(()=>{
-'use strict';
-const $=id=>document.getElementById(id);
-const lab=$('nxLab');
-let tab='soc';
-let tick=0;
-let socTimer=null;
-const log=[
- ['12:04','Учебное событие: необычный вход','warn'],
- ['12:05','Проверка политики доступа','good'],
- ['12:07','Учебное событие: превышен порог запросов','bad']
-];
-const samples=[
- ['Проверка учебной политики доступа','good'],
- ['Тренировочное событие: необычный вход','warn'],
- ['Учебное событие: превышен порог','bad'],
- ['Проверка завершена','good'],
- ['Учебная сессия обновлена','good']
-];
-function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function openLab(){lab.hidden=false;document.body.style.overflow='hidden';render(tab);}
-function closeLab(){lab.hidden=true;document.body.style.overflow='';if(socTimer){clearInterval(socTimer);socTimer=null;}}
-$('nxClose').addEventListener('click',closeLab);
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!lab.hidden)closeLab();
-});
-$('nxMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)render(b.dataset.tab);});
-function render(name){
- if(socTimer){clearInterval(socTimer);socTimer=null;}
- tab=name;
- document.querySelectorAll('#nxMenu button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
- if(name==='soc')soc();
- if(name==='vault')vault();
- if(name==='audit')audit();
- if(name==='phish')phish();
- if(name==='terminal')terminal();
-}
-function soc(){
- $('nxPage').innerHTML=`
- <div class="nx-panel nx-row"><div><strong>Security Operations Center</strong><div class="nx-muted">Только симуляция — не подключена к реальным сетям</div></div><span class="nx-tag nx-good">● DEMO</span></div>
- <div class="nx-grid">
-  <div class="nx-panel"><div class="nx-muted">События</div><div class="nx-stat" id="nxEvents">${log.length}</div><span class="nx-good">Учебные</span></div>
-  <div class="nx-panel"><div class="nx-muted">Предупреждения</div><div class="nx-stat nx-warn" id="nxWarnings">0</div><span class="nx-muted">Демо-данные</span></div>
-  <div class="nx-panel"><div class="nx-muted">Тревоги</div><div class="nx-stat nx-bad" id="nxAlerts">0</div><span class="nx-muted">Не реальные</span></div>
-  <div class="nx-panel"><div class="nx-muted">Мониторинг</div><div class="nx-stat nx-good">SIM</div><span class="nx-muted">Изолирован</span></div>
- </div>
- <div class="nx-split">
-  <div class="nx-panel"><div class="nx-row"><strong>Карта учебных событий</strong><span class="nx-tag">Вымышленные узлы</span></div><canvas id="nxMap" width="720" height="330"></canvas></div>
-  <div class="nx-panel"><strong>Распределение событий</strong><canvas id="nxDonut" width="360" height="270"></canvas><div class="nx-muted">Зелёный — обычные · Жёлтый — предупреждения · Красный — тревоги</div></div>
- </div>
- <div class="nx-panel"><div class="nx-row"><strong>Активность событий</strong><span class="nx-muted">Последние 12 условных интервалов</span></div><canvas id="nxChart" width="720" height="180"></canvas></div>
- <div class="nx-panel"><div class="nx-row"><strong>Журнал</strong><button id="nxPause">Пауза</button></div><div id="nxLog"></div></div>`;
- drawSoc();
- socTimer=setInterval(()=>{tick++;if(tick%3===0){const s=samples[tick/3%samples.length|0];log.unshift([new Date().toLocaleTimeString().slice(0,8),s[0],s[1]]);if(log.length>40)log.pop();}drawSoc();},1200);
- $('nxPause').onclick=()=>{if(socTimer){clearInterval(socTimer);socTimer=null;$('nxPause').textContent='Продолжить';}else{socTimer=setInterval(()=>{tick++;drawSoc();},1200);$('nxPause').textContent='Пауза';}};
-}
-function counts(){return ['good','warn','bad'].map(t=>log.filter(x=>x[2]===t).length);}
-function ctx(id){const c=$(id);return c&&c.getContext('2d');}
-function drawSoc(){
- if(!$('nxMap'))return;
- const [g,w,b]=counts();
- $('nxEvents').textContent=log.length;$('nxWarnings').textContent=w;$('nxAlerts').textContent=b;
- $('nxLog').innerHTML=log.map(x=>`<div class="nx-log"><span class="nx-muted">${esc(x[0])}</span><span class="nx-${x[2]}">${esc(x[1])}</span></div>`).join('');
- let c=ctx('nxMap');c.clearRect(0,0,720,330);
- c.strokeStyle='#24344c';c.lineWidth=1;
- for(let x=0;x<720;x+=30){c.beginPath();c.moveTo(x,0);c.lineTo(x,330);c.stroke();}
- for(let y=0;y<330;y+=30){c.beginPath();c.moveTo(0,y);c.lineTo(720,y);c.stroke();}
- const nodes=[[100,100],[250,60],[420,100],[610,70],[160,250],[340,220],[550,250]];
- c.strokeStyle='#51417c';c.lineWidth=1.5;
- nodes.slice(1).forEach((n,i)=>{const a=nodes[i];c.beginPath();c.moveTo(...a);c.lineTo(...n);c.stroke();});
- nodes.forEach((n,i)=>{c.fillStyle=i%3===0?'#a56bff':'#55d8bb';c.beginPath();c.arc(n[0],n[1],5+3*(1+Math.sin(tick/3+i)),0,Math.PI*2);c.fill();c.fillStyle='#a5b3cb';c.font='12px system-ui';c.fillText('LAB-'+(i+1),n[0]+10,n[1]-10);});
- c=ctx('nxDonut');c.clearRect(0,0,360,270);const colors=['#55d8bb','#ffc66d','#ff8497'];let angle=-Math.PI/2,total=Math.max(1,g+w+b);[g,w,b].forEach((v,i)=>{c.beginPath();c.strokeStyle=colors[i];c.lineWidth=26;c.arc(180,125,75,angle,angle+Math.PI*2*v/total);c.stroke();angle+=Math.PI*2*v/total;});c.fillStyle='#e8efff';c.textAlign='center';c.font='bold 30px system-ui';c.fillText(String(log.length),180,135);c.font='12px system-ui';c.fillStyle='#93a4bd';c.fillText('учебных событий',180,157);
- c=ctx('nxChart');c.clearRect(0,0,720,180);c.strokeStyle='#27364a';for(let y=30;y<180;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(720,y);c.stroke();}c.strokeStyle='#a56bff';c.lineWidth=3;c.beginPath();for(let i=0;i<12;i++){let x=i*65+10,y=145-(Math.sin(i*1.7+tick*.2)+1)*45;c.lineTo(x,y);}c.stroke();
-}
-function vault(){
- $('nxPage').innerHTML=`
- <div class="nx-panel"><strong>FILE VAULT · AES-GCM</strong><p class="nx-muted">Шифрует только выбранный тобой файл в браузере. Оригинал не удаляется. Сохрани пароль отдельно: без него восстановить файл нельзя.</p>
- <label>Файл</label><input id="nxFile" type="file">
- <label>Пароль</label><input id="nxPass" type="password" autocomplete="off" placeholder="Длинный уникальный пароль">
- <div class="nx-actions"><button id="nxEncrypt">Зашифровать</button><button id="nxDecrypt">Расшифровать .nxf</button></div>
- <pre id="nxVaultResult">Готов к работе.</pre></div>`;
- const enc=new TextEncoder(),dec=new TextDecoder();
- const b64=a=>btoa(Array.from(new Uint8Array(a),x=>String.fromCharCode(x)).join(''));
- const un64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
- async function key(pass,salt){const material=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
- function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);}
- async function run(decrypt){
-  const out=$('nxVaultResult'),file=$('nxFile').files[0],pass=$('nxPass').value;
-  if(!file||!pass){out.textContent='Выбери файл и введи пароль.';return;}
-  if(!window.isSecureContext||!crypto.subtle){out.textContent='Нужен безопасный контекст браузера (HTTPS или localhost).';return;}
-  try{
-   out.textContent='Обработка…';
-   if(!decrypt){
-    if(pass.length<12)throw Error('Используй пароль длиной не менее 12 символов.');
-    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-    const data=await file.arrayBuffer(),k=await key(pass,salt);
-    const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,data);
-    const pkg={version:1,algorithm:'AES-GCM',name:file.name,salt:b64(salt),iv:b64(iv),data:b64(cipher)};
-    save(new Blob([JSON.stringify(pkg)],{type:'application/json'}),file.name+'.nxf');
-    out.textContent='Зашифрованная копия создана. Оригинал не изменён.';
-   }else{
-    const pkg=JSON.parse(await file.text());
-    if(pkg.version!==1||pkg.algorithm!=='AES-GCM')throw Error('Неподдерживаемый формат.');
-    const k=await key(pass,un64(pkg.salt));
-    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(pkg.iv)},k,un64(pkg.data));
-    const safeName=String(pkg.name).split(/[\\/]/).pop()||'restored-file';
-    save(new Blob([plain]),safeName);
-    out.textContent='Расшифрованная копия создана.';
-   }
-  }catch(e){out.textContent=decrypt?'Не удалось расшифровать: неверный пароль или повреждённый файл.':'Ошибка: '+e.message;}
- }
- $('nxEncrypt').onclick=()=>run(false);$('nxDecrypt').onclick=()=>run(true);
-}
-function audit(){
- $('nxPage').innerHTML=`
- <div class="nx-panel"><strong>SITE SECURITY · ручная проверка</strong><p class="nx-muted">Вставь заголовки ответа своего сайта, которые ты уже получил. Инструмент не подключается к чужим сайтам, не сканирует их и не доказывает отсутствие уязвимостей.</p>
- <label>URL для проверки формата</label><input id="nxAuditUrl" placeholder="https://example.com">
- <label>Заголовки HTTP (по одному на строку)</label><textarea id="nxHeaders" placeholder="Content-Security-Policy: ...&#10;X-Content-Type-Options: nosniff"></textarea>
- <button id="nxAuditRun">Проверить настройки</button><pre id="nxAuditResult">Ожидание данных.</pre></div>`;
- $('nxAuditRun').onclick=()=>{
-  const result=[];let u;
-  try{u=new URL($('nxAuditUrl').value);}catch{ $('nxAuditResult').textContent='Введи полный URL.';return;}
-  result.push(u.protocol==='https:'?'✓ В URL указан HTTPS. Это не подтверждает корректность сертификата.':'! URL не использует HTTPS.');
-  const headers={};$('nxHeaders').value.split(/\r?\n/).forEach(l=>{const i=l.indexOf(':');if(i>0)headers[l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim();});
-  const checks=[
-   ['content-security-policy','Политика источников контента (CSP)'],
-   ['x-content-type-options','Защита от MIME-sniffing'],
-   ['referrer-policy','Политика передачи Referer'],
-   ['permissions-policy','Политика разрешений браузера'],
-   ['strict-transport-security','HSTS']
-  ];
-  checks.forEach(([h,n])=>result.push(headers[h]?'✓ Заголовок присутствует: '+n+' (значение требует отдельной оценки).':'? Не найден в предоставленных данных: '+n));
-  if(headers['x-content-type-options']&&!/^nosniff$/i.test(headers['x-content-type-options']))result.push('! X-Content-Type-Options должен иметь значение nosniff.');
-  result.push('Итог: это ограниченная проверка настроек, не поиск уязвимостей и не гарантия безопасности.');
-  $('nxAuditResult').textContent=result.join('\n');
- };
-}
-function phish(){
- $('nxPage').innerHTML=`
- <div class="nx-panel"><strong>PHISHING DETECTOR · локальный анализ</strong><p class="nx-muted">Вставь ссылку или текст сообщения. Данные не отправляются. Результат — подсказка, а не окончательный вердикт.</p>
- <textarea id="nxPhishText" placeholder="Вставь подозрительное сообщение или URL"></textarea>
- <label>Ожидаемый домен (необязательно)</label><input id="nxExpected" placeholder="example.com">
- <button id="nxPhishRun">Проверить признаки</button><pre id="nxPhishResult">Ожидание текста.</pre></div>`;
- $('nxPhishRun').onclick=()=>{
-  const text=$('nxPhishText').value.trim(),expected=$('nxExpected').value.trim().toLowerCase();
-  if(!text){$('nxPhishResult').textContent='Вставь текст или ссылку.';return;}
-  let score=0,notes=[];const add=(n,m)=>{score+=n;notes.push(m);};
-  if(/срочно|немедленно|заблокирован|urgent|act now|verify immediately/i.test(text))add(2,'Давление срочностью.');
-  if(/парол[ья]|код подтверждения|password|one.time code/i.test(text))add(2,'Запрос секретных данных.');
-  if(/выиграл|приз|подарок|free prize/i.test(text))add(1,'Обещание награды.');
-  const urls=text.match(/https?:\/\/[^\s<>"']+/gi)||[];
-  for(const raw of urls){try{const u=new URL(raw),h=u.hostname.toLowerCase();if(u.protocol!=='https:')add(1,'Ссылка без HTTPS.');if(u.username||u.password)add(2,'В ссылке присутствует пользовательская информация.');if(h.startsWith('xn--')||h.includes('.xn--'))add(1,'Домен использует Punycode — проверь написание.');if(expected&&h!==expected&&!h.endsWith('.'+expected))add(2,'Домен не совпадает с ожидаемым.');}catch{add(1,'Не удалось разобрать ссылку.');}}
-  $('nxPhishResult').textContent=(score>=3?'Повышенный риск':score?'Есть настораживающие признаки':'Явных признаков по этим правилам не найдено')+'\n\n'+(notes.length?notes.join('\n'):'Признаков по локальным правилам не найдено.')+'\n\nНе вводи пароль по ссылке из сообщения. Открывай официальный сайт вручную. Даже низкий риск не гарантирует безопасность.';
- };
-}
-function terminal(){
- $('nxPage').innerHTML=`
- <div class="nx-panel nx-terminal"><strong>NEXUS LAB TERMINAL</strong><p>Учебная консоль. Введи help.</p><pre id="nxTermOut">NEXUS LAB 1.0\nЛокальная симуляция.</pre><div class="nx-row"><span>lab@nx:~$</span><input id="nxTermInput" autocomplete="off" placeholder="help"></div></div>`;
- const input=$('nxTermInput'),out=$('nxTermOut');
- input.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const cmd=input.value.trim().toLowerCase();input.value='';if(cmd==='clear'){out.textContent='';return;}const commands={help:'help · status · modules · events · about · clear',status:'LAB: ONLINE (simulation)\nNETWORK: DISCONNECTED\nMODE: LOCAL',modules:'SOC CENTER\nFILE VAULT\nSITE SECURITY\nPHISHING CHECK',events:log.slice(0,5).map(x=>x.join(' | ')).join('\n'),about:'NEXUS CYBER LAB — учебная локальная панель.'};out.textContent+='\n> '+cmd+'\n'+(commands[cmd]||'Неизвестная команда. Введи help.');out.scrollTop=out.scrollHeight;});
-}
-})();
-</script>
-
-
 <style>
 #nxConsole{max-width:900px;margin:18px auto;padding:24px;border:1px solid #7953c966;border-radius:20px;background:#100b20;color:#d9c8ff;font-family:Consolas,monospace;box-shadow:0 12px 45px #09031788;animation:nxIn .4s ease both}
 #nxConsole button,#nxConsole input{font:inherit;color:inherit;background:#160e29;border:1px solid #7854be66;border-radius:8px;padding:12px}
@@ -3826,14 +3605,12 @@ if(!cmd)return;
 history.push(raw);cursor=history.length;input.value='';
 print('nexus@system:~$ '+raw);
 if(cmd==='nexus --cyber'){
- const lab=document.getElementById('nxLab');
- const soc=document.querySelector('#nxMenu button[data-tab="soc"]');
- if(lab&&soc){lab.hidden=false;document.body.style.overflow='hidden';soc.click();print('ACCESS GRANTED');}
- else print('CYBER LAB недоступен.');
+ if(window.nexusCommandCenter){window.nexusCommandCenter.open();print('COMMAND CENTER OPEN');}
+ else print('COMMAND CENTER недоступен.');
  return;
 }
 if(cmd==='nexus --lock'){
- document.getElementById('nxClose')?.click();print('LAB CLOSED');return;
+ window.nexusCommandCenter?.close();print('COMMAND CENTER CLOSED');return;
 }
 if(cmd==='clear'){out.textContent='';return;}
 const commands={
@@ -3852,6 +3629,2457 @@ if(e.key==='ArrowDown'){e.preventDefault();cursor=Math.min(history.length,cursor
 });
 })();
 </script>
+<!-- ================================= -->
+<!--         NEXUS SOUND ENGINE        -->
+<!-- ================================= -->
 
+<style>
+
+#nexusSoundPanel{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:9999;
+
+    width:290px;
+    padding:18px;
+
+    color:#eee;
+    background:rgba(18,13,30,.95);
+
+    border:1px solid #a855f750;
+    border-radius:20px;
+
+    box-shadow:
+        0 15px 50px #0008,
+        0 0 25px #a855f720;
+
+    backdrop-filter:blur(20px);
+
+    font-family:Arial,sans-serif;
+
+    transition:
+        transform .3s,
+        box-shadow .3s;
+}
+
+#nexusSoundPanel:hover{
+    box-shadow:
+        0 20px 60px #0009,
+        0 0 35px #a855f740;
+}
+
+#nexusSoundPanel h3{
+    margin:0 0 5px;
+    font-size:17px;
+}
+
+#nexusSoundPanel p{
+    margin:0 0 18px;
+    color:#a59bb5;
+    font-size:12px;
+}
+
+#nexusSoundPanel label{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin:12px 0;
+    font-size:13px;
+}
+
+#nexusSoundPanel input[type=range]{
+    width:100%;
+    accent-color:#a855f7;
+}
+
+#nexusSoundPanel input[type=checkbox]{
+    accent-color:#a855f7;
+}
+
+#nexusSoundPanel select{
+    width:100%;
+    padding:10px;
+
+    color:white;
+    background:#211630;
+
+    border:1px solid #a855f740;
+    border-radius:10px;
+
+    outline:none;
+}
+
+#nexusSoundPanel button{
+    width:100%;
+    margin-top:12px;
+    padding:11px;
+
+    color:white;
+
+    background:linear-gradient(
+        120deg,
+        #a855f7,
+        #7c3aed
+    );
+
+    border:0;
+    border-radius:11px;
+
+    cursor:pointer;
+
+    transition:
+        transform .2s,
+        filter .2s;
+}
+
+#nexusSoundPanel button:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.15);
+}
+
+#nexusSoundPanel button:active{
+    transform:scale(.97);
+}
+
+#nexusSoundPanel .nx-sound-line{
+    height:1px;
+    margin:15px 0;
+    background:#ffffff12;
+}
+
+@media(max-width:600px){
+    #nexusSoundPanel{
+        right:10px;
+        bottom:10px;
+        width:240px;
+    }
+}
+
+</style>
+<script>
+
+(() => {
+
+    "use strict";
+
+    // =================================
+    //       НАСТРОЙКИ ПО УМОЛЧАНИЮ
+    // =================================
+
+    const defaults = {
+        enabled: true,
+        hover: false,
+        volume: 22,
+        theme: "soft"
+    };
+
+    let settings = {...defaults};
+
+    try{
+
+        const saved = JSON.parse(
+            localStorage.getItem("nexus_sound_v1")
+        );
+
+        if(saved){
+            settings = {...defaults, ...saved};
+        }
+
+    }catch(error){}
+
+    function saveSettings(){
+
+        try{
+
+            localStorage.setItem(
+                "nexus_sound_v1",
+                JSON.stringify(settings)
+            );
+
+        }catch(error){}
+
+    }
+
+    // =================================
+    //          АУДИОДВИЖОК
+    // =================================
+
+    const AudioEngine =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+    if(!AudioEngine){
+        console.warn("Web Audio не поддерживается");
+        return;
+    }
+
+    let context = null;
+
+    let lastHover = 0;
+
+    function unlockAudio(){
+
+        try{
+
+            if(!context){
+
+                context = new AudioEngine();
+
+            }
+
+            if(context.state === "suspended"){
+
+                context.resume().catch(()=>{});
+
+            }
+
+        }catch(error){
+
+            console.warn("Ошибка аудио:", error);
+
+        }
+
+    }
+
+    // =================================
+    //        ЗВУКОВЫЕ ТЕМЫ
+    // =================================
+
+    const themes = {
+
+        soft:{
+
+            name:"Soft",
+            wave:"sine",
+
+            click:440,
+            hover:620,
+            open:350,
+            success:520,
+            error:220,
+
+            duration:.075,
+            strength:.42
+        },
+
+        glass:{
+
+            name:"Glass",
+            wave:"sine",
+
+            click:850,
+            hover:1050,
+            open:680,
+            success:780,
+            error:320,
+
+            duration:.12,
+            strength:.24
+        },
+
+        digital:{
+
+            name:"Digital",
+            wave:"triangle",
+
+            click:520,
+            hover:720,
+            open:420,
+            success:650,
+            error:180,
+
+            duration:.08,
+            strength:.25
+        }
+
+    };
+
+    // =================================
+    //         ПЛАВНЫЙ ТОН
+    // =================================
+
+    function tone(
+        frequency,
+        duration,
+        wave,
+        delay=0,
+        strength=.3,
+        ending=null
+    ){
+
+        if(!context)return;
+
+        const now = context.currentTime + delay;
+
+        const oscillator = context.createOscillator();
+
+        const gain = context.createGain();
+
+        const volume =
+            settings.volume / 100;
+
+        const peak = Math.max(
+            .0001,
+            volume * strength
+        );
+
+        oscillator.type = wave;
+
+        oscillator.frequency.setValueAtTime(
+            frequency,
+            now
+        );
+
+        if(ending){
+
+            oscillator.frequency.exponentialRampToValueAtTime(
+                ending,
+                now + duration
+            );
+
+        }
+
+        // Плавное появление звука
+        gain.gain.setValueAtTime(
+            .0001,
+            now
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            peak,
+            now + .012
+        );
+
+        // Плавное затухание
+        gain.gain.exponentialRampToValueAtTime(
+            .0001,
+            now + duration
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(context.destination);
+
+        oscillator.start(now);
+
+        oscillator.stop(
+            now + duration + .025
+        );
+
+        oscillator.onended = () => {
+
+            oscillator.disconnect();
+            gain.disconnect();
+
+        };
+
+    }
+
+    // =================================
+    //        ВОСПРОИЗВЕДЕНИЕ
+    // =================================
+
+    function playSound(type){
+
+        if(!settings.enabled)return;
+
+        if(!context){
+
+            unlockAudio();
+
+        }
+
+        if(!context)return;
+
+        if(context.state !== "running"){
+            if(context.state === "suspended") context.resume().then(()=>playSound(type)).catch(()=>{});
+            return;
+        }
+
+        const theme =
+            themes[settings.theme] ||
+            themes.soft;
+
+        switch(type){
+
+            // Мягкое нажатие
+            case "click":
+
+                tone(
+                    theme.click,
+                    theme.duration,
+                    theme.wave,
+                    0,
+                    theme.strength,
+                    theme.click * .72
+                );
+
+                break;
+
+            // Воздушное наведение
+            case "hover":
+
+                if(!settings.hover)return;
+
+                tone(
+                    theme.hover,
+                    .065,
+                    theme.wave,
+                    0,
+                    .10,
+                    theme.hover * .95
+                );
+
+                break;
+
+            // Открытие окна
+            case "open":
+
+                tone(
+                    theme.open,
+                    .13,
+                    theme.wave,
+                    0,
+                    .25,
+                    theme.open * 1.3
+                );
+
+                tone(
+                    theme.open * 1.5,
+                    .18,
+                    theme.wave,
+                    .055,
+                    .14
+                );
+
+                break;
+
+            // Успешное действие
+            case "success":
+
+                tone(
+                    theme.success,
+                    .12,
+                    theme.wave,
+                    0,
+                    .28
+                );
+
+                tone(
+                    theme.success * 1.25,
+                    .17,
+                    theme.wave,
+                    .09,
+                    .23
+                );
+
+                break;
+
+            // Мягкая ошибка
+            case "error":
+
+                tone(
+                    theme.error,
+                    .15,
+                    theme.wave,
+                    0,
+                    .30,
+                    theme.error * .8
+                );
+
+                tone(
+                    theme.error * .75,
+                    .18,
+                    theme.wave,
+                    .10,
+                    .22
+                );
+
+                break;
+
+            // Закрытие окна
+            case "close":
+
+                tone(
+                    theme.open * 1.3,
+                    .13,
+                    theme.wave,
+                    0,
+                    .22,
+                    theme.open * .65
+                );
+
+                break;
+
+        }
+
+    }
+
+    // =================================
+    //      ГЛОБАЛЬНЫЕ ФУНКЦИИ
+    // =================================
+
+    window.nexusSound = playSound;
+
+    window.nexusSoundSuccess = () => {
+
+        playSound("success");
+
+    };
+
+    window.nexusSoundError = () => {
+
+        playSound("error");
+
+    };
+
+    window.nexusSoundOpen = () => {
+
+        playSound("open");
+
+    };
+
+    // =================================
+    //      АКТИВАЦИЯ БРАУЗЕРОМ
+    // =================================
+
+    document.addEventListener(
+        "pointerdown",
+        unlockAudio,
+        {once:true}
+    );
+
+    document.addEventListener(
+        "keydown",
+        unlockAudio,
+        {once:true}
+    );
+
+    // =================================
+    //       ЗВУКИ ВСЕХ КНОПОК
+    // =================================
+
+    document.addEventListener(
+        "click",
+        event => {
+
+            if(!(event.target instanceof Element))return;
+
+            const button = event.target.closest(
+                "button, .card, .nav, a, [role='button']"
+            );
+
+            if(!button)return;
+
+            if(button.disabled)return;
+
+            if(button.dataset.sound){
+
+                playSound(button.dataset.sound);
+
+            }else if(
+                button.classList.contains("card") ||
+                button.classList.contains("nav")
+            ){
+
+                playSound("open");
+
+            }else{
+
+                playSound("click");
+
+            }
+
+        }
+    );
+
+    // =================================
+    //          ЗВУК НАВЕДЕНИЯ
+    // =================================
+
+    document.addEventListener(
+        "pointerover",
+        event => {
+
+            if(!(event.target instanceof Element))return;
+
+            const button = event.target.closest(
+                "button, .card, .nav, a, [role='button']"
+            );
+
+            if(!button)return;
+
+            if(
+                event.relatedTarget instanceof Node &&
+                button.contains(event.relatedTarget)
+            )return;
+
+            const now = performance.now();
+
+            if(now - lastHover < 100)return;
+
+            lastHover = now;
+
+            playSound("hover");
+
+        }
+    );
+
+    // =================================
+    //          МЕНЮ НАСТРОЕК
+    // =================================
+
+    const panel = document.createElement("details");
+
+    panel.id = "nexusSoundPanel";
+
+    panel.innerHTML = `
+
+        <summary style="
+            cursor:pointer;
+            font-weight:bold;
+            color:#d8b4fe;
+        ">
+            ◉ NEXUS SOUND
+        </summary>
+
+        <h3 style="margin-top:16px">
+            Звуки интерфейса
+        </h3>
+
+        <p>Плавные системные эффекты</p>
+
+        <label>
+            Звуки включены
+            <input id="nxSoundEnabled"
+                   type="checkbox">
+        </label>
+
+        <label>
+            Звук наведения
+            <input id="nxSoundHover"
+                   type="checkbox">
+        </label>
+
+        <div class="nx-sound-line"></div>
+
+        <label>
+            Громкость
+            <span id="nxSoundVolumeText"></span>
+        </label>
+
+        <input id="nxSoundVolume"
+               type="range"
+               min="0"
+               max="100">
+
+        <div class="nx-sound-line"></div>
+
+        <label>Звуковая тема</label>
+
+        <select id="nxSoundTheme">
+
+            <option value="soft">
+                Soft — мягкая
+            </option>
+
+            <option value="glass">
+                Glass — стеклянная
+            </option>
+
+            <option value="digital">
+                Digital — цифровая
+            </option>
+
+        </select>
+
+        <button id="nxSoundTest">
+            ▶ Проверить звук
+        </button>
+
+    `;
+
+    document.body.appendChild(panel);
+
+    // =================================
+    //       ПРИВЯЗКА НАСТРОЕК
+    // =================================
+
+    const enabled = panel.querySelector(
+        "#nxSoundEnabled"
+    );
+
+    const hover = panel.querySelector(
+        "#nxSoundHover"
+    );
+
+    const volume = panel.querySelector(
+        "#nxSoundVolume"
+    );
+
+    const volumeText = panel.querySelector(
+        "#nxSoundVolumeText"
+    );
+
+    const theme = panel.querySelector(
+        "#nxSoundTheme"
+    );
+
+    const test = panel.querySelector(
+        "#nxSoundTest"
+    );
+
+    enabled.checked = settings.enabled;
+
+    hover.checked = settings.hover;
+
+    volume.value = settings.volume;
+
+    theme.value = settings.theme;
+
+    volumeText.textContent =
+        settings.volume + "%";
+
+    enabled.addEventListener("change",()=>{
+
+        settings.enabled = enabled.checked;
+
+        saveSettings();
+
+    });
+
+    hover.addEventListener("change",()=>{
+
+        settings.hover = hover.checked;
+
+        saveSettings();
+
+    });
+
+    volume.addEventListener("input",()=>{
+
+        settings.volume = Number(volume.value);
+
+        volumeText.textContent =
+            settings.volume + "%";
+
+        saveSettings();
+
+    });
+
+    theme.addEventListener("change",()=>{
+
+        settings.theme = theme.value;
+
+        saveSettings();
+
+    });
+
+    test.addEventListener("click",event=>{
+
+        event.stopPropagation();
+
+        unlockAudio();
+
+        if(settings.enabled){
+
+            playSound("success");
+
+        }
+
+    });
+
+    console.log(
+        "%c NEXUS SOUND ENGINE ACTIVE ",
+        "color:#d8b4fe;background:#24143b;padding:8px"
+    );
+
+})();
+</script>
+<!-- ======================================= -->
+<!--         NEXUS BOOT SCREEN 1.0           -->
+<!-- ======================================= -->
+
+<style>
+
+#nexusBoot {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #1a092e 0%,
+            #0a0613 40%,
+            #050408 75%
+        );
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    transition:
+        opacity .65s ease,
+        visibility .65s ease,
+        filter .65s ease;
+}
+
+#nexusBoot.boot-finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    filter: blur(12px);
+}
+
+#nexusBoot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            rgba(177,95,255,.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(177,95,255,.025) 1px,
+            transparent 1px
+        );
+    background-size: 45px 45px;
+    mask-image: radial-gradient(
+        ellipse at center,
+        black,
+        transparent 75%
+    );
+}
+
+.nx-boot-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(
+        circle,
+        rgba(155,65,255,.18),
+        transparent 65%
+    );
+    filter: blur(25px);
+    animation: nxGlow 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes nxGlow {
+    0%,100% {
+        transform: scale(.85);
+        opacity: .5;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+.nx-boot-content {
+    position: relative;
+    z-index: 2;
+    width: min(320px, 80vw);
+    text-align: center;
+}
+
+.nx-boot-logo {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 27px;
+    background: linear-gradient(
+        145deg,
+        rgba(187,103,255,.18),
+        rgba(92,30,160,.06)
+    );
+    border: 1px solid rgba(201,135,255,.55);
+    box-shadow:
+        0 0 30px rgba(161,70,255,.25),
+        inset 0 0 20px rgba(176,85,255,.08);
+    animation: nxLogoIn .85s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.nx-boot-logo::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 33px;
+    border: 1px solid rgba(194,112,255,.18);
+    animation: nxRing 2s ease-in-out infinite;
+}
+
+.nx-boot-logo span {
+    font-size: 70px;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #d9a3ff 45%,
+        #8c38ff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(
+        0 0 12px rgba(193,111,255,.65)
+    );
+}
+
+@keyframes nxLogoIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.8);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes nxRing {
+    0%,100% {
+        opacity: .25;
+        transform: scale(1);
+    }
+    50% {
+        opacity: .8;
+        transform: scale(1.08);
+    }
+}
+
+.nx-boot-title {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 10px;
+    padding-left: 10px;
+    animation: nxTextIn .8s .25s both;
+}
+
+.nx-boot-subtitle {
+    margin-top: 9px;
+    color: #a77ac9;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    animation: nxTextIn .8s .4s both;
+}
+
+@keyframes nxTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nx-boot-loading {
+    margin-top: 42px;
+    animation: nxTextIn .7s .55s both;
+}
+
+.nx-boot-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #c4a4e0;
+    font-family: Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+#nxBootPercent {
+    color: #e4b7ff;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.nx-boot-track {
+    position: relative;
+    height: 4px;
+    border-radius: 10px;
+    background: rgba(192,119,255,.12);
+    overflow: hidden;
+}
+
+#nxBootProgress {
+    position: relative;
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        #7431dc,
+        #b96aff,
+        #e7a9ff
+    );
+    box-shadow: 0 0 14px #b65cff;
+    transition: width .12s linear;
+}
+
+#nxBootProgress::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 35px;
+    height: 100%;
+    background: white;
+    filter: blur(5px);
+    opacity: .7;
+}
+
+.nx-boot-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    color: #72598b;
+    font-family: Consolas, monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.nx-boot-footer::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b96aff;
+    box-shadow: 0 0 8px #b96aff;
+    animation: nxDot 1s infinite;
+}
+
+@keyframes nxDot {
+    50% {
+        opacity: .3;
+    }
+}
+
+.nx-boot-scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .1;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(255,255,255,.08) 4px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #nexusBoot,
+    #nexusBoot * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+
+<div id="nexusBoot" aria-hidden="true">
+
+    <div class="nx-boot-glow"></div>
+
+    <div class="nx-boot-scan"></div>
+
+    <div class="nx-boot-content">
+
+        <div class="nx-boot-logo">
+            <span>N</span>
+        </div>
+
+        <h1 class="nx-boot-title">
+            NEXUS
+        </h1>
+
+        <div class="nx-boot-subtitle">
+            DIGITAL EXPERIENCE
+        </div>
+
+        <div class="nx-boot-loading">
+
+            <div class="nx-boot-info">
+
+                <span id="nxBootStatus">
+                    INITIALIZING
+                </span>
+
+                <span id="nxBootPercent">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="nx-boot-track">
+                <div id="nxBootProgress"></div>
+            </div>
+
+        </div>
+
+        <div class="nx-boot-footer">
+            SYSTEM INITIALIZATION
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+(() => {
+
+    "use strict";
+
+    const boot = document.getElementById("nexusBoot");
+    const progressBar =
+        document.getElementById("nxBootProgress");
+
+    const percentText =
+        document.getElementById("nxBootPercent");
+
+    const statusText =
+        document.getElementById("nxBootStatus");
+
+    if (!boot || !progressBar || !percentText || !statusText) {
+        return;
+    }
+
+    // Длительность загрузки в миллисекундах
+    const duration = 2800;
+
+    const startTime = performance.now();
+
+    let completed = false;
+
+    const statuses = [
+        [0, "INITIALIZING"],
+        [18, "LOADING INTERFACE"],
+        [38, "PREPARING TOOLS"],
+        [58, "SYNCHRONIZING"],
+        [78, "OPTIMIZING"],
+        [94, "READY"],
+        [100, "WELCOME TO NEXUS"]
+    ];
+
+    function finishBoot() {
+
+        if (completed) return;
+
+        completed = true;
+
+        progressBar.style.width = "100%";
+        percentText.textContent = "100%";
+        statusText.textContent = "WELCOME TO NEXUS";
+
+        setTimeout(() => {
+
+            boot.classList.add("boot-finished");
+
+            setTimeout(() => {
+                boot.remove();
+            }, 750);
+
+        }, 220);
+
+    }
+
+    function updateBoot(now) {
+
+        if (completed) return;
+
+        const elapsed = now - startTime;
+
+        const progress = Math.min(
+            100,
+            Math.floor((elapsed / duration) * 100)
+        );
+
+        progressBar.style.width = progress + "%";
+
+        percentText.textContent = progress + "%";
+
+        let currentStatus = statuses[0][1];
+
+        for (const [threshold, text] of statuses) {
+
+            if (progress >= threshold) {
+                currentStatus = text;
+            }
+
+        }
+
+        statusText.textContent = currentStatus;
+
+        if (progress >= 100) {
+            finishBoot();
+            return;
+        }
+
+        requestAnimationFrame(updateBoot);
+
+    }
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) {
+        finishBoot();
+    } else {
+        requestAnimationFrame(updateBoot);
+    }
+
+    // Резервное закрытие заставки
+    setTimeout(finishBoot, duration + 1000);
+
+})();
+
+</script>
+
+<!-- КОНЕЦ NEXUS BOOT SCREEN -->
+
+<!-- КОНЕЦ NEXUS SOUND ENGINE -->
+<!-- NEXUS COMMAND CENTER 4.0 -->
+<style>
+#nxCommand[hidden] {
+    display: none !important;
+}
+
+#nxCommand {
+    --green: #40ff92;
+    --line: #174c35;
+    --dim: #75a889;
+
+    position: fixed;
+    inset: 0;
+    z-index: 999998;
+    overflow: auto;
+    background: #020906;
+    color: var(--green);
+    font: 13px Consolas, monospace;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+#nxCommand * {
+    box-sizing: border-box;
+}
+
+#nxCommand header,
+#nxCommand nav,
+#nxCommand footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#nxCommand header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+}
+
+#nxCommand h1 {
+    font-size: clamp(20px, 3vw, 34px);
+    margin: 0;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #25ff7755;
+}
+
+#nxCommand h1 small {
+    font-size: 13px;
+    opacity: .6;
+}
+
+#nxCommand button {
+    font: inherit;
+    color: var(--green);
+    background: #07180f;
+    border: 1px solid var(--line);
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#nxCommand button:hover,
+#nxCommand button.active {
+    background: #164a31;
+    box-shadow: 0 0 12px #35ff7355;
+    border-color: var(--green);
+}
+
+#nxCommand nav {
+    justify-content: flex-start;
+    margin: 12px 0;
+}
+
+#nxCommand .nx-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 12px;
+}
+
+#nxCommand .nx-panel {
+    border: 1px solid var(--line);
+    background: linear-gradient(145deg, #07150e, #020906);
+    padding: 14px;
+    min-width: 0;
+    position: relative;
+}
+
+#nxCommand .nx-panel::before,
+#nxCommand .nx-panel::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+}
+
+#nxCommand .nx-panel::before {
+    left: -1px;
+    top: -1px;
+    border-left: 2px solid var(--green);
+    border-top: 2px solid var(--green);
+}
+
+#nxCommand .nx-panel::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 2px solid var(--green);
+    border-bottom: 2px solid var(--green);
+}
+
+#nxCommand h3 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 9px;
+}
+
+#nxCommand canvas {
+    width: 100%;
+    display: block;
+}
+
+#nxCommand .nx-map {
+    height: 350px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 29px,
+            #163624 30px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 29px,
+            #163624 30px
+        );
+}
+
+#nxCommand .nx-radar {
+    aspect-ratio: 1;
+    max-height: 230px;
+}
+
+#nxCommand .nx-chart {
+    height: 130px;
+}
+
+#nxCommand .nx-stat {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #163624;
+    padding: 10px 0;
+    gap: 8px;
+}
+
+#nxCommand .nx-stat b {
+    color: #d1ffe1;
+}
+
+#nxCommand .nx-log {
+    height: 150px;
+    overflow: auto;
+    line-height: 1.8;
+    color: #80dba4;
+    margin-bottom: 10px;
+}
+
+#nxCommand .nx-small {
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 1px;
+}
+
+#nxCommand .nx-alert {
+    color: #ffd05c;
+}
+
+#nxCommand footer {
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+}
+
+#nxCommand[data-mode="RADAR"] .nx-map {
+    filter: brightness(.65);
+}
+
+#nxCommand[data-mode="SYSTEM"] .nx-map {
+    filter: saturate(.4);
+}
+
+#nxCommand[data-mode="MAP"] .nx-map {
+    box-shadow: inset 0 0 45px #22ff7740;
+}
+
+#nxCommand[data-mode="EVENTS"] .nx-log {
+    box-shadow: 0 0 20px #20ff7333;
+}
+
+#nxCommand::-webkit-scrollbar,
+#nxCommand *::-webkit-scrollbar {
+    width: 6px;
+}
+
+#nxCommand *::-webkit-scrollbar-thumb {
+    background: #286343;
+}
+
+@media (max-width: 850px) {
+    #nxCommand .nx-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #nxCommand .nx-map {
+        height: 250px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #nxCommand * {
+        transition: none !important;
+    }
+}
+    </style>
+<section
+    id="nxCommand"
+    data-mode="MAP"
+    hidden
+    aria-label="NEXUS Command Center"
+>
+
+    <header>
+        <div>
+            <div class="nx-small">
+                NEXUS SYSTEMS // VISUAL SIMULATION
+            </div>
+
+            <h1>COMMAND CENTER <small>4.0</small></h1>
+        </div>
+
+        <div>
+            <strong id="nxClock">00:00:00</strong>
+            <div id="nxDate" class="nx-small"></div>
+        </div>
+
+        <button id="nxExit">✕ EXIT</button>
+    </header>
+
+    <nav>
+        <button data-mode="MAP" class="active">
+            01 MAP
+        </button>
+
+        <button data-mode="RADAR">
+            02 RADAR
+        </button>
+
+        <button data-mode="SYSTEM">
+            03 SYSTEM
+        </button>
+
+        <button data-mode="EVENTS">
+            04 EVENTS
+        </button>
+
+        <button id="nxFull">
+            FULLSCREEN
+        </button>
+    </nav>
+
+    <div class="nx-grid">
+
+        <!-- ЛЕВАЯ ПАНЕЛЬ -->
+
+        <div class="nx-panel">
+
+            <h3>RADAR // DEMO</h3>
+
+            <canvas
+                id="nxRadar"
+                class="nx-radar"
+            ></canvas>
+
+            <div class="nx-small">
+                SIMULATED SIGNALS
+            </div>
+
+            <h3 style="margin-top:20px">
+                BROWSER TELEMETRY
+            </h3>
+
+            <div id="nxStats"></div>
+
+        </div>
+
+
+        <!-- ЦЕНТРАЛЬНАЯ ПАНЕЛЬ -->
+
+        <div class="nx-panel">
+
+            <h3>GLOBAL DISPLAY // ILLUSTRATION</h3>
+
+            <canvas
+                id="nxMap"
+                class="nx-map"
+            ></canvas>
+
+            <div class="nx-small">
+                DECORATIVE MAP · NO LIVE TRACKING
+            </div>
+
+            <h3 style="margin-top:18px">
+                LOCAL ACTIVITY
+            </h3>
+
+            <canvas
+                id="nxChart"
+                class="nx-chart"
+            ></canvas>
+
+            <div class="nx-small">
+                INTERACTION HISTORY
+            </div>
+
+        </div>
+
+
+        <!-- ПРАВАЯ ПАНЕЛЬ -->
+
+        <div class="nx-panel">
+
+            <h3>STATUS MONITOR</h3>
+
+            <div id="nxStatus"></div>
+
+            <h3 style="margin-top:20px">
+                EVENT STREAM
+            </h3>
+
+            <div
+                id="nxLog"
+                class="nx-log"
+                aria-live="polite"
+            ></div>
+
+            <button id="nxClear">
+                CLEAR LOG
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <span>◉ LOCAL SESSION</span>
+
+        <span id="nxFps">FPS --</span>
+
+        <span class="nx-alert">
+            ESC — CLOSE
+        </span>
+
+    </footer>
+
+</section>
+    <script>
+(() => {
+
+    const root = document.getElementById("nxCommand");
+    if(!root) return;
+
+    const $ = selector => root.querySelector(selector);
+
+    const getOldLab = () =>
+        document.getElementById("nxLab");
+
+    let active = false;
+    let oldOverflow = "";
+    let animationId = 0;
+
+    let frames = 0;
+    let lastFrameTime = 0;
+    let fps = 0;
+
+    let clicks = 0;
+
+    const history = Array(40).fill(0);
+
+    const started = Date.now();
+
+
+    // ==============================
+    // ЖУРНАЛ СОБЫТИЙ
+    // ==============================
+
+    function log(message) {
+
+        const row = document.createElement("div");
+
+        row.textContent =
+            new Date().toLocaleTimeString() +
+            " > " +
+            message;
+
+        $("#nxLog").prepend(row);
+
+        while ($("#nxLog").children.length > 60) {
+            $("#nxLog").lastChild.remove();
+        }
+
+    }
+
+
+    // ==============================
+    // ЗВУКИ
+    // ==============================
+
+    function sound(type) {
+
+        if (typeof window.nexusSound === "function") {
+            window.nexusSound(type);
+        }
+
+    }
+
+
+    // ==============================
+    // ОТКРЫТИЕ ИНТЕРФЕЙСА
+    // ==============================
+
+    function openCommandCenter() {
+
+        if (active) return;
+
+        active = true;
+
+        oldOverflow = document.body.style.overflow;
+
+        const oldLab = getOldLab();
+
+        if (oldLab) {
+            oldLab.hidden = true;
+        }
+
+        root.hidden = false;
+
+        document.body.style.overflow = "hidden";
+
+        lastFrameTime = performance.now();
+
+        frames = 0;
+
+        log("COMMAND CENTER OPEN");
+
+        log("LOCAL TELEMETRY INITIALIZED");
+
+        sound("open");
+
+        animationId = requestAnimationFrame(draw);
+
+    }
+
+
+    // ==============================
+    // ЗАКРЫТИЕ
+    // ==============================
+
+    function closeCommandCenter() {
+
+        if (!active) return;
+
+        active = false;
+
+        cancelAnimationFrame(animationId);
+
+        if(document.fullscreenElement === root) document.exitFullscreen().catch(()=>{});
+
+        root.hidden = true;
+
+        const oldLab = getOldLab();
+
+        if (oldLab) {
+            oldLab.hidden = true;
+        }
+
+        document.body.style.overflow = oldOverflow;
+
+        log("SESSION CLOSED");
+
+        document
+            .getElementById("nxPublicInput")
+            ?.focus();
+
+    }
+
+
+    // Доступ из другого JavaScript-кода
+
+    window.nexusCommandCenter = {
+
+        open: openCommandCenter,
+
+        close: closeCommandCenter
+
+    };
+
+
+    // ==============================
+    // ПЕРЕХВАТ КОМАНД ТЕРМИНАЛА
+    // ==============================
+
+// ESC — ВЫХОД
+    // ==============================
+
+    document.addEventListener(
+
+        "keydown",
+
+        event => {
+
+            if (
+                event.key === "Escape" &&
+                active
+            ) {
+
+                event.preventDefault();
+
+                closeCommandCenter();
+
+            }
+
+        },
+
+        true
+
+    );
+
+
+    $("#nxExit").onclick =
+        closeCommandCenter;
+
+
+    // ==============================
+    // ОЧИСТКА ЖУРНАЛА
+    // ==============================
+
+    $("#nxClear").onclick = () => {
+
+        $("#nxLog").textContent = "";
+
+        log("LOG CLEARED");
+
+    };
+
+
+    // ==============================
+    // ПОЛНЫЙ ЭКРАН
+    // ==============================
+
+    $("#nxFull").onclick = async () => {
+
+        try {
+
+            if (document.fullscreenElement) {
+
+                await document.exitFullscreen();
+
+            } else {
+
+                await root.requestFullscreen();
+
+            }
+
+        } catch {
+
+            log("FULLSCREEN UNAVAILABLE");
+
+        }
+
+    };
+
+
+    // ==============================
+    // ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ
+    // ==============================
+
+    root
+        .querySelectorAll("[data-mode]")
+        .forEach(button => {
+
+            button.onclick = () => {
+
+                root
+                    .querySelectorAll("[data-mode]")
+                    .forEach(item => {
+
+                        item.classList.toggle(
+                            "active",
+                            item === button
+                        );
+
+                    });
+
+                root.dataset.mode =
+                    button.dataset.mode;
+
+                clicks++;
+
+                log(
+                    "VIEW " +
+                    button.dataset.mode
+                );
+
+                sound("click");
+
+            };
+
+        });
+
+
+    // ==============================
+    // СИСТЕМНЫЕ ПОКАЗАТЕЛИ
+    // ==============================
+
+    function stat(name, value) {
+
+        return `
+            <div class="nx-stat">
+                <span>${name}</span>
+                <b>${value}</b>
+            </div>
+        `;
+
+    }
+
+
+    function updateSystem() {
+
+        const date = new Date();
+
+        $("#nxClock").textContent =
+            date.toLocaleTimeString();
+
+        $("#nxDate").textContent =
+            date.toLocaleDateString();
+
+
+        $("#nxStats").innerHTML =
+
+            stat(
+                "NETWORK",
+                navigator.onLine
+                ? "ONLINE"
+                : "OFFLINE"
+            ) +
+
+            stat(
+                "MEMORY",
+                navigator.deviceMemory
+                ? navigator.deviceMemory + " GB"
+                : "N/A"
+            ) +
+
+            stat(
+                "CPU THREADS",
+                navigator.hardwareConcurrency ||
+                "N/A"
+            ) +
+
+            stat(
+                "SCREEN",
+                screen.width +
+                " × " +
+                screen.height
+            );
+
+
+        $("#nxStatus").innerHTML =
+
+            stat(
+                "CONNECTION",
+                location.protocol
+            ) +
+
+            stat(
+                "SESSION",
+                Math.floor(
+                    (Date.now() - started) / 1000
+                ) + " s"
+            ) +
+
+            stat(
+                "INTERACTIONS",
+                clicks
+            ) +
+
+            stat(
+                "VISIBILITY",
+                document.visibilityState
+            );
+
+
+        history.push(clicks);
+
+        history.shift();
+
+    }
+
+
+    root.addEventListener(
+        "pointerdown",
+
+        () => {
+            clicks++;
+        }
+    );
+
+
+    window.addEventListener(
+
+        "online",
+
+        () => log("NETWORK ONLINE")
+
+    );
+
+
+    window.addEventListener(
+
+        "offline",
+
+        () => log("NETWORK OFFLINE")
+
+    );
+
+
+    setInterval(updateSystem, 1000);
+
+    updateSystem();
+        // ==============================
+    // НАСТРОЙКА CANVAS
+    // ==============================
+
+    function getCanvas(selector) {
+
+        const canvas = $(selector);
+
+        const rect =
+            canvas.getBoundingClientRect();
+
+        const dpr = Math.min(
+            devicePixelRatio || 1,
+            2
+        );
+
+        const width = Math.max(1, rect.width);
+        const height = Math.max(1, rect.height);
+
+        if (
+            canvas.width !== Math.round(width * dpr) ||
+            canvas.height !== Math.round(height * dpr)
+        ) {
+
+            canvas.width =
+                Math.round(width * dpr);
+
+            canvas.height =
+                Math.round(height * dpr);
+
+        }
+
+        const context =
+            canvas.getContext("2d");
+
+        context.setTransform(
+            dpr, 0,
+            0, dpr,
+            0, 0
+        );
+
+        return [
+            context,
+            width,
+            height
+        ];
+
+    }
+
+
+    // ==============================
+    // ДЕКОРАТИВНАЯ КАРТА МИРА
+    // ==============================
+
+    const land = [
+
+        // Северная Америка
+
+        [
+            [.04,.23],
+            [.10,.12],
+            [.22,.13],
+            [.28,.25],
+            [.23,.35],
+            [.17,.40],
+            [.13,.53],
+            [.08,.40]
+        ],
+
+        // Южная Америка
+
+        [
+            [.24,.47],
+            [.34,.53],
+            [.37,.64],
+            [.31,.91],
+            [.27,.72]
+        ],
+
+        // Европа и Азия
+
+        [
+            [.43,.22],
+            [.52,.12],
+            [.61,.20],
+            [.72,.10],
+            [.91,.20],
+            [.95,.36],
+            [.81,.42],
+            [.70,.35],
+            [.59,.48],
+            [.52,.35]
+        ],
+
+        // Африка
+
+        [
+            [.47,.40],
+            [.58,.43],
+            [.62,.60],
+            [.53,.81],
+            [.45,.62]
+        ],
+
+        // Австралия
+
+        [
+            [.77,.68],
+            [.91,.65],
+            [.96,.79],
+            [.84,.87]
+        ]
+
+    ];
+
+
+    // ==============================
+    // ОСНОВНАЯ АНИМАЦИЯ
+    // ==============================
+
+    function draw(time) {
+
+        if (!active) return;
+
+        frames++;
+
+        if (time - lastFrameTime >= 1000) {
+
+            fps = Math.round(
+
+                frames * 1000 /
+
+                (time - lastFrameTime)
+
+            );
+
+            frames = 0;
+
+            lastFrameTime = time;
+
+            $("#nxFps").textContent =
+                "FPS " + fps;
+
+        }
+
+
+        // ==========================
+        // РАДАР
+        // ==========================
+
+        let [ctx, w, h] =
+            getCanvas("#nxRadar");
+
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+
+        const cy = h / 2;
+
+        const radius =
+            Math.min(w, h) * .43;
+
+        const angle =
+            time * .0015;
+
+
+        // Круги радара
+
+        ctx.strokeStyle = "#236344";
+
+        ctx.lineWidth = 1;
+
+        for (let i = 1; i <= 4; i++) {
+
+            ctx.beginPath();
+
+            ctx.arc(
+                cx,
+                cy,
+                radius * i / 4,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.stroke();
+
+        }
+
+
+        // Перекрестие
+
+        ctx.beginPath();
+
+        ctx.moveTo(cx - radius, cy);
+
+        ctx.lineTo(cx + radius, cy);
+
+        ctx.moveTo(cx, cy - radius);
+
+        ctx.lineTo(cx, cy + radius);
+
+        ctx.stroke();
+
+
+        // Вращающийся сектор
+
+        ctx.fillStyle = "#41ff9233";
+
+        ctx.beginPath();
+
+        ctx.moveTo(cx, cy);
+
+        ctx.arc(
+            cx,
+            cy,
+            radius,
+            angle - .65,
+            angle
+        );
+
+        ctx.closePath();
+
+        ctx.fill();
+
+
+        // Яркая линия сканирования
+
+        ctx.strokeStyle = "#54ff9e";
+
+        ctx.lineWidth = 2;
+
+        ctx.shadowBlur = 12;
+
+        ctx.shadowColor = "#40ff92";
+
+        ctx.beginPath();
+
+        ctx.moveTo(cx, cy);
+
+        ctx.lineTo(
+
+            cx + Math.cos(angle) * radius,
+
+            cy + Math.sin(angle) * radius
+
+        );
+
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+
+
+        // Декоративные сигналы
+
+        ctx.fillStyle = "#b8ffcf";
+
+        const signals = [
+
+            [.3, .2],
+
+            [-.4, .4],
+
+            [.2, -.6]
+
+        ];
+
+        signals.forEach(([x, y]) => {
+
+            ctx.beginPath();
+
+            ctx.arc(
+
+                cx + x * radius,
+
+                cy + y * radius,
+
+                3,
+
+                0,
+
+                Math.PI * 2
+
+            );
+
+            ctx.fill();
+
+        });
+
+
+        // ==========================
+        // КАРТА
+        // ==========================
+
+        [ctx, w, h] =
+            getCanvas("#nxMap");
+
+        ctx.clearRect(0, 0, w, h);
+
+
+        // Континенты
+
+        ctx.strokeStyle = "#40ff92";
+
+        ctx.lineWidth = 1.5;
+
+        ctx.shadowBlur = 7;
+
+        ctx.shadowColor = "#40ff9255";
+
+        land.forEach(polygon => {
+
+            ctx.beginPath();
+
+            polygon.forEach(([x, y], i) => {
+
+                if (i === 0) {
+
+                    ctx.moveTo(
+                        x * w,
+                        y * h
+                    );
+
+                } else {
+
+                    ctx.lineTo(
+                        x * w,
+                        y * h
+                    );
+
+                }
+
+            });
+
+            ctx.closePath();
+
+            ctx.stroke();
+
+        });
+
+        ctx.shadowBlur = 0;
+
+
+        // Вертикальная линия сканирования
+
+        const scan =
+            (time * .00008 % 1) * w;
+
+        ctx.fillStyle = "#42ff9255";
+
+        ctx.fillRect(
+            scan,
+            0,
+            2,
+            h
+        );
+
+
+        // Декоративные точки
+
+        ctx.fillStyle = "#9bffba";
+
+        const points = [
+
+            [.19, .30],
+
+            [.54, .35],
+
+            [.78, .30]
+
+        ];
+
+        points.forEach(([x, y]) => {
+
+            ctx.beginPath();
+
+            ctx.arc(
+
+                x * w,
+
+                y * h,
+
+                3,
+
+                0,
+
+                Math.PI * 2
+
+            );
+
+            ctx.fill();
+
+        });
+
+
+        // ==========================
+        // ГРАФИК АКТИВНОСТИ
+        // ==========================
+
+        [ctx, w, h] =
+            getCanvas("#nxChart");
+
+        ctx.clearRect(0, 0, w, h);
+
+
+        // Сетка графика
+
+        ctx.strokeStyle = "#1b4930";
+
+        ctx.lineWidth = 1;
+
+        for (let i = 1; i < 5; i++) {
+
+            ctx.beginPath();
+
+            ctx.moveTo(0, h * i / 5);
+
+            ctx.lineTo(w, h * i / 5);
+
+            ctx.stroke();
+
+        }
+
+
+        // Линия графика
+
+        ctx.strokeStyle = "#4cff98";
+
+        ctx.lineWidth = 2;
+
+        ctx.shadowBlur = 8;
+
+        ctx.shadowColor = "#4cff98";
+
+        ctx.beginPath();
+
+        history.forEach((value, i) => {
+
+            const x =
+                i * w / (history.length - 1);
+
+            const y =
+
+                h - 10 -
+
+                Math.min(
+                    h - 20,
+                    value * 3
+                );
+
+            if (i === 0) {
+
+                ctx.moveTo(x, y);
+
+            } else {
+
+                ctx.lineTo(x, y);
+
+            }
+
+        });
+
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+
+
+        // Следующий кадр
+
+        animationId =
+            requestAnimationFrame(draw);
+
+    }
+
+})();
+</script>
+
+<!-- КОНЕЦ NEXUS COMMAND CENTER -->
 </body>
 </html>
+
